@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-GW4+9Sn2X3jWzF/KplnAAIWzqSwTgPZKBIm5WpSwW9Q='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p95t5OMECOynEuYZ1LesCDtvn7dWXUxqtK5pRzco2p4='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT</title>
 <meta name="description" content="Tools for artists &amp; exhibitions. 작가와 전시를 위한 도구를 제공합니다.">
 <meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT"><meta property="og:description" content="Tools for artists &amp; exhibitions. 작가와 전시를 위한 도구를 제공합니다."><meta property="og:url" content="https://gallery-meot.github.io/"><meta property="og:image" content="https://gallery-meot.github.io/sim.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -71,7 +71,7 @@ footer .cr{margin:10px 0 0;font-size:13px}
       <a href="mailto:studiomeotofficial@gmail.com">Email</a>
     </div>
     <div class="row">
-      <a id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer" data-en="☕ Buy me a coffee">☕ 커피 한 잔으로 응원하기</a><span class="sep" id="tipSep">·</span><a class="kofi" id="tipKofi" href="https://ko-fi.com/studiomeot" target="_blank" rel="noopener noreferrer">Ko-fi</a>
+      <a id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer" data-en="☕ Buy me a coffee">☕ 커피 한 잔으로 응원하기</a><span class="sep" id="tipSep">·</span><a class="kofi" id="tipKofi" href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer">Ko-fi</a>
     </div>
     <p class="pv" data-en="All tools run only in your browser. Photos you open are never sent to a server, and gallery MEOT does not collect or store any user data.">모든 도구는 브라우저에서만 작동합니다. 불러온 사진은 서버로 전송되지 않으며, gallery MEOT는 이용자 데이터를 수집하거나 저장하지 않습니다.</p>
     <p class="cr">© gallery MEOT</p>
@@ -88,7 +88,7 @@ const lb=document.getElementById('langBtn');
 lb.textContent=EN?'한국어':'English';lb.setAttribute('aria-label',EN?'한국어로 보기':'View in English');
 lb.onclick=()=>{try{localStorage.setItem(KEY,EN?'ko':'en');}catch(e){}location.reload();};
 const tl=document.getElementById('tipLink'),tk=document.getElementById('tipKofi'),qp=document.getElementById('qrPop');
-if(EN){tl.href='https://ko-fi.com/studiomeot';tk.hidden=true;document.getElementById('tipSep').hidden=true;}
+if(EN){tl.href='https://ko-fi.com/gallerymeot';tk.hidden=true;document.getElementById('tipSep').hidden=true;}
 else{
   const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));
   if(!MOBILE){
