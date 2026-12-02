@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-MUc/smpIkVb6Xb5jN3kQ/P/AwSz0RY/kRz67b6X99KI='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>로그인 · gallery MEOT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+<style>
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--err:#b3261e;--ok:#1e6b3a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:24px 20px 48px}
+header a{display:inline-block}header img{height:36px;display:block}
+.box{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+h1{font-size:22px;margin:0 0 8px;letter-spacing:-.02em}
+.lead{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.6}
+label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+input[type=email]{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=email]:focus{outline:2px solid var(--ink);outline-offset:1px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.55;cursor:pointer}
+.chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.chk small{display:block;color:var(--muted);font-size:13px}
+.chk a{color:var(--ink);font-weight:600}
+button.p{width:100%;min-height:50px;margin-top:22px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+button.p:disabled{opacity:.45;cursor:default}
+button.s{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+a.s{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
+button.g{width:100%;min-height:50px;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+button.g:disabled{opacity:.45;cursor:default}
+button.g svg{width:18px;height:18px}
+button.k{margin-top:10px;background:#FEE500;border-color:#FEE500;color:rgba(0,0,0,.85)}
+.or{display:flex;align-items:center;gap:10px;margin:20px 0 14px;color:var(--muted);font-size:13px}
+.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+.msg{margin:14px 0 0;font-size:14px;line-height:1.55}
+.msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
+.who{font-size:16px;font-weight:700;word-break:break-all;margin:0 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+.note{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6}
+.note a{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="../"><img src="../logo.png" alt="gallery MEOT 홈"></a></header>
+
+  <section class="box" id="vOut" hidden>
+    <h1>로그인</h1>
+    <p class="lead">비밀번호는 필요 없어요. 처음이면 자동으로 가입돼요.</p>
+    <form id="fm" novalidate>
+      <label class="chk"><input type="checkbox" id="agPv"><span>(필수) 만 14세 이상이에요.</span></label>
+      <label class="chk"><input type="checkbox" id="agNl"><span>(선택) 새 도구·공모 소식 등 광고성 정보를 이메일로 받을래요.<small>안 골라도 로그인할 수 있어요. 언제든 끌 수 있어요.</small></span></label>
+      <button class="g" id="gBtn" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.8-6.8C35.9 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Google로 계속하기</button>
+      <button class="g k" id="kBtn" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.8-.8 3.2-.1.5.2.5.4.4.2-.1 2.9-2 4-2.7.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오로 계속하기</button>
+      <div class="or">또는 이메일로</div>
+      <label class="f" for="em">이메일</label>
+      <input type="email" id="em" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
+      <button class="p" id="send" type="submit" disabled>로그인 링크 받기</button>
+      <p class="msg" id="msgOut" role="status" aria-live="polite"></p>
+      <p class="note">로그인하면 <a href="../terms/" target="_blank" rel="noopener">이용약관</a>이 적용되고, 이메일은 로그인과 저장 기능을 위해 <a href="../privacy/" target="_blank" rel="noopener">개인정보 처리방침</a>에 따라 처리돼요.</p>
+    </form>
+  </section>
+
+  <section class="box" id="vSent" hidden>
+    <h1>메일을 확인해 주세요</h1>
+    <p class="lead"><b id="sentTo"></b>(으)로 로그인 링크를 보냈어요. 메일의 링크를 누르면 이 페이지로 돌아와 로그인돼요.</p>
+    <p class="note">메일이 안 보이면 스팸함도 확인해 주세요. 링크는 한 번만 쓸 수 있어요.</p>
+    <div class="row"><button class="s" id="again" type="button">다른 이메일로 하기</button></div>
+  </section>
+
+  <section class="box" id="vIn" hidden>
+    <h1>로그인했어요</h1>
+    <p class="who" id="who"></p>
+    <label class="chk"><input type="checkbox" id="nlIn"><span>광고성 정보(새 도구·공모 소식) 이메일 받기<small>바꾸면 바로 저장돼요.</small></span></label>
+    <p class="msg" id="msgIn" role="status" aria-live="polite"></p>
+    <div class="row"><a class="s" href="../">도구 보러 가기</a><button class="s" id="out" type="button">로그아웃</button></div>
+  </section>
+
+  <p class="note">gallery MEOT는 로그인에 이메일 주소를 써요. 로그인하면 전시 시뮬레이터 작업이 클라우드에 저장돼, 다른 기기에서도 이어서 할 수 있어요. 내 작업은 나만 볼 수 있어요. <a href="../privacy/">개인정보 처리방침</a></p>
+</div>
+<script>
+(()=>{
+const SB='https://kokvgluncbendavrhomq.supabase.co';
+const KEY='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
+const SKEY='meot_session',PKEY='meot_pending_consent',VKEY='meot_pkce';
+const $=id=>document.getElementById(id);
+const show=v=>{['vOut','vSent','vIn'].forEach(k=>$(k).hidden=(k!==v));};
+const say=(el,t,kind)=>{el.textContent=t||'';el.className='msg'+(kind?' '+kind:'');};
+const now=()=>Math.floor(Date.now()/1000);
+
+async function api(path,{method='GET',body,token}={}){
+  const h={'apikey':KEY,'Content-Type':'application/json'};
+  if(token)h['Authorization']='Bearer '+token;
+  const r=await fetch(SB+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+  let j=null;try{j=await r.json();}catch(e){}
+  return {ok:r.ok,status:r.status,data:j};
+}
+const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY));}catch(e){return null;}};
+const save=s=>localStorage.setItem(SKEY,JSON.stringify(s));
+const clear=()=>localStorage.removeItem(SKEY);
+
+async function session(){
+  let s=load();if(!s)return null;
+  if(s.expires_at&&s.expires_at-60>now())return s;
+  const r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}});
+  if(!r.ok){clear();return null;}
+  s={access_token:r.data.access_token,refresh_token:r.data.refresh_token,expires_at:r.data.expires_at||now()+(r.data.expires_in||3600)};
+  save(s);return s;
+}
+
+const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+async function startOAuth(provider){
+  const v=b64u(crypto.getRandomValues(new Uint8Array(32)));
+  const c=b64u(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)));
+  sessionStorage.setItem(VKEY,v);
+  const redirect=location.origin+location.pathname;
+  location.assign(SB+'/auth/v1/authorize?provider='+provider+'&redirect_to='+encodeURIComponent(redirect)+'&code_challenge='+c+'&code_challenge_method=s256');
+}
+async function readCode(){
+  const q=new URLSearchParams(location.search);
+  if(!q.has('code')&&!q.has('error'))return null;
+  history.replaceState(null,'',location.pathname);
+  const v=sessionStorage.getItem(VKEY);sessionStorage.removeItem(VKEY);
+  if(q.has('error')){
+    const d=q.get('error_description')||q.get('error');
+    return {error:/provider is not enabled|Unsupported provider/i.test(d)?'이 로그인 방식은 아직 준비 중이에요.':(/access_denied/i.test(q.get('error'))?'로그인을 취소했어요.':'로그인하지 못했어요: '+d)};
+  }
+  if(!v)return {error:'로그인을 시작한 브라우저에서 다시 시도해 주세요.'};
+  const r=await api('/auth/v1/token?grant_type=pkce',{method:'POST',body:{auth_code:q.get('code'),code_verifier:v}});
+  if(!r.ok)return {error:'로그인하지 못했어요. 다시 시도해 주세요. ('+r.status+')'};
+  save({access_token:r.data.access_token,refresh_token:r.data.refresh_token,expires_at:r.data.expires_at||now()+(r.data.expires_in||3600)});
+  return {ok:true};
+}
+function readReturn(){
+  const h=new URLSearchParams(location.hash.slice(1));
+  if(!h.has('access_token')&&!h.has('error'))return null;
+  history.replaceState(null,'',location.pathname);
+  if(h.has('error')){
+    const d=h.get('error_description')||h.get('error');
+    return {error:/expired|invalid/i.test(d)?'링크가 만료됐거나 이미 쓰였어요. 다시 받아 주세요.':'로그인하지 못했어요: '+d};
+  }
+  const s={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_at:+h.get('expires_at')||now()+(+h.get('expires_in')||3600)};
+  save(s);return {ok:true};
+}
+
+async function setNewsletter(s,on){
+  return api('/auth/v1/user',{method:'PUT',token:s.access_token,body:{data:{newsletter:on,newsletter_changed_at:new Date().toISOString()}}});
+}
+
+async function renderIn(s){
+  const r=await api('/auth/v1/user',{token:s.access_token});
+  if(!r.ok){clear();show('vOut');return;}
+  const u=r.data,md=u.user_metadata||{};
+  let pend=null;try{pend=JSON.parse(localStorage.getItem(PKEY));}catch(e){}
+  localStorage.removeItem(PKEY);
+  if(pend&&typeof pend==='object'){
+    const data={};
+    if(!md.age14_confirmed_at&&pend.age_at)data.age14_confirmed_at=pend.age_at;
+    if(typeof pend.nl==='boolean'&&!!md.newsletter!==pend.nl){data.newsletter=pend.nl;data.newsletter_changed_at=pend.age_at||new Date().toISOString();}
+    if(Object.keys(data).length){const w=await api('/auth/v1/user',{method:'PUT',token:s.access_token,body:{data}});if(w.ok)Object.assign(md,data);}
+  }
+  $('who').textContent=u.email||'';
+  $('nlIn').checked=!!md.newsletter;
+  show('vIn');
+}
+
+$('agPv').addEventListener('change',()=>{$('send').disabled=$('gBtn').disabled=$('kBtn').disabled=!$('agPv').checked;});
+const social=(btn,provider,label)=>$(btn).addEventListener('click',async()=>{
+  if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있어요.','err');return;}
+  localStorage.setItem(PKEY,JSON.stringify({nl:$('agNl').checked,age_at:new Date().toISOString()}));
+  $(btn).disabled=true;say($('msgOut'),label+'(으)로 이동하는 중…');
+  try{await startOAuth(provider);}catch(e){$(btn).disabled=false;say($('msgOut'),'이 브라우저에서는 시작할 수 없어요.','err');}
+});
+social('gBtn','google','Google');
+social('kBtn','kakao','카카오');
+$('fm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const em=$('em').value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say($('msgOut'),'이메일 주소를 확인해 주세요.','err');$('em').focus();return;}
+  if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있어요.','err');return;}
+  const nl=$('agNl').checked,t=new Date().toISOString();
+  $('send').disabled=true;say($('msgOut'),'보내는 중…');
+  const redirect=location.origin+location.pathname;
+  const r=await api('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email:em,create_user:true,data:{age14_confirmed_at:t,newsletter:nl,newsletter_changed_at:t}}});
+  $('send').disabled=false;
+  if(!r.ok){
+    say($('msgOut'),r.status===429?'잠시 뒤에 다시 시도해 주세요. 짧은 시간에 여러 번 보낼 수 없어요.':'보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.','err');
+    return;
+  }
+  localStorage.setItem(PKEY,JSON.stringify({nl,age_at:t}));
+  $('sentTo').textContent=em;say($('msgOut'),'');show('vSent');
+});
+$('again').addEventListener('click',()=>{show('vOut');$('em').focus();});
+$('nlIn').addEventListener('change',async()=>{
+  const s=await session();if(!s){show('vOut');return;}
+  const on=$('nlIn').checked;say($('msgIn'),'저장하는 중…');
+  const r=await setNewsletter(s,on);
+  if(r.ok)say($('msgIn'),on?'광고성 정보 수신에 동의했어요.':'광고성 정보 수신을 철회했어요.','ok');
+  else{$('nlIn').checked=!on;const d=r.data||{};say($('msgIn'),'저장하지 못했어요. 다시 시도해 주세요. ('+r.status+(d.error_code||d.code?' '+(d.error_code||d.code):'')+(d.msg||d.message||d.error_description?': '+(d.msg||d.message||d.error_description):'')+')','err');}
+});
+$('out').addEventListener('click',async()=>{
+  const s=load();
+  if(s)await api('/auth/v1/logout',{method:'POST',token:s.access_token}).catch(()=>{});
+  clear();show('vOut');say($('msgOut'),'로그아웃했어요.','ok');
+});
+
+/* 도구에서 넘어온 경우 로그인 뒤 그 도구로 돌아가기. 같은 사이트의 경로만 받음 */
+const NKEY='meot_next';
+const okNext=v=>typeof v==='string'&&/^\/[A-Za-z0-9_\-\/]{0,100}$/.test(v)&&!v.startsWith('//');
+{const n=new URLSearchParams(location.search).get('next');if(okNext(n))localStorage.setItem(NKEY,JSON.stringify({p:n,t:Date.now()}));}
+function takeNext(){let n=null;try{n=JSON.parse(localStorage.getItem(NKEY));}catch(e){}localStorage.removeItem(NKEY);return n&&okNext(n.p)&&Date.now()-n.t<3600e3?n.p:null;}
+(async()=>{
+  const ret=(await readCode())||readReturn();
+  if(ret&&ret.error){show('vOut');say($('msgOut'),ret.error,'err');return;}
+  const s=await session();
+  if(s&&ret&&ret.ok){const n=takeNext();if(n){location.replace(n);return;}}
+  if(s)await renderIn(s);else show('vOut');
+})();
+})();
+</script>
+</body>
+</html>

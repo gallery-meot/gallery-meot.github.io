@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Booth Luck 🤞 · gallery MEOT</title>
+<meta name="description" content="부스 판매용 간단 POS. 상품을 눌러 계산하고, 계좌·QR을 보여 주고, 매출을 기록합니다. 가입 없이 브라우저에서만 작동합니다. made by gallery MEOT">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gallery MEOT">
+<meta property="og:title" content="Booth Luck 🤞 — 부스 판매 POS">
+<meta property="og:description" content="상품을 눌러 계산하고, 계좌·QR을 보여 주고, 매출을 기록하는 부스용 POS. 무료 · 가입 없음.">
+<meta property="og:url" content="https://gallery-meot.github.io/boothluck/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Gothic+A1:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#efe9dc;
+  --ink:#17181c;
+  --blue:#1e3aa0;
+  --blue-dark:#142a75;
+  --gold:#b08a44;
+  --gold-light:#d4b06a;
+  --white:#fffdf7;
+  --red:#c0392b;
+  --green:#2e7d4f;
+  --px-border:3px solid var(--ink);
+  --px-shadow:4px 4px 0 var(--ink);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{font-size:16px}
+body{
+  font-family:'Gothic A1',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  padding-bottom:140px;
+  background-image:
+    linear-gradient(rgba(30,58,160,.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30,58,160,.05) 1px, transparent 1px);
+  background-size:24px 24px;
+}
+.pixel{font-family:'Press Start 2P',monospace}
+
+/* ---------- header ---------- */
+header{
+  background:var(--blue);
+  color:var(--white);
+  padding:14px 16px 12px;
+  border-bottom:4px solid var(--ink);
+  display:flex;justify-content:space-between;align-items:center;
+  position:sticky;top:0;z-index:50;
+}
+header .title{font-weight:900;font-size:1.05rem;letter-spacing:.02em}
+header .title small{display:block;font-family:'Press Start 2P',monospace;font-size:.5rem;color:var(--gold-light);margin-top:5px;letter-spacing:.08em}
+#todayTotal{
+  text-align:right;font-family:'Press Start 2P',monospace;font-size:.85rem;color:#ffe9b8;
+}
+#todayTotal small{display:block;font-family:'Gothic A1',sans-serif;font-size:.62rem;font-weight:500;color:#b9c4ee;margin-bottom:5px;letter-spacing:.05em}
+
+/* ---------- tabs ---------- */
+nav{
+  display:flex;gap:8px;padding:12px 12px 0;max-width:760px;margin:0 auto;
+}
+nav button{
+  flex:1;padding:12px 4px;font-family:'Gothic A1',sans-serif;font-weight:700;font-size:.9rem;
+  background:var(--white);border:var(--px-border);cursor:pointer;color:var(--ink);
+  box-shadow:var(--px-shadow);transition:transform .05s;
+}
+nav button.on{background:var(--gold);color:var(--white)}
+nav button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+main{max-width:760px;margin:0 auto;padding:16px 12px}
+.tab{display:none}
+.tab.on{display:block}
+
+/* ---------- shared components ---------- */
+.card{background:var(--white);border:var(--px-border);box-shadow:var(--px-shadow);padding:14px;margin-bottom:14px}
+.section-label{font-family:'Press Start 2P',monospace;font-size:.55rem;color:var(--blue);margin-bottom:10px;letter-spacing:.06em}
+button.btn{
+  font-family:'Gothic A1',sans-serif;font-weight:700;font-size:.95rem;
+  border:var(--px-border);box-shadow:var(--px-shadow);cursor:pointer;
+  padding:12px 16px;background:var(--white);color:var(--ink);
+}
+button.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-blue{background:var(--blue)!important;color:var(--white)!important}
+.btn-gold{background:var(--gold)!important;color:var(--white)!important}
+.btn-red{background:var(--red)!important;color:var(--white)!important}
+.btn-sm{padding:7px 10px;font-size:.8rem;box-shadow:2px 2px 0 var(--ink)}
+.btn-sm:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+input,select{
+  font-family:'Gothic A1',sans-serif;font-size:1rem;padding:10px;
+  border:var(--px-border);background:var(--white);width:100%;
+}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+label.f{display:block;font-size:.75rem;font-weight:700;margin:10px 0 4px;color:#555}
+
+/* ---------- POS: product grid ---------- */
+#productGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.p-btn{
+  border:var(--px-border);background:var(--white);box-shadow:var(--px-shadow);
+  padding:12px 10px;text-align:left;cursor:pointer;position:relative;
+  font-family:'Gothic A1',sans-serif;
+}
+.p-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.p-thumb{
+  width:100%;aspect-ratio:1/1;margin-bottom:8px;border:2px solid var(--ink);
+  background:var(--cream);overflow:hidden;
+}
+.p-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.p-btn .nm{font-weight:700;font-size:.9rem;line-height:1.3;margin-bottom:8px;word-break:keep-all}
+.p-btn .pr{font-family:'Press Start 2P',monospace;font-size:.62rem;color:var(--blue)}
+.p-btn .st{
+  position:absolute;top:-8px;right:-6px;background:var(--gold);color:var(--white);
+  border:2px solid var(--ink);font-size:.68rem;font-weight:900;padding:2px 7px;
+}
+.p-btn.out{opacity:.45}
+.p-btn.out .st{background:var(--red)}
+
+/* ---------- cart ---------- */
+#cartBox{margin-top:14px}
+.c-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:2px dashed #d8d0bd}
+.c-row .cn{flex:1;font-weight:700;font-size:.9rem;word-break:keep-all}
+.c-row .cq{display:flex;align-items:center;gap:6px}
+.c-row .cq button{
+  width:32px;height:32px;border:2px solid var(--ink);background:var(--white);
+  font-weight:900;font-size:1rem;cursor:pointer;box-shadow:2px 2px 0 var(--ink);
+}
+.c-row .cq button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.c-row .cq span{min-width:24px;text-align:center;font-weight:900}
+.c-row .cp{min-width:86px;text-align:right;font-weight:700;font-size:.88rem}
+.sumline{display:flex;justify-content:space-between;align-items:center;padding:7px 0;font-size:.9rem}
+.sumline.total{font-size:1.05rem;font-weight:900;border-top:3px solid var(--ink);margin-top:6px;padding-top:12px}
+.sumline.total .amt{font-family:'Press Start 2P',monospace;font-size:1rem;color:var(--blue)}
+.qr-slot{
+  border:2px dashed #b8ac95;background:var(--cream);
+  min-height:130px;display:flex;align-items:center;justify-content:center;
+  padding:10px;margin-top:4px;
+}
+.qr-slot img{max-width:160px;max-height:160px;display:block;background:var(--white);padding:6px;border:2px solid var(--ink)}
+.qr-empty{color:#999;font-size:.8rem;font-weight:700}
+.qr-wrap{background:var(--white);padding:14px;margin:0 0 16px;border:3px solid var(--ink)}
+.qr-wrap img{width:100%;max-width:220px;height:auto;display:block;margin:0 auto}
+.qr-wrap .qr-hint{font-family:'Press Start 2P',monospace;font-size:.55rem;color:var(--blue);margin-top:10px;letter-spacing:.08em}
+.img-slot{
+  border:2px dashed #b8ac95;background:var(--cream);
+  min-height:100px;display:flex;align-items:center;justify-content:center;
+  padding:10px;margin-top:4px;
+}
+.img-slot img{max-width:140px;max-height:140px;display:block;background:var(--white);padding:4px;border:2px solid var(--ink);object-fit:cover}
+.img-empty{color:#999;font-size:.8rem;font-weight:700}
+.paygrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.paygrid button{padding:12px 4px;font-size:.88rem}
+.paygrid button.sel{background:var(--blue);color:var(--white)}
+#checkoutBtn{width:100%;padding:16px;font-size:1.05rem;margin-top:4px}
+.empty{text-align:center;color:#999;padding:22px 0;font-size:.85rem}
+
+/* ---------- inventory ---------- */
+.inv-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:2px dashed #d8d0bd;flex-wrap:wrap}
+.inv-thumb{
+  width:46px;height:46px;flex:0 0 46px;border:2px solid var(--ink);background:var(--cream);
+  overflow:hidden;display:flex;align-items:center;justify-content:center;
+}
+.inv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.inv-row .in{flex:1;min-width:120px;cursor:pointer}
+.inv-row .in b{display:block;font-size:.92rem;word-break:keep-all}
+.inv-row .in small{color:#777;font-size:.75rem}
+.inv-row .stk{display:flex;align-items:center;gap:6px}
+.inv-row .stk button{width:34px;height:34px;border:2px solid var(--ink);background:var(--white);font-weight:900;cursor:pointer;box-shadow:2px 2px 0 var(--ink)}
+.inv-row .stk button:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.inv-row .stk .n{min-width:36px;text-align:center;font-family:'Press Start 2P',monospace;font-size:.75rem}
+.inv-row .stk .n.zero{color:var(--red)}
+
+/* ---------- log ---------- */
+.statgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
+.stat{background:var(--white);border:var(--px-border);box-shadow:var(--px-shadow);padding:12px}
+.stat small{display:block;font-size:.68rem;font-weight:700;color:#777;margin-bottom:7px}
+.stat .v{font-family:'Press Start 2P',monospace;font-size:.8rem;color:var(--blue)}
+.log-row{padding:10px 0;border-bottom:2px dashed #d8d0bd}
+.log-row .lr-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.log-row .lt{font-size:.72rem;color:#777}
+.log-row .lm{font-size:.7rem;font-weight:900;padding:2px 7px;border:2px solid var(--ink);background:var(--cream)}
+.log-row .la{font-weight:900;font-family:'Press Start 2P',monospace;font-size:.72rem;color:var(--blue)}
+.log-row .li{font-size:.82rem;margin-top:6px;color:#444;word-break:keep-all}
+.log-row .lr-bottom{display:flex;justify-content:flex-end;margin-top:6px}
+
+/* ---------- credit ---------- */
+footer.credit{max-width:760px;margin:4px auto 0;padding:0 12px;text-align:center;font-size:.72rem;color:#8a8577;line-height:1.6}
+footer.credit a{font-family:'Press Start 2P',monospace;font-size:.5rem;color:var(--blue);text-decoration:none;letter-spacing:.06em}
+footer.credit a:hover{text-decoration:underline}
+footer.credit p{margin-top:6px}
+
+/* ---------- floating action buttons ---------- */
+#fabBar{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:20px;z-index:60;
+  display:flex;gap:10px;width:100%;max-width:520px;padding:0 14px;
+}
+#fabBar button{
+  flex:1;min-width:0;
+  font-family:'Gothic A1',sans-serif;font-weight:900;font-size:.92rem;
+  border:4px solid var(--ink);box-shadow:5px 5px 0 var(--ink);
+  padding:14px 8px;cursor:pointer;letter-spacing:.01em;color:var(--white);
+}
+#fabBar button:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+#acctFab{background:var(--gold)}
+#surveyFab{background:var(--blue)}
+
+/* ---------- account popup ---------- */
+.overlay{
+  position:fixed;inset:0;background:rgba(23,24,28,.82);z-index:100;
+  display:none;align-items:center;justify-content:center;padding:18px;
+}
+.overlay.on{display:flex}
+.info-card{
+  background:var(--blue);border:5px solid var(--white);outline:4px solid var(--ink);
+  box-shadow:8px 8px 0 var(--ink);width:100%;max-width:480px;
+  padding:30px 22px 24px;text-align:center;color:var(--white);position:relative;
+}
+.info-card .tag{font-family:'Press Start 2P',monospace;font-size:.6rem;color:var(--gold-light);margin-bottom:18px;letter-spacing:.1em}
+.info-card .bank{font-size:1.15rem;font-weight:900;margin-bottom:12px}
+.info-card .num{
+  font-family:'Press Start 2P',monospace;font-size:clamp(.95rem,4.6vw,1.35rem);
+  background:var(--white);color:var(--ink);border:3px solid var(--ink);
+  padding:16px 10px;margin:0 0 12px;letter-spacing:.02em;word-break:break-all;line-height:1.5;
+}
+.info-card .holder{font-size:1rem;font-weight:700;color:#cfd9ff;margin-bottom:16px}
+.info-card .payamt{
+  font-family:'Press Start 2P',monospace;font-size:1.05rem;color:#ffe9b8;
+  margin-bottom:18px;display:none;
+}
+.info-card .payamt small{display:block;font-family:'Gothic A1',sans-serif;font-size:.7rem;font-weight:700;color:#b9c4ee;margin-bottom:8px}
+.info-card .row{display:flex;gap:10px;justify-content:center}
+#copyMsg{font-size:.75rem;color:#9df0b8;margin-top:12px;height:1em;font-weight:700}
+
+/* ---------- modal (product edit / settings / confirm) ---------- */
+.modal{
+  background:var(--white);border:var(--px-border);box-shadow:6px 6px 0 var(--ink);
+  width:100%;max-width:420px;padding:20px;max-height:88vh;overflow-y:auto;
+}
+.modal h3{font-size:1rem;font-weight:900;margin-bottom:6px}
+.modal .m-actions{display:flex;gap:10px;margin-top:18px}
+.modal .m-actions button{flex:1}
+
+/* ---------- toast ---------- */
+#toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:200;
+  background:var(--ink);color:var(--white);font-weight:700;font-size:.85rem;
+  padding:11px 20px;border:3px solid var(--white);display:none;max-width:90vw;text-align:center;
+}
+@media (prefers-reduced-motion:no-preference){
+  #toast.show{display:block;animation:pop .18s steps(2)}
+  @keyframes pop{from{transform:translateX(-50%) scale(.85)}to{transform:translateX(-50%) scale(1)}}
+}
+@media (prefers-reduced-motion:reduce){#toast.show{display:block}}
+.mt8{margin-top:8px}.mt14{margin-top:14px}
+.row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="title">Booth Luck 🤞<small>by gallery MEOT</small></div>
+  <div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div>
+</header>
+
+<nav>
+  <button id="tabBtn-pos" class="on" onclick="showTab('pos')">판매</button>
+  <button id="tabBtn-inv" onclick="showTab('inv')">재고</button>
+  <button id="tabBtn-log" onclick="showTab('log')">기록</button>
+</nav>
+
+<main>
+
+<!-- ============ POS TAB ============ -->
+<section id="tab-pos" class="tab on">
+  <div class="card">
+    <div class="section-label">SELECT ITEM</div>
+    <div id="productGrid"></div>
+    <div id="noProducts" class="empty" style="display:none">
+      등록된 상품이 없습니다.<br>재고 탭에서 상품을 추가해 주세요.
+    </div>
+  </div>
+
+  <div class="card" id="cartBox">
+    <div class="section-label">CART</div>
+    <div id="cartRows"><div class="empty">상품을 눌러 담아 주세요</div></div>
+    <div id="cartSummary" style="display:none">
+      <div class="sumline total"><span>합계</span><span class="amt" id="grandT">0</span></div>
+
+      <div class="paygrid">
+        <button class="btn" id="pay-현금" onclick="setPay('현금')">현금</button>
+        <button class="btn" id="pay-계좌이체" onclick="setPay('계좌이체')">계좌이체</button>
+        <button class="btn" id="pay-카드" onclick="setPay('카드')">카드</button>
+      </div>
+      <button class="btn btn-blue" id="checkoutBtn" onclick="checkout()">결제 완료</button>
+      <button class="btn btn-sm mt8" style="width:100%" onclick="clearCart()">장바구니 비우기</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INVENTORY TAB ============ -->
+<section id="tab-inv" class="tab">
+  <div class="card">
+    <div class="row-between">
+      <div class="section-label" style="margin:0">INVENTORY</div>
+      <button class="btn btn-sm btn-gold" onclick="openProductModal()">+ 상품 추가</button>
+    </div>
+    <div id="invRows" class="mt14"></div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">ACCOUNT SETTING</div>
+    <label class="f">은행명</label>
+    <input id="setBank" placeholder="예: 카카오뱅크">
+    <label class="f">계좌번호</label>
+    <input id="setAcct" placeholder="예: 3333-01-1234567" inputmode="numeric">
+    <label class="f">예금주</label>
+    <input id="setHolder" placeholder="예: 홍길동">
+
+    <label class="f">QR 코드 이미지 <small style="font-weight:400;color:#888">(선택 · 토스, 카카오페이 등)</small></label>
+    <div class="qr-slot">
+      <img id="qrPreview" alt="QR 미리보기" style="display:none">
+      <div id="qrPlaceholder" class="qr-empty">등록된 QR 이미지가 없습니다</div>
+    </div>
+    <input type="file" id="qrFile" accept="image/*" style="display:none" onchange="handleQrUpload(event)">
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn btn-sm" onclick="document.getElementById('qrFile').click()">QR 이미지 선택</button>
+      <button class="btn btn-sm btn-red" id="qrRemoveBtn" onclick="removeQr()" style="display:none">제거</button>
+    </div>
+
+    <button class="btn btn-blue btn-sm mt14" onclick="saveAcct()">계좌 정보 저장</button>
+  </div>
+
+  <div class="card">
+    <div class="section-label">PRE-ORDER SURVEY</div>
+    <label class="f">선주문 설문 QR 이미지</label>
+    <div class="qr-slot">
+      <img id="surveyQrImgPreview" alt="설문 QR 미리보기" style="display:none">
+      <div id="surveyQrImgPlaceholder" class="qr-empty">등록된 QR 이미지가 없습니다</div>
+    </div>
+    <input type="file" id="surveyQrFile" accept="image/*" style="display:none" onchange="handleSurveyQrUpload(event)">
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn btn-sm" onclick="document.getElementById('surveyQrFile').click()">QR 이미지 선택</button>
+      <button class="btn btn-sm btn-red" id="surveyQrRemoveBtn" onclick="removeSurveyQr()" style="display:none">제거</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="section-label">DATA</div>
+    <button class="btn btn-sm" onclick="exportCSV()">판매 기록 CSV 내려받기</button>
+    <button class="btn btn-sm mt8" onclick="backupJSON()">전체 백업 (JSON)</button>
+    <button class="btn btn-sm btn-red mt8" onclick="confirmReset()">판매 기록 초기화</button>
+    <p style="font-size:.72rem;color:#888;margin-top:12px;line-height:1.6">
+      데이터는 이 기기의 브라우저에 저장됩니다. 행사 종료 후 CSV나 백업 파일을 꼭 내려받아 두세요.
+    </p>
+  </div>
+</section>
+
+<!-- ============ LOG TAB ============ -->
+<section id="tab-log" class="tab">
+  <div class="statgrid">
+    <div class="stat"><small>총 매출</small><div class="v" id="stTotal">0</div></div>
+    <div class="stat"><small>판매 건수</small><div class="v" id="stCount">0</div></div>
+    <div class="stat"><small>현금</small><div class="v" id="stCash">0</div></div>
+    <div class="stat"><small>계좌이체</small><div class="v" id="stXfer">0</div></div>
+    <div class="stat"><small>카드</small><div class="v" id="stCard">0</div></div>
+  </div>
+  <div class="card">
+    <div class="section-label">SALES LOG</div>
+    <div id="logRows"><div class="empty">판매 기록이 없습니다</div></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="credit">
+  <a href="https://gallery-meot.github.io/" target="_blank" rel="noopener noreferrer">Booth Luck · made by gallery MEOT</a>
+  <p>기록은 이 기기의 브라우저에만 저장돼요. gallery MEOT는 아무것도 수집하지 않아요.</p>
+</footer>
+
+<div id="fabBar">
+  <button id="acctFab" onclick="openAcct()">계좌번호 보기</button>
+  <button id="surveyFab" onclick="openSurvey()">선주문 설문 QR</button>
+</div>
+
+<!-- account popup -->
+<div class="overlay" id="acctOverlay" onclick="if(event.target===this)closeAcct()">
+  <div id="acctCard" class="info-card" role="dialog" aria-modal="true" aria-label="계좌 정보">
+    <div class="tag">BANK TRANSFER</div>
+    <div class="payamt" id="acctPayAmt"><small>결제 금액</small><span id="acctPayAmtV"></span></div>
+    <div class="bank" id="acctBank">-</div>
+    <div class="num" id="acctNum">계좌를 설정해 주세요</div>
+    <div class="holder" id="acctHolder">-</div>
+    <div class="qr-wrap" id="acctQrWrap" style="display:none">
+      <img id="acctQr" alt="송금 QR 코드">
+      <div class="qr-hint">QR로 바로 송금하기</div>
+    </div>
+    <div class="row">
+      <button class="btn btn-gold" onclick="copyAcct()">계좌번호 복사</button>
+      <button class="btn" onclick="closeAcct()">닫기</button>
+    </div>
+    <div id="copyMsg"></div>
+  </div>
+</div>
+
+<!-- pre-order survey QR popup -->
+<div class="overlay" id="surveyOverlay" onclick="if(event.target===this)closeSurvey()">
+  <div id="surveyCard" class="info-card" role="dialog" aria-modal="true" aria-label="선주문 설문 QR">
+    <div class="tag">PRE-ORDER SURVEY</div>
+    <div class="holder mt8" id="surveyEmptyMsg" style="display:none">재고 탭에서 QR 이미지를 등록해 주세요</div>
+    <div class="qr-wrap" id="surveyQrWrap" style="display:none">
+      <img id="surveyQrPopup" alt="선주문 설문 QR 코드">
+    </div>
+    <div class="row">
+      <button class="btn" onclick="closeSurvey()">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- product add/edit modal -->
+<div class="overlay" id="prodOverlay" onclick="if(event.target===this)closeProductModal()">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="prodModalTitle">상품 추가</h3>
+    <label class="f">상품명</label>
+    <input id="pmName" placeholder="예: 아크릴 키링">
+    <label class="f">가격 (원)</label>
+    <input id="pmPrice" type="number" min="0" step="1000" inputmode="numeric" placeholder="예: 55000">
+    <label class="f">재고 수량</label>
+    <input id="pmStock" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 20">
+
+    <label class="f">상품 이미지 <small style="font-weight:400;color:#888">(선택)</small></label>
+    <div class="img-slot">
+      <img id="pmImgPreview" alt="상품 이미지 미리보기" style="display:none">
+      <div id="pmImgPlaceholder" class="img-empty">이미지 없음</div>
+    </div>
+    <input type="file" id="pmImgFile" accept="image/*" style="display:none" onchange="handleProductImageUpload(event)">
+    <div style="display:flex;gap:8px;margin-top:10px">
+      <button class="btn btn-sm" type="button" onclick="document.getElementById('pmImgFile').click()">이미지 선택</button>
+      <button class="btn btn-sm btn-red" id="pmImgRemoveBtn" type="button" onclick="removeProductImage()" style="display:none">제거</button>
+    </div>
+
+    <div class="m-actions">
+      <button class="btn btn-red btn-sm" id="pmDelete" style="display:none" onclick="deleteProduct()">삭제</button>
+      <button class="btn btn-sm" onclick="closeProductModal()">취소</button>
+      <button class="btn btn-blue btn-sm" onclick="saveProduct()">저장</button>
+    </div>
+  </div>
+</div>
+
+<!-- confirm modal -->
+<div class="overlay" id="confirmOverlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <h3 id="confirmTitle"></h3>
+    <p id="confirmBody" style="font-size:.85rem;color:#555;margin-top:8px;line-height:1.6"></p>
+    <div class="m-actions">
+      <button class="btn btn-sm" onclick="closeConfirm()">취소</button>
+      <button class="btn btn-red btn-sm" id="confirmYes">확인</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+'use strict';
+/* ================= state ================= */
+const LS = {
+  products:'ub_products', sales:'ub_sales', acct:'ub_acct', survey:'ub_survey'
+};
+let products = load(LS.products, []);
+let sales    = load(LS.sales, []);
+let acct     = load(LS.acct, {bank:'', num:'', holder:''});
+let survey   = load(LS.survey, {});
+let cart     = {};            // productId -> qty
+let payMethod = null;
+let editingId = null;
+let pendingProductImage = null; // 상품 등록/수정 모달에서 임시로 들고 있는 이미지(base64)
+
+function cartTotal(){
+  return Object.keys(cart).reduce((sum, id)=>{
+    const p = products.find(x=>x.id===id);
+    return p ? sum + p.price * cart[id] : sum;
+  }, 0);
+}
+
+function load(k, fallback){
+  try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : fallback; }
+  catch(e){ return fallback; }
+}
+function save(k, v){
+  try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch(e){ toast('저장 공간이 부족합니다'); return false; }
+}
+const won = n => n.toLocaleString('ko-KR') + '원';
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
+
+/* ================= tabs ================= */
+function showTab(t){
+  ['pos','inv','log'].forEach(x=>{
+    document.getElementById('tab-'+x).classList.toggle('on', x===t);
+    document.getElementById('tabBtn-'+x).classList.toggle('on', x===t);
+  });
+  document.getElementById('todayTotal').style.display = (t==='pos') ? 'none' : 'block';
+  if(t==='log') renderLog();
+  if(t==='inv') renderInv();
+}
+
+/* ================= POS ================= */
+function renderGrid(){
+  const g = document.getElementById('productGrid');
+  const none = document.getElementById('noProducts');
+  g.innerHTML = '';
+  none.style.display = products.length ? 'none' : 'block';
+  products.forEach(p=>{
+    const inCart = cart[p.id] || 0;
+    const left = p.stock - inCart;
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'p-btn' + (left<=0 ? ' out' : '');
+    b.innerHTML = `${p.image ? `<div class="p-thumb"><img src="${p.image}" alt=""></div>` : ''}
+      <div class="nm">${esc(p.name)}</div>
+      <div class="pr">${p.price.toLocaleString('ko-KR')}</div>
+      ${left<=0 ? '<div class="st">품절</div>' : ''}`;
+    b.onclick = ()=>{
+      const cur = cart[p.id] || 0;          // 클릭 시점의 실제 수량
+      if(p.stock - cur <= 0){ toast('재고가 없습니다'); return; }
+      cart[p.id] = cur + 1;
+      renderGrid(); renderCart();
+    };
+    g.appendChild(b);
+  });
+}
+
+function renderCart(){
+  const rows = document.getElementById('cartRows');
+  const sum  = document.getElementById('cartSummary');
+  const ids = Object.keys(cart).filter(id=>cart[id]>0);
+  if(!ids.length){
+    rows.innerHTML = '<div class="empty">상품을 눌러 담아 주세요</div>';
+    sum.style.display = 'none';
+    return;
+  }
+  sum.style.display = 'block';
+  rows.innerHTML = '';
+  let sub = 0;
+  ids.forEach(id=>{
+    const p = products.find(x=>x.id===id);
+    if(!p){ delete cart[id]; return; }
+    const q = cart[id];
+    sub += p.price*q;
+    const r = document.createElement('div');
+    r.className = 'c-row';
+    r.innerHTML = `<div class="cn">${esc(p.name)}</div>
+      <div class="cq">
+        <button type="button" aria-label="빼기" onclick="chQty('${id}',-1)">−</button>
+        <span>${q}</span>
+        <button type="button" aria-label="더하기" onclick="chQty('${id}',1)">+</button>
+      </div>
+      <div class="cp">${won(p.price*q)}</div>`;
+    rows.appendChild(r);
+  });
+  document.getElementById('grandT').textContent = sub.toLocaleString('ko-KR');
+}
+
+function chQty(id, d){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  const next = (cart[id]||0) + d;
+  if(d>0 && next > p.stock){ toast('재고를 초과할 수 없습니다'); return; }
+  if(next<=0) delete cart[id]; else cart[id]=next;
+  renderGrid(); renderCart();
+}
+
+function clearCart(){
+  cart = {}; payMethod = null;
+  updatePayBtns(); renderGrid(); renderCart();
+}
+
+function setPay(m){
+  payMethod = m;
+  updatePayBtns();
+  if(m === '계좌이체') openAcct();
+}
+function updatePayBtns(){
+  ['현금','계좌이체','카드'].forEach(m=>{
+    document.getElementById('pay-'+m).classList.toggle('sel', payMethod===m);
+  });
+}
+
+function checkout(){
+  const ids = Object.keys(cart).filter(id=>cart[id]>0);
+  if(!ids.length){ toast('장바구니가 비어 있습니다'); return; }
+  if(!payMethod){ toast('결제 수단을 선택해 주세요'); return; }
+  let sub = 0;
+  const items = [];
+  for(const id of ids){
+    const p = products.find(x=>x.id===id);
+    if(!p) continue;
+    if(cart[id] > p.stock){ toast(`'${p.name}' 재고가 부족합니다`); return; }
+    items.push({pid:p.id, name:p.name, price:p.price, qty:cart[id]});
+    sub += p.price*cart[id];
+  }
+  const total = sub;
+  if(!items.length){ toast('결제할 상품이 없습니다'); clearCart(); return; }
+
+  ids.forEach(id=>{
+    const p = products.find(x=>x.id===id);
+    if(p) p.stock -= cart[id];
+  });
+  save(LS.products, products);
+
+  sales.push({ id:uid(), ts:Date.now(), items, total, method:payMethod });
+  save(LS.sales, sales);
+
+  clearCart();
+  renderTodayTotal();
+  toast(`결제 완료 · ${won(total)}`);
+}
+
+/* ================= inventory ================= */
+function renderInv(){
+  const box = document.getElementById('invRows');
+  box.innerHTML = '';
+  if(!products.length){
+    box.innerHTML = '<div class="empty">상품을 추가해 주세요</div>';
+    return;
+  }
+  products.forEach(p=>{
+    const r = document.createElement('div');
+    r.className = 'inv-row';
+    r.innerHTML = `
+      <div class="inv-thumb">${p.image ? `<img src="${p.image}" alt="${esc(p.name)}">` : ''}</div>
+      <div class="in" onclick="openProductModal('${p.id}')"><b>${esc(p.name)}</b><small>${won(p.price)}</small></div>
+      <div class="stk">
+        <button type="button" aria-label="재고 빼기" onclick="chStock('${p.id}',-1)">−</button>
+        <span class="n ${p.stock<=0?'zero':''}">${p.stock}</span>
+        <button type="button" aria-label="재고 더하기" onclick="chStock('${p.id}',1)">+</button>
+      </div>
+      <button class="btn btn-sm" onclick="openProductModal('${p.id}')">수정</button>`;
+    box.appendChild(r);
+  });
+}
+function chStock(id, d){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  p.stock = Math.max(0, p.stock + d);
+  save(LS.products, products);
+  renderInv(); renderGrid();
+}
+
+function openProductModal(id){
+  editingId = id || null;
+  document.getElementById('prodModalTitle').textContent = id ? '상품 수정' : '상품 추가';
+  document.getElementById('pmDelete').style.display = id ? 'block' : 'none';
+  const p = id ? products.find(x=>x.id===id) : null;
+  document.getElementById('pmName').value  = p ? p.name : '';
+  document.getElementById('pmPrice').value = p ? p.price : '';
+  document.getElementById('pmStock').value = p ? p.stock : '';
+  pendingProductImage = p ? (p.image || null) : null;
+  renderProductImagePreview();
+  document.getElementById('prodOverlay').classList.add('on');
+  setTimeout(()=>document.getElementById('pmName').focus(), 50);
+}
+function closeProductModal(){
+  document.getElementById('prodOverlay').classList.remove('on');
+  pendingProductImage = null;
+}
+function saveProduct(){
+  const name  = document.getElementById('pmName').value.trim();
+  const price = parseInt(document.getElementById('pmPrice').value);
+  const stock = parseInt(document.getElementById('pmStock').value);
+  if(!name){ toast('상품명을 입력해 주세요'); return; }
+  if(isNaN(price) || price<0){ toast('가격을 확인해 주세요'); return; }
+  if(isNaN(stock) || stock<0){ toast('재고 수량을 확인해 주세요'); return; }
+  const image = pendingProductImage || null;
+  if(editingId){
+    const p = products.find(x=>x.id===editingId);
+    if(p){ p.name=name; p.price=price; p.stock=stock; p.image=image; }
+  }else{
+    products.push({id:uid(), name, price, stock, image});
+  }
+  if(!save(LS.products, products)) return;
+  closeProductModal();
+  renderInv(); renderGrid(); renderCart();
+  toast('저장했습니다');
+}
+
+/* ---- 상품 이미지 업로드 (재고 탭 · 등록/수정 모달) ---- */
+function handleProductImageUpload(e){
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 업로드해 주세요'); return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      // 저장 공간을 아끼기 위해 최대 500px로 축소 후 압축
+      const MAX = 500;
+      const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d');
+      cx.fillStyle = '#ffffff';           // 투명 PNG가 검게 변하지 않도록 흰 배경
+      cx.fillRect(0, 0, w, h);
+      cx.drawImage(img, 0, 0, w, h);
+      pendingProductImage = cv.toDataURL('image/jpeg', 0.85);
+      renderProductImagePreview();
+    };
+    img.onerror = ()=> toast('이미지를 읽지 못했습니다');
+    img.src = reader.result;
+  };
+  reader.onerror = ()=> toast('이미지를 읽지 못했습니다');
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+function removeProductImage(){
+  pendingProductImage = null;
+  renderProductImagePreview();
+}
+function renderProductImagePreview(){
+  const img = document.getElementById('pmImgPreview');
+  const ph  = document.getElementById('pmImgPlaceholder');
+  const rm  = document.getElementById('pmImgRemoveBtn');
+  if(pendingProductImage){
+    img.src = pendingProductImage;
+    img.style.display = 'block';
+    ph.style.display = 'none';
+    rm.style.display = 'inline-block';
+  }else{
+    img.removeAttribute('src');
+    img.style.display = 'none';
+    ph.style.display = 'block';
+    rm.style.display = 'none';
+  }
+}
+
+function deleteProduct(){
+  if(!editingId) return;
+  openConfirm('상품 삭제', '이 상품을 목록에서 삭제할까요? 판매 기록은 유지됩니다.', ()=>{
+    products = products.filter(x=>x.id!==editingId);
+    delete cart[editingId];
+    save(LS.products, products);
+    closeProductModal();
+    renderInv(); renderGrid(); renderCart();
+    toast('삭제했습니다');
+  });
+}
+
+/* ================= account ================= */
+function saveAcct(){
+  acct.bank   = document.getElementById('setBank').value.trim();
+  acct.num    = document.getElementById('setAcct').value.trim();
+  acct.holder = document.getElementById('setHolder').value.trim();
+  if(save(LS.acct, acct)) toast('계좌 정보를 저장했습니다');
+}
+function openAcct(){
+  document.getElementById('acctBank').textContent   = acct.bank || '은행명 미설정';
+  document.getElementById('acctNum').textContent    = acct.num || '재고 탭에서 계좌를 설정해 주세요';
+  document.getElementById('acctHolder').textContent = acct.holder ? '예금주 · ' + acct.holder : '';
+  const qrWrap = document.getElementById('acctQrWrap');
+  if(acct.qr){
+    document.getElementById('acctQr').src = acct.qr;
+    qrWrap.style.display = 'block';
+  }else{
+    qrWrap.style.display = 'none';
+  }
+  const amtBox = document.getElementById('acctPayAmt');
+  const total = (payMethod === '계좌이체') ? cartTotal() : 0;
+  if(total > 0){
+    document.getElementById('acctPayAmtV').textContent = total.toLocaleString('ko-KR') + '원';
+    amtBox.style.display = 'block';
+  }else{
+    amtBox.style.display = 'none';
+  }
+  document.getElementById('copyMsg').textContent = '';
+  document.getElementById('acctOverlay').classList.add('on');
+}
+function closeAcct(){
+  document.getElementById('acctOverlay').classList.remove('on');
+}
+function copyAcct(){
+  if(!acct.num){ toast('계좌번호가 없습니다'); return; }
+  const text = `${acct.bank} ${acct.num} ${acct.holder}`.trim();
+  const done = ()=>{ document.getElementById('copyMsg').textContent = '복사되었습니다!'; };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
+  }else{
+    fallbackCopy(text, done);
+  }
+}
+function fallbackCopy(text, done){
+  const ta = document.createElement('textarea');
+  ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); done(); }catch(e){ toast('복사에 실패했습니다'); }
+  document.body.removeChild(ta);
+}
+
+function handleQrUpload(e){
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 업로드해 주세요'); return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      // 저장 공간을 아끼기 위해 최대 600px로 축소 후 압축
+      const MAX = 600;
+      const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d');
+      cx.fillStyle = '#ffffff';           // 투명 PNG가 검게 변하지 않도록 흰 배경
+      cx.fillRect(0, 0, w, h);
+      cx.drawImage(img, 0, 0, w, h);
+      const prev = acct.qr;
+      acct.qr = cv.toDataURL('image/jpeg', 0.9);
+      if(save(LS.acct, acct)){
+        renderQrPreview();
+        toast('QR 이미지를 저장했습니다');
+      }else{
+        if(prev === undefined) delete acct.qr; else acct.qr = prev;
+        renderQrPreview();
+      }
+    };
+    img.onerror = ()=> toast('이미지를 읽지 못했습니다');
+    img.src = reader.result;
+  };
+  reader.onerror = ()=> toast('이미지를 읽지 못했습니다');
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+function removeQr(){
+  openConfirm('QR 이미지 제거', 'QR 이미지를 삭제할까요?', ()=>{
+    delete acct.qr;
+    save(LS.acct, acct);
+    renderQrPreview();
+    toast('QR 이미지를 제거했습니다');
+  });
+}
+function renderQrPreview(){
+  const img = document.getElementById('qrPreview');
+  const ph  = document.getElementById('qrPlaceholder');
+  const rm  = document.getElementById('qrRemoveBtn');
+  if(acct.qr){
+    img.src = acct.qr;
+    img.style.display = 'block';
+    ph.style.display = 'none';
+    rm.style.display = 'inline-block';
+  }else{
+    img.removeAttribute('src');
+    img.style.display = 'none';
+    ph.style.display = 'block';
+    rm.style.display = 'none';
+  }
+}
+
+/* ================= pre-order survey QR ================= */
+function openSurvey(){
+  const wrap = document.getElementById('surveyQrWrap');
+  const empty = document.getElementById('surveyEmptyMsg');
+  if(survey.qr){
+    document.getElementById('surveyQrPopup').src = survey.qr;
+    wrap.style.display = 'block';
+    empty.style.display = 'none';
+  }else{
+    wrap.style.display = 'none';
+    empty.style.display = 'block';
+  }
+  document.getElementById('surveyOverlay').classList.add('on');
+}
+function closeSurvey(){
+  document.getElementById('surveyOverlay').classList.remove('on');
+}
+function handleSurveyQrUpload(e){
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 업로드해 주세요'); return; }
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    const img = new Image();
+    img.onload = ()=>{
+      // 저장 공간을 아끼기 위해 최대 600px로 축소 후 압축
+      const MAX = 600;
+      const scale = Math.min(1, MAX / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      const cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      const cx = cv.getContext('2d');
+      cx.fillStyle = '#ffffff';           // 투명 PNG가 검게 변하지 않도록 흰 배경
+      cx.fillRect(0, 0, w, h);
+      cx.drawImage(img, 0, 0, w, h);
+      const prev = survey.qr;
+      survey.qr = cv.toDataURL('image/jpeg', 0.9);
+      if(save(LS.survey, survey)){
+        renderSurveyQrPreview();
+        toast('설문 QR 이미지를 저장했습니다');
+      }else{
+        if(prev === undefined) delete survey.qr; else survey.qr = prev;
+        renderSurveyQrPreview();
+      }
+    };
+    img.onerror = ()=> toast('이미지를 읽지 못했습니다');
+    img.src = reader.result;
+  };
+  reader.onerror = ()=> toast('이미지를 읽지 못했습니다');
+  reader.readAsDataURL(file);
+  e.target.value = '';
+}
+function removeSurveyQr(){
+  openConfirm('QR 이미지 제거', '선주문 설문 QR 이미지를 삭제할까요?', ()=>{
+    delete survey.qr;
+    save(LS.survey, survey);
+    renderSurveyQrPreview();
+    toast('설문 QR 이미지를 제거했습니다');
+  });
+}
+function renderSurveyQrPreview(){
+  const img = document.getElementById('surveyQrImgPreview');
+  const ph  = document.getElementById('surveyQrImgPlaceholder');
+  const rm  = document.getElementById('surveyQrRemoveBtn');
+  if(survey.qr){
+    img.src = survey.qr;
+    img.style.display = 'block';
+    ph.style.display = 'none';
+    rm.style.display = 'inline-block';
+  }else{
+    img.removeAttribute('src');
+    img.style.display = 'none';
+    ph.style.display = 'block';
+    rm.style.display = 'none';
+  }
+}
+
+/* ================= log & stats ================= */
+function isToday(ts){
+  const d = new Date(ts), n = new Date();
+  return d.getFullYear()===n.getFullYear() && d.getMonth()===n.getMonth() && d.getDate()===n.getDate();
+}
+function renderTodayTotal(){
+  const t = sales.filter(s=>isToday(s.ts)).reduce((a,s)=>a+s.total,0);
+  document.getElementById('todayTotalV').textContent = t.toLocaleString('ko-KR');
+}
+function renderLog(){
+  const sum = m => sales.filter(s=>s.method===m).reduce((a,s)=>a+s.total,0);
+  document.getElementById('stTotal').textContent = sales.reduce((a,s)=>a+s.total,0).toLocaleString('ko-KR');
+  document.getElementById('stCount').textContent = sales.length;
+  document.getElementById('stCash').textContent  = sum('현금').toLocaleString('ko-KR');
+  document.getElementById('stXfer').textContent  = sum('계좌이체').toLocaleString('ko-KR');
+  document.getElementById('stCard').textContent  = sum('카드').toLocaleString('ko-KR');
+
+  const box = document.getElementById('logRows');
+  box.innerHTML = '';
+  if(!sales.length){
+    box.innerHTML = '<div class="empty">판매 기록이 없습니다</div>';
+    return;
+  }
+  [...sales].reverse().forEach(s=>{
+    const d = new Date(s.ts);
+    const time = `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    const itemsTxt = s.items.map(i=>`${esc(i.name)} ×${i.qty}`).join(', ');
+    const r = document.createElement('div');
+    r.className = 'log-row';
+    r.innerHTML = `
+      <div class="lr-top">
+        <span class="lt">${time}</span>
+        <span class="lm">${s.method}</span>
+        <span class="la">${s.total.toLocaleString('ko-KR')}</span>
+      </div>
+      <div class="li">${itemsTxt}</div>
+      <div class="lr-bottom"><button class="btn btn-sm" onclick="undoSale('${s.id}')">취소 (재고 복구)</button></div>`;
+    box.appendChild(r);
+  });
+}
+function undoSale(id){
+  const s = sales.find(x=>x.id===id);
+  if(!s) return;
+  openConfirm('판매 취소', `${won(s.total)} 판매 기록을 삭제하고 재고를 복구할까요?`, ()=>{
+    let missing = 0;
+    s.items.forEach(it=>{
+      const p = products.find(x=>x.id===it.pid) || products.find(x=>x.name===it.name);
+      if(p) p.stock += it.qty; else missing++;
+    });
+    sales = sales.filter(x=>x.id!==id);
+    save(LS.sales, sales); save(LS.products, products);
+    renderLog(); renderInv(); renderGrid(); renderTodayTotal();
+    toast(missing ? '판매를 취소했습니다 (삭제된 상품은 재고 복구 제외)' : '판매를 취소했습니다');
+  });
+}
+
+/* ================= data export ================= */
+function exportCSV(){
+  if(!sales.length){ toast('내보낼 기록이 없습니다'); return; }
+  let csv = '\uFEFF일시,결제수단,상품내역,합계\n';
+  sales.forEach(s=>{
+    const d = new Date(s.ts);
+    const dt = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+    const items = s.items.map(i=>`${i.name} x${i.qty}(${i.price})`).join(' / ');
+    csv += `${dt},${s.method},"${items.replace(/"/g,'""')}",${s.total}\n`;
+  });
+  downloadFile(csv, `boothluck_sales_${dateStamp()}.csv`, 'text/csv');
+}
+function backupJSON(){
+  const data = JSON.stringify({products, sales, acct, exported:new Date().toISOString()}, null, 2);
+  downloadFile(data, `boothluck_backup_${dateStamp()}.json`, 'application/json');
+}
+function downloadFile(content, name, type){
+  const blob = new Blob([content], {type: type+';charset=utf-8'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click();
+  setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  toast('내려받기를 시작합니다');
+}
+function dateStamp(){
+  const d = new Date();
+  return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+}
+function confirmReset(){
+  openConfirm('판매 기록 초기화', '모든 판매 기록이 삭제됩니다. 재고와 상품 목록은 유지됩니다. 먼저 CSV를 내려받으셨나요?', ()=>{
+    sales = [];
+    save(LS.sales, sales);
+    renderLog(); renderTodayTotal();
+    toast('판매 기록을 초기화했습니다');
+  });
+}
+
+/* ================= confirm modal ================= */
+let confirmCb = null;
+function openConfirm(title, body, cb){
+  document.getElementById('confirmTitle').textContent = title;
+  document.getElementById('confirmBody').textContent = body;
+  confirmCb = cb;
+  document.getElementById('confirmOverlay').classList.add('on');
+}
+function closeConfirm(){ document.getElementById('confirmOverlay').classList.remove('on'); confirmCb=null; }
+document.getElementById('confirmYes').onclick = ()=>{ const cb=confirmCb; closeConfirm(); if(cb)cb(); };
+
+/* ================= utils ================= */
+function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+let toastTimer = null;
+function toast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('show'); void t.offsetWidth;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
+}
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape'){
+    closeAcct(); closeSurvey(); closeProductModal(); closeConfirm();
+  }
+});
+
+/* ================= init ================= */
+(function init(){
+  document.getElementById('setBank').value   = acct.bank || '';
+  document.getElementById('setAcct').value   = acct.num || '';
+  document.getElementById('setHolder').value = acct.holder || '';
+  document.getElementById('todayTotal').style.display = 'none';
+  renderQrPreview();
+  renderSurveyQrPreview();
+  renderGrid(); renderCart(); renderInv(); renderTodayTotal();
+})();
+</script>
+</body>
+</html>

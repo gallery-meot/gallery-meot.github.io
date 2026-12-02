@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p95t5OMECOynEuYZ1LesCDtvn7dWXUxqtK5pRzco2p4='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT</title>
-<meta name="description" content="Tools for artists &amp; exhibitions. 작가와 전시를 위한 도구를 제공합니다.">
-<meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT"><meta property="og:description" content="Tools for artists &amp; exhibitions. 작가와 전시를 위한 도구를 제공합니다."><meta property="og:url" content="https://gallery-meot.github.io/"><meta property="og:image" content="https://gallery-meot.github.io/sim.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="작가와 전시를 위한 무료 도구. 전시 시뮬레이터, 인룸, Booth Luck.">
+<meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT"><meta property="og:description" content="작가와 전시를 위한 무료 도구. 전시 시뮬레이터, 인룸, Booth Luck."><meta property="og:url" content="https://gallery-meot.github.io/"><meta property="og:image" content="https://gallery-meot.github.io/sim.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
 :root{--bg:#f4f4f0;--panel:#ffffff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--accent:#151515;--navy:#151515}
@@ -29,6 +29,11 @@ h2{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin
 .card .b{padding:14px 16px 16px}
 .card b{display:block;font-size:16px;margin-bottom:4px}
 .card small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
+.card .hook{display:block;color:var(--ink);font-size:14px;font-weight:600;line-height:1.5;margin-bottom:8px}
+.feat{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.feat li{font-size:12.5px;line-height:1;padding:6px 9px;border-radius:999px;background:#f1f0ea;border:1px solid var(--line);color:var(--ink)}
+.card b .sub{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
+.card .calm{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}
 .card .go{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;font-size:14px}
 footer{margin-top:56px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
@@ -45,22 +50,37 @@ footer .cr{margin:10px 0 0;font-size:13px}
 .qr-pop b{display:block;font-size:14px}
 .qr-pop p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
 .qr-pop button{position:absolute;top:4px;right:4px;width:40px;height:40px;border:0;background:none;font-size:16px;color:var(--muted);cursor:pointer}
+.top{display:flex;gap:8px;align-items:center}
+a.lang{display:inline-flex;align-items:center;text-decoration:none;white-space:nowrap}
+@media(max-width:340px){.top .lang{padding:0 10px}header img{height:28px}}
+.card .thumb{display:flex;align-items:center;justify-content:center;gap:12px;aspect-ratio:1200/630;border-bottom:1px solid var(--line)}
+.thumb.bl{background:#efe9dc;color:#1e3aa0;font-weight:800;font-size:28px;letter-spacing:.02em}
+.thumb.bl i{font-style:normal}
+footer .legal a{font-size:13px}
 @media(max-width:560px){.intro{margin:36px 0 32px}.intro h1{font-size:26px}header img{height:32px}}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><img src="logo.png" alt="gallery MEOT"><button class="lang" id="langBtn">English</button></header>
+  <header><img src="logo.png" alt="gallery MEOT"><nav class="top"><a class="lang" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">English</button></nav></header>
   <section class="intro">
-    <h1 lang="en">Tools for artists &amp; exhibitions</h1>
-    <p lang="ko">작가와 전시를 위한 도구를 제공합니다</p>
-    <p class="note" data-en="Free · No sign-up">무료 · 가입 없음</p>
+    <h1 data-en="Free tools for artists &amp; exhibitions">작가와 전시를 위한 무료 도구</h1>
+    <p data-en="Hang your work on a gallery wall, try it in a room, and track your booth sales.">전시장 벽에 미리 걸어 보고, 집 벽에 걸어 보고, 부스 판매까지 기록해요.</p>
+    <p class="note" data-en="Free · No sign-up needed">무료 · 가입 없이 바로 써요</p>
   </section>
   <h2 data-en="Tools">도구</h2>
   <div class="grid">
     <a class="card" href="exhibition-simulator/">
-      <img src="sim.png" alt="3D로 본 전시장 벽에 작품이 걸린 모습" data-en-alt="Artworks hung on gallery walls, seen in 3D">
-      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터</b><small data-en="Plan your artwork layout on real wall dimensions.">실제 벽 치수에 맞춰 작품을 미리 걸어 보세요.</small><span class="go" data-en="Open →">열기 →</span></div>
+      <img src="sim.png" alt="흰 벽에 작품 네 점을 걸고 설치 치수를 적은 전시 배치도" data-en-alt="A wall layout plan with four works and install measurements">
+      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터 <span class="sub">전시 배치도 만들기</span></b><span class="hook" data-en="The hanging plan your gallery asks for. Hang your works and get install measurements.">갤러리에 낼 배치도, 걸어 보면 설치 치수까지 나와요.</span><ul class="feat"><li data-en="Plan as PDF / print">배치도 PDF·인쇄</li><li data-en="Install measurements">설치 치수 표기</li><li data-en="Walk through in 3D">3D로 걸어 보기</li><li data-en="Size only, no photo">사진 없이 크기만</li><li data-en="Artwork list (Excel)">작품 목록 엑셀</li></ul><span class="calm" data-en="Free · no sign-up · log in to continue on other devices">무료 · 가입 없이 바로 · 로그인하면 다른 기기에서 이어서</span><span class="go" data-en="Open →">열기 →</span></div>
+    </a>
+    <a class="card" href="inroom/">
+      <img src="inroom/rooms/K1-apt-living.jpg" alt="거실 벽 사진 (gallery MEOT가 AI로 만든 예시 공간)" data-en-alt="A living room wall (example room made by gallery MEOT with AI)">
+      <div class="b"><b data-en="InRoom">인룸 InRoom</b><small data-en="See your artwork on a real room wall, at true size.">내 작품을 실제 크기 그대로 방 벽에 걸어 보세요.</small><span class="go" data-en="Open →">열기 →</span></div>
+    </a>
+    <a class="card" href="boothluck/">
+      <div class="thumb bl" aria-hidden="true"><span>Booth Luck</span><i>🤞</i></div>
+      <div class="b"><b>Booth Luck</b><small data-en="Record art fair and market booth sales on your phone.">아트페어·마켓 부스 판매를 폰으로 바로 기록해요.</small><span class="go" data-en="Open →">열기 →</span></div>
     </a>
   </div>
   <footer>
@@ -73,7 +93,8 @@ footer .cr{margin:10px 0 0;font-size:13px}
     <div class="row">
       <a id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer" data-en="☕ Buy me a coffee">☕ 커피 한 잔으로 응원하기</a><span class="sep" id="tipSep">·</span><a class="kofi" id="tipKofi" href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer">Ko-fi</a>
     </div>
-    <p class="pv" data-en="All tools run only in your browser. Photos you open are never sent to a server, and gallery MEOT does not collect or store any user data.">모든 도구는 브라우저에서만 작동합니다. 불러온 사진은 서버로 전송되지 않으며, gallery MEOT는 이용자 데이터를 수집하거나 저장하지 않습니다.</p>
+    <p class="pv" data-en="All tools run only in your browser. Photos you open are never sent to a server. Logging in is optional. When you do, we keep your email, and with cloud save, that work and its photos.">모든 도구는 브라우저에서만 작동합니다. 불러온 사진은 서버로 전송되지 않습니다. 로그인은 선택입니다. 로그인하면 이메일 주소를, 클라우드 저장을 쓰면 그 작업 내용과 사진을 보관합니다.</p>
+    <div class="row legal"><a href="terms/" data-en="Terms">이용약관</a><span class="sep">·</span><a href="privacy/" data-en="Privacy"><b>개인정보 처리방침</b></a></div>
     <p class="cr">© gallery MEOT</p>
   </footer>
 </div>

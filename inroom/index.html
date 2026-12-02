@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fwtl2QFElVZ7MQf+EY/oFGuYu0vY0+CjOcqWS84m9H4='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>인룸 InRoom — 내 작품 걸어보기 · gallery MEOT</title>
+<meta name="description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="gallery MEOT">
+<meta property="og:title" content="인룸 InRoom — 내 작품 걸어보기">
+<meta property="og:description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
+<meta property="og:url" content="https://gallery-meot.github.io/inroom/">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+<style>
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--faint:#8c8c88;--line:#e2e2dc;--line2:#cfcfc8;--accent:#151515;--soft:#ecebe6;--warn:#a04a2a;--guide:#2f6fd0;--ref:#d23a2a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
+button,input,select{font:inherit;color:inherit}
+.top{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel)}
+.top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.top .sub{color:var(--muted);font-size:13px}
+.top .sp{flex:1}
+.btn{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:7px 12px;line-height:1.25;cursor:pointer;white-space:nowrap}
+.btn:hover:not(:disabled){background:#f6f6f2}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.primary:hover:not(:disabled){background:#333}
+.btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.sm{padding:5px 9px;font-size:13px}
+.btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--guide);outline-offset:2px}
+.main{flex:1;display:flex;min-height:0}
+.stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:16px;gap:10px}
+.cwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;background:var(--soft);border-radius:12px;overflow:hidden;position:relative}
+canvas#cv{max-width:100%;max-height:100%;display:block;touch-action:none;border-radius:4px;box-shadow:0 2px 14px rgba(0,0,0,.08)}
+.hint{color:var(--muted);font-size:13px;min-height:18px}
+.hint b{color:var(--ink)}
+.readout{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted)}
+.readout b{color:var(--ink);font-weight:600}
+.side{width:340px;flex:none;border-left:1px solid var(--line);background:var(--panel);overflow:auto;padding:14px 16px 24px}
+.sec{border-bottom:1px solid var(--line);padding:12px 0 14px}
+.sec:last-child{border-bottom:0}
+.sec h2{font-size:13px;margin:0 0 10px;font-weight:700;display:flex;align-items:center;gap:6px}
+.sec h2 .n{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px}
+.bgs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bgs button{border:1px solid var(--line);border-radius:8px;padding:0;background:#fff;cursor:pointer;overflow:hidden;text-align:left}
+.bgs button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.bgs img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;background:#e9e7e1}
+.bgs span{display:block;font-size:11px;padding:4px 6px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
+.row label{color:var(--muted);font-size:13px}
+input[type=number]{width:76px;border:1px solid var(--line2);border-radius:6px;padding:5px 7px;background:#fff}
+input[type=range]{flex:1;min-width:120px}
+select{border:1px solid var(--line2);border-radius:6px;padding:5px 7px;background:#fff;max-width:100%}
+.note{font-size:12px;color:var(--faint);line-height:1.55;margin:6px 0 0}
+.warn{font-size:12px;color:var(--warn);line-height:1.5;margin:6px 0 0}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.calbox{background:#f8f8f5;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:6px 10px;cursor:pointer;font-size:13px}
+.seg button+button{border-left:1px solid var(--line2)}
+.seg button.on{background:var(--ink);color:#fff}
+.radio{display:flex;align-items:flex-start;gap:6px;margin:6px 0;font-size:13px;line-height:1.45}
+.radio input{margin-top:3px}
+footer.credit{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 16px;border-top:1px solid var(--line);background:var(--panel);font-size:12px;color:var(--muted)}
+footer.credit a{color:var(--ink);font-weight:600;text-decoration:none}
+footer.credit a:hover{text-decoration:underline}
+footer.credit .sp{flex:1}
+.drop{position:absolute;inset:0;display:grid;place-items:center;background:rgba(21,21,21,.55);color:#fff;font-size:18px;font-weight:600;pointer-events:none}
+@media(max-width:860px){
+  body{height:auto}
+  .main{flex-direction:column}
+  .side{width:auto;border-left:0;border-top:1px solid var(--line)}
+  .cwrap{min-height:56vw}
+  .top .sub{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <h1 data-en="InRoom">인룸</h1>
+  <span class="sub" data-en="View your art in a room, at true scale">내 작품, 실제 크기로 방에 걸어 보기</span>
+  <span class="sp"></span>
+  <a class="btn sm" href="../" data-en="All tools">도구 모음</a>
+  <button class="btn sm" id="langBtn">English</button>
+  <button class="btn primary" id="saveBtn" data-en="Save image">이미지 저장</button>
+</div>
+<div class="main">
+  <div class="stage">
+    <div class="cwrap" id="cwrap"><canvas id="cv" tabindex="0" aria-label="인룸 미리보기"></canvas><div class="drop" id="drop" hidden data-en="Drop a photo">사진을 놓으세요</div></div>
+    <div class="hint" id="hint"></div>
+    <div class="readout" id="readout"></div>
+  </div>
+  <aside class="side">
+    <div class="sec">
+      <h2><span class="n">1</span><span data-en="Room">공간</span></h2>
+      <div class="bgs" id="bgs"></div>
+      <div class="row">
+        <button class="btn sm" id="roomBtn" data-en="+ My room photo">＋ 내 공간 사진</button>
+        <input type="file" id="roomFile" accept="image/*" hidden>
+      </div>
+      <p class="note" data-en="Example rooms are images made by gallery MEOT with AI. Sizes are measured from the picture, so allow a few cm. Your own photo works best when taken straight-on.">예시 공간은 gallery MEOT가 AI로 만든 이미지예요. 크기는 그림을 보고 잰 값이라 몇 cm 차이가 날 수 있어요. 내 사진은 벽을 정면에서 찍을수록 정확해요.</p>
+      <div id="calSec" hidden>
+        <div class="calbox">
+          <div class="row" style="margin-top:0"><b style="font-size:13px" data-en="Set the scale">기준 잡기</b><span class="note" style="margin:0" data-en="Press a step, then draw on the photo.">단추를 누르고 사진 위에서 정해요</span></div>
+          <div class="steps">
+            <button class="btn sm" data-tool="scale" data-en="① Size">① 크기 기준</button>
+            <button class="btn sm" data-tool="ref" data-en="② Base line">② 기준선</button>
+            <button class="btn sm" data-tool="wall" data-en="③ Wall area">③ 벽 범위</button>
+          </div>
+          <div class="row"><label data-en="① Real length of the line">① 그은 선의 실제 길이</label><input type="number" id="scaleCm" min="1" step="0.1"><span>cm</span></div>
+          <div class="row"><label data-en="② Base line height from floor">② 기준선 높이 (바닥에서)</label><input type="number" id="refCm" min="0" step="0.1"><span>cm</span></div>
+          <p class="note" data-en="① Drag across something you know the width of (a sofa, a door, a table). ② Click the top of the furniture, or the floor line (0 cm). ③ Drag the area of wall where art can go.">① 폭을 아는 물건(소파, 문, 탁자) 위로 선을 그어요. ② 가구 윗면이나 벽과 바닥이 만나는 선(0cm)을 눌러요. ③ 작품을 걸 수 있는 벽을 네모로 그려요.</p>
+          <p class="warn" id="calWarn"></p>
+        </div>
+      </div>
+    </div>
+    <div class="sec">
+      <h2><span class="n">2</span><span data-en="Artwork">작품</span></h2>
+      <div class="row">
+        <button class="btn sm" id="artBtn" data-en="+ Artwork photo">＋ 작품 사진</button>
+        <input type="file" id="artFile" accept="image/*" hidden>
+        <button class="btn sm" id="artClear" hidden data-en="Remove photo">사진 빼기</button>
+      </div>
+      <div class="row">
+        <label data-en="Size">크기</label>
+        <select id="hosu"></select>
+      </div>
+      <div class="row">
+        <label data-en="W">가로</label><input type="number" id="wCm" min="5" max="600" step="0.1"><span>×</span>
+        <label data-en="H">세로</label><input type="number" id="hCm" min="5" max="600" step="0.1"><span>cm</span>
+      </div>
+      <div class="row">
+        <label><input type="checkbox" id="lock" checked> <span data-en="Keep photo ratio">사진 비율 유지</span></label>
+        <button class="btn sm" id="rotBtn" data-en="Swap W/H">가로·세로 바꾸기</button>
+      </div>
+      <div class="row">
+        <label data-en="Frame">액자</label>
+        <div class="seg" id="frameSeg">
+          <button data-f="none" data-en="None">없음</button>
+          <button data-f="black" data-en="Black">검정</button>
+          <button data-f="wood" data-en="Wood">나무</button>
+          <button data-f="white" data-en="White">흰색</button>
+        </div>
+      </div>
+      <div class="row">
+        <label data-en="Mat">매트</label>
+        <input type="range" id="mat" min="0" max="12" step="0.5"><span id="matV"></span>
+      </div>
+      <p class="note" data-en="Size is the artwork itself. The frame and mat are added outside it.">크기는 작품 자체예요. 액자와 매트는 그 바깥에 더해져요.</p>
+    </div>
+    <div class="sec">
+      <h2><span class="n">3</span><span data-en="Hanging height">거는 높이</span></h2>
+      <label class="radio"><input type="radio" name="pm" value="above"><span><span data-en="Above the base line: gap to the bottom of the frame">기준선(가구 윗면) 위에: 액자 아랫변까지</span> <input type="number" id="gap" min="0" max="200" step="1"> cm</span></label>
+      <label class="radio"><input type="radio" name="pm" value="center"><span><span data-en="Center height from the floor">바닥에서 작품 가운데까지</span> <input type="number" id="ctr" min="20" max="400" step="1"> cm</span></label>
+      <div class="row"><label data-en="Left/right from the wall center">벽 가운데에서 좌우</label><input type="number" id="dx" step="1"><span>cm</span><button class="btn sm" id="centerBtn" data-en="Center">가운데로</button></div>
+      <p class="note" data-en="Drag the artwork to move it, or a corner to resize. Arrow keys nudge 1 cm. Above furniture, 15–25 cm is common. On an empty wall, the center is often 145–150 cm.">그림 위에서 작품을 끌어 옮기고, 모서리로 크기를 바꿀 수 있어요. 방향키로 1cm씩 옮겨요. 가구 위라면 15~25cm, 빈 벽이라면 가운데 145~150cm를 흔히 써요.</p>
+    </div>
+    <div class="sec">
+      <p class="note" data-en="Photos stay in your browser. Nothing is uploaded or stored.">사진은 브라우저 안에서만 쓰이고, 어디에도 올라가거나 저장되지 않아요.</p>
+    </div>
+  </aside>
+</div>
+<footer class="credit">
+  <span data-en="InRoom · made by gallery MEOT">인룸 · made by gallery MEOT</span>
+  <span class="sp"></span>
+  <a id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer" data-en="☕ Buy me a coffee">☕ 커피 한 잔으로 응원하기</a>
+</footer>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const KEY='exhibit-sim-lang';
+const LANG=(()=>{try{const v=localStorage.getItem(KEY);if(v==='ko'||v==='en')return v;}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en';})();
+const EN=LANG==='en';
+const TR=(ko,en)=>EN?en:ko;
+document.documentElement.lang=LANG;
+if(EN){$$('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.title='InRoom — View your art in a room · gallery MEOT';$('#tipLink').href='https://ko-fi.com/gallerymeot';}
+$('#langBtn').textContent=EN?'한국어':'English';
+$('#langBtn').onclick=()=>{try{localStorage.setItem(KEY,EN?'ko':'en');}catch(e){}location.reload();};
+
+const CREDIT='gallery MEOT',CREDIT_TXT='made by '+CREDIT;
+const WOOD='#b08a5a';
+const FRAMES={none:{w:0,c:null},black:{w:2,c:'#1d1d1d'},wood:{w:2.5,c:WOOD},white:{w:2.5,c:'#f1f0ec'}};
+// 한국 호수 (F형, 긴 변 × 짧은 변, cm)
+const HOSU=[['0F',18,14],['1F',22.7,15.8],['3F',27.3,22],['4F',33.4,24.2],['6F',40.9,31.8],['8F',45.5,37.9],['10F',53,45.5],['12F',60.6,50],['15F',65.1,53],['20F',72.7,60.6],['25F',80.3,65.1],['30F',90.9,72.7],['40F',100,80.3],['50F',116.8,91],['60F',130.3,97],['80F',145.5,112.1],['100F',162.2,130.3]];
+
+/* ---------------- 예시 공간 ----------------
+   gallery MEOT 운영자가 GPT 이미지 생성으로 만든 배경 22장(2026-11-18·19, 12-01). 1536×1024.
+   ppc: 1cm당 픽셀, refY/refH: 기준선(가구 윗면) 위치와 바닥에서의 높이, gap: 가구 윗면~액자 아랫변(0이면 빈 벽, 가운데 145cm),
+   wall: 작품을 걸 수 있는 벽, cx: 가구 가운데(작품 가로 기준). 값은 그림을 보고 잰 것이라 몇 cm 오차가 있을 수 있음 */
+const W=1536,H=1024;
+const ROOMS=[
+  {id:'K1-apt-living',ko:'아파트 거실',en:'Apartment living',tier:'apt',ppc:4.4,refY:563,refH:69.8,gap:22,wall:[230,90,1030,455],cx:770},
+  {id:'K2-apt-bedroom',ko:'아파트 침실',en:'Apartment bedroom',tier:'apt',ppc:3.39,refY:500,refH:84.1,gap:18,wall:[200,40,1280,440],cx:775},
+  {id:'K3-apt-dining',ko:'아파트 다이닝',en:'Apartment dining',tier:'apt',ppc:3.5,refY:828,refH:0,gap:0,wall:[170,80,1270,520],cx:766,ctr:140},
+  {id:'K4-apt-hallway',ko:'복도·현관',en:'Hallway',tier:'apt',ppc:4.2,refY:617,refH:77.6,gap:18,wall:[120,50,1260,550],cx:755},
+  {id:'K5-sage-living-evening',ko:'회녹색 거실 · 저녁',en:'Sage living · evening',tier:'apt',ppc:4.6,refY:580,refH:75.0,gap:22,wall:[200,60,1140,500],cx:833},
+  {id:'K6-dark-cabinet-dining',ko:'짙은 나무장 다이닝',en:'Dark cabinet dining',tier:'apt',ppc:4.6,refY:690,refH:55.4,gap:18,wall:[200,40,900,630],cx:785},
+  {id:'K7-small-study-room',ko:'작은 서재방',en:'Small study',tier:'apt',ppc:4.0,refY:657,refH:65.8,gap:18,wall:[160,40,1340,595],cx:757},
+  {id:'L1-hotel-suite',ko:'호텔 스위트 침실',en:'Hotel suite bedroom',tier:'lux',ppc:3.0,refY:482,refH:110.0,gap:18,wall:[240,115,1180,350],cx:768},
+  {id:'L1-hotel-suite-2',ko:'호텔 스위트 침실 2',en:'Hotel suite bedroom 2',tier:'lux',ppc:3.9,refY:521,refH:101.0,gap:18,wall:[110,10,1400,495],cx:768},
+  {id:'L2-hotel-lounge',ko:'호텔 라운지',en:'Hotel lounge',tier:'lux',ppc:3.6,refY:633,refH:66.4,gap:22,wall:[190,30,1130,585],cx:756},
+  {id:'L3-gallery-living',ko:'갤러리풍 거실',en:'Gallery-style living',tier:'lux',ppc:4.7,refY:560,refH:75.5,gap:22,wall:[200,20,1140,525],cx:770},
+  {id:'L4-dining',ko:'다이닝룸',en:'Dining room',tier:'lux',ppc:4.9,refY:613,refH:70.4,gap:18,wall:[150,20,1300,575],cx:766},
+  {id:'L5-foyer',ko:'현관 포이어',en:'Foyer',tier:'lux',ppc:3.79,refY:662,refH:79.9,gap:18,wall:[100,20,1350,625],cx:761},
+  {id:'L5-foyer-2',ko:'현관 포이어 2',en:'Foyer 2',tier:'lux',ppc:3.06,refY:720,refH:80.1,gap:18,wall:[120,20,1300,685],cx:757},
+  {id:'L6-library',ko:'서재 라운지',en:'Library lounge',tier:'lux',ppc:3.8,refY:845,refH:0,gap:0,wall:[130,30,1380,770],cx:1217},
+  {id:'L7-navy-lounge-evening',ko:'남색 벽 라운지 · 저녁',en:'Navy lounge · evening',tier:'lux',ppc:4.6,refY:598,refH:71.1,gap:22,wall:[160,40,1220,535],cx:768},
+  {id:'L8-walnut-panel-study',ko:'월넛 판벽 서재',en:'Walnut panel study',tier:'lux',ppc:3.6,refY:682,refH:64.7,gap:18,wall:[120,40,1300,615],cx:753},
+  {id:'L9-concrete-loft',ko:'콘크리트 로프트',en:'Concrete loft',tier:'lux',ppc:3.5,refY:875,refH:0,gap:0,wall:[120,110,1100,640],cx:768},
+  {id:'L10-hanok-maru',ko:'한옥 대청마루',en:'Hanok maru',tier:'lux',ppc:4.1,refY:672,refH:56.1,gap:28,wall:[240,150,1140,500],cx:765},
+  {id:'L11-marble-lobby',ko:'대리석 로비',en:'Marble lobby',tier:'lux',ppc:3.75,refY:865,refH:0,gap:0,wall:[210,40,1120,670],cx:765},
+  {id:'L12-refined-hotel-bedroom',ko:'호텔 침실 · 은은한 빛',en:'Hotel bedroom · soft light',tier:'lux',ppc:3.6,refY:528,refH:89.4,gap:18,wall:[235,40,1092,470],cx:780},
+  {id:'L13-city-suite-evening',ko:'도시 스위트 · 저녁',en:'City suite · evening',tier:'lux',ppc:3.04,refY:528,refH:95.4,gap:18,wall:[30,60,1162,455],cx:610},
+];
+const TIER={apt:['아파트','Apartment'],lux:['고급','Premium']};
+const roomImgs={};
+function roomImage(r){return roomImgs[r.id]||(roomImgs[r.id]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=`rooms/${r.id}.jpg`;}));}
+
+/* ---------------- 상태 ---------------- */
+const S={
+  room:null,          // ROOMS 원소 또는 null(내 사진)
+  bg:null,bw:W,bh:H,  // 그릴 배경(canvas 또는 img)과 크기
+  cal:{ppc:4,refY:500,refH:80,wall:[0,0,W,H],line:null,ok:true},
+  art:{img:null,w:72.7,h:60.6,frame:'wood',mat:0},
+  pl:{mode:'above',gap:22,ctr:145,dx:0},
+  tool:null,
+};
+const cv=$('#cv'),ctx=cv.getContext('2d');
+
+let roomReq=0;
+async function useRoom(r){
+  const my=++roomReq;S.room=r;syncUI();
+  let im;try{im=await roomImage(r);}catch(e){delete roomImgs[r.id];$('#hint').textContent=TR('배경을 불러오지 못했어요. 다시 눌러 주세요.','Could not load this room. Please try again.');return;}
+  if(my!==roomReq)return;
+  S.bg=im;S.bw=W;S.bh=H;
+  S.cal={ppc:r.ppc,refY:r.refY,refH:r.refH,wall:r.wall.slice(),cx:r.cx,line:null,ok:true};
+  if(r.gap>0){S.pl.mode='above';S.pl.gap=r.gap;}else{S.pl.mode='center';S.pl.ctr=r.ctr||145;}
+  S.pl.dx=0;S.tool=null;$('#calSec').hidden=true;syncUI();draw();
+}
+function usePhoto(img){
+  S.room=null;S.bg=img;S.bw=img.naturalWidth;S.bh=img.naturalHeight;
+  const w=S.bw,h=S.bh;
+  S.cal={ppc:w/400,refY:h*.82,refH:0,wall:[w*.1,h*.08,w*.8,h*.62],cx:null,line:null,ok:false,refSet:false,scaleSet:false};
+  S.pl.mode='center';S.pl.ctr=145;S.pl.dx=0;
+  $('#calSec').hidden=false;setTool('scale');syncUI();draw();
+}
+
+/* ---------------- 계산 ---------------- */
+function frameOuter(){const a=S.art,fr=FRAMES[a.frame];const add=(fr.w+a.mat)*2;return{w:a.w+add,h:a.h+add};}
+function placement(){
+  const c=S.cal,p=c.ppc,o=frameOuter();
+  const floorY=c.refY+c.refH*p;
+  const cx=baseX()+S.pl.dx*p;
+  let cy;
+  if(S.pl.mode==='above'){const bottom=c.refY-S.pl.gap*p;cy=bottom-o.h*p/2;}
+  else cy=floorY-S.pl.ctr*p;
+  return{cx,cy,w:o.w*p,h:o.h*p,floorY};
+}
+function baseX(){const c=S.cal;return c.cx!=null?c.cx:c.wall[0]+c.wall[2]/2;}
+function heights(){
+  const pl=placement(),p=S.cal.ppc,o=frameOuter();
+  const ctr=(pl.floorY-pl.cy)/p,bottom=ctr-o.h/2,top=ctr+o.h/2;
+  return{ctr,bottom,top,aboveRef:bottom-S.cal.refH};
+}
+
+/* ---------------- 그리기 ---------------- */
+function drawArt(c,pl,p){
+  const a=S.art,fr=FRAMES[a.frame];
+  const x=pl.cx-pl.w/2,y=pl.cy-pl.h/2;
+  c.save();
+  c.shadowColor='rgba(0,0,0,.30)';c.shadowBlur=1.6*p;c.shadowOffsetX=0.25*p;c.shadowOffsetY=0.7*p;
+  c.fillStyle=fr.c||'#f4f3ef';c.fillRect(x,y,pl.w,pl.h);
+  c.restore();
+  const fw=fr.w*p,mw=a.mat*p;
+  if(fr.c){ // 액자 안쪽 그림자로 깊이감
+    c.fillStyle=fr.c;c.fillRect(x,y,pl.w,pl.h);
+    c.strokeStyle='rgba(0,0,0,.18)';c.lineWidth=Math.max(1,p*.15);c.strokeRect(x+fw-c.lineWidth/2,y+fw-c.lineWidth/2,pl.w-2*fw+c.lineWidth,pl.h-2*fw+c.lineWidth);
+    if(a.frame==='wood'){const g=c.createLinearGradient(x,y,x+pl.w,y+pl.h);g.addColorStop(0,'rgba(255,255,255,.10)');g.addColorStop(1,'rgba(0,0,0,.10)');c.fillStyle=g;c.fillRect(x,y,pl.w,fw);c.fillRect(x,y+pl.h-fw,pl.w,fw);c.fillRect(x,y,fw,pl.h);c.fillRect(x+pl.w-fw,y,fw,pl.h);}
+  }
+  if(mw>0){c.fillStyle='#f7f6f2';c.fillRect(x+fw,y+fw,pl.w-2*fw,pl.h-2*fw);}
+  const ix=x+fw+mw,iy=y+fw+mw,iw=pl.w-2*(fw+mw),ih=pl.h-2*(fw+mw);
+  if(mw>0){c.strokeStyle='rgba(0,0,0,.10)';c.lineWidth=Math.max(1,p*.2);c.strokeRect(ix,iy,iw,ih);}
+  if(a.img){
+    const ir=a.img.naturalWidth/a.img.naturalHeight,br=iw/ih;let sx=0,sy=0,sw=a.img.naturalWidth,sh=a.img.naturalHeight;
+    if(ir>br){sw=sh*br;sx=(a.img.naturalWidth-sw)/2;}else{sh=sw/br;sy=(a.img.naturalHeight-sh)/2;}
+    c.drawImage(a.img,sx,sy,sw,sh,ix,iy,iw,ih);
+  }else{
+    c.fillStyle='#e9e7e1';c.fillRect(ix,iy,iw,ih);
+    c.fillStyle='#8c8c88';c.font=`${Math.max(12,Math.min(iw,ih)*.09)}px Pretendard, sans-serif`;c.textAlign='center';c.textBaseline='middle';
+    c.fillText(TR('작품 사진','Artwork photo'),ix+iw/2,iy+ih/2-ih*.06);
+    c.fillText(`${fmt(a.w)} × ${fmt(a.h)} cm`,ix+iw/2,iy+ih/2+ih*.08);
+  }
+}
+function render(c,guides){
+  c.clearRect(0,0,S.bw,S.bh);
+  c.drawImage(S.bg,0,0,S.bw,S.bh);
+  const p=S.cal.ppc,pl=placement();
+  drawArt(c,pl,p);
+  if(!guides)return;
+  const k=S.bw/1600,lw=Math.max(2,2.5*k);
+  const wl=S.cal.wall;
+  c.save();c.setLineDash([12*k,8*k]);c.strokeStyle='rgba(47,111,208,.8)';c.lineWidth=lw;c.strokeRect(wl[0],wl[1],wl[2],wl[3]);c.restore();
+  c.strokeStyle='rgba(210,58,42,.85)';c.lineWidth=lw;c.beginPath();c.moveTo(0,S.cal.refY);c.lineTo(S.bw,S.cal.refY);c.stroke();
+  c.fillStyle='rgba(210,58,42,.95)';c.font=`${Math.round(22*k)}px Pretendard, sans-serif`;c.textAlign='left';c.textBaseline='bottom';
+  c.fillText(TR(`기준선 ${fmt(S.cal.refH)} cm`,`Base line ${fmt(S.cal.refH)} cm`),12*k,S.cal.refY-6*k);
+  if(!S.tool){const h=handleR(),x0=pl.cx-pl.w/2,y0=pl.cy-pl.h/2;
+    c.save();c.strokeStyle='rgba(47,111,208,.9)';c.lineWidth=Math.max(1.5,1.5*k);c.strokeRect(x0-3*k,y0-3*k,pl.w+6*k,pl.h+6*k);
+    corners(pl).forEach(([hx,hy])=>{c.fillStyle='#fff';c.fillRect(hx-h/2,hy-h/2,h,h);c.strokeRect(hx-h/2,hy-h/2,h,h);});c.restore();}
+  const ln=S.cal.line;
+  if(ln){c.strokeStyle='#f2c200';c.lineWidth=lw*1.4;c.beginPath();c.moveTo(ln[0],ln[1]);c.lineTo(ln[2],ln[3]);c.stroke();
+    [[ln[0],ln[1]],[ln[2],ln[3]]].forEach(([x,y])=>{c.fillStyle='#f2c200';c.beginPath();c.arc(x,y,6*k,0,Math.PI*2);c.fill();});}
+}
+/* 워터마크: gallery MEOT 가로 로고(브랜드 SVG). 오른쪽 아래, 바탕 밝기에 따라 흰색·검정 */
+const LOGO={w:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NDUgMTUyIj48ZyBmaWxsPSIjRjRGNEYwIiB0cmFuc2Zvcm09InNjYWxlKDAuNTUpIj48cG9seWdvbiBwb2ludHM9IjE4NiwwIDE2MywwIDkyLjUsOTIgMjEuNSwwIDAsMCAwLDI3NyAyNCwyNzcgMjQsNDIgODYsMTIyLjUgOTgsMTIyLjUgMTYyLDM4LjUgMTYyLDE0MSAxODYsMTQxIi8+PHJlY3QgeD0iMjE2IiB5PSIwIiB3aWR0aD0iMTUxIiBoZWlnaHQ9IjIyIi8+PHJlY3QgeD0iMjc5IiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjc3Ii8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTQsMTcwaDkydjEwN2gtOTJ6IE03NSwxOTF2NjVoNTB2LTY1eiIvPjxwb2x5Z29uIHBvaW50cz0iMjAzLjIwMDAwMDAwMDAwMDA1LDE2Ny44OTk5OTk5OTk5OTk5OCAyMDIuNzk5OTk5OTk5OTk5OTUsMTY4LjUgMjAyLjEwMDAwMDAwMDAwMDAyLDE4NS43OTk5OTk5OTk5OTk5NSAyMDAuODk5OTk5OTk5OTk5OTgsMTkzLjEwMDAwMDAwMDAwMDAyIDE5Ny43OTk5OTk5OTk5OTk5NSwyMDQuMjAwMDAwMDAwMDAwMDUgMTkyLjYwMDAwMDAwMDAwMDAyLDIxNi4xMDAwMDAwMDAwMDAwMiAxODMuODk5OTk5OTk5OTk5OTgsMjMwLjIwMDAwMDAwMDAwMDA1IDE3Ny44OTk5OTk5OTk5OTk5OCwyMzguMCAxNjkuNzk5OTk5OTk5OTk5OTUsMjQ1Ljg5OTk5OTk5OTk5OTk4IDE1NS4zOTk5OTk5OTk5OTk5OCwyNTcuMSAxNTQuNjAwMDAwMDAwMDAwMDIsMjU4LjIwMDAwMDAwMDAwMDA1IDE1NS4wLDI1OS4xIDE2OC4xMDAwMDAwMDAwMDAwMiwyNzUuMCAxNjkuNSwyNzUuMjAwMDAwMDAwMDAwMDUgMTgzLjAsMjY0LjUgMTk0LjUsMjUyLjc5OTk5OTk5OTk5OTk1IDIwNC42MDAwMDAwMDAwMDAwMiwyMzkuNSAyMDkuNjAwMDAwMDAwMDAwMDIsMjMxLjIwMDAwMDAwMDAwMDA1IDIxMy4wLDIyNC4yMDAwMDAwMDAwMDAwNSAyMTQuMCwyMjMuNzk5OTk5OTk5OTk5OTUgMjIxLjEwMDAwMDAwMDAwMDAyLDIzNi4zOTk5OTk5OTk5OTk5OCAyMjguMTAwMDAwMDAwMDAwMDIsMjQ2LjM5OTk5OTk5OTk5OTk4IDIzNC4xMDAwMDAwMDAwMDAwMiwyNTMuNzk5OTk5OTk5OTk5OTUgMjQyLjYwMDAwMDAwMDAwMDAyLDI2Mi42IDI0OC42MDAwMDAwMDAwMDAwMiwyNjguMCAyNTguMSwyNzUuNSAyNTguOSwyNzUuNSAyNjkuNzk5OTk5OTk5OTk5OTUsMjYxLjEgMjcxLjksMjU3Ljc5OTk5OTk5OTk5OTk1IDI3MS43OTk5OTk5OTk5OTk5NSwyNTcuMCAyNTYuMCwyNDMuODk5OTk5OTk5OTk5OTggMjQ5LjM5OTk5OTk5OTk5OTk4LDIzNy4xMDAwMDAwMDAwMDAwMiAyNDEuMCwyMjYuMjAwMDAwMDAwMDAwMDUgMjM1LjAsMjE2LjIwMDAwMDAwMDAwMDA1IDIzMC4xMDAwMDAwMDAwMDAwMiwyMDQuNzk5OTk5OTk5OTk5OTUgMjI3LjAsMTkzLjg5OTk5OTk5OTk5OTk4IDIyNS4xMDAwMDAwMDAwMDAwMiwxODIuMjAwMDAwMDAwMDAwMDUgMjI0Ljg5OTk5OTk5OTk5OTk4LDE2OC4yMDAwMDAwMDAwMDAwNSAyMjQuMzk5OTk5OTk5OTk5OTgsMTY3Ljg5OTk5OTk5OTk5OTk4Ii8+PC9nPjx0ZXh0IHg9IjI0NS44NTAwMDAwMDAwMDAwMiIgeT0iOTUuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHlsZT0iZm9udC1mYW1pbHk6TW9udHNlcnJhdCwnSGVsdmV0aWNhIE5ldWUnLEFyaWFsLHNhbnMtc2VyaWY7Zm9udC1zaXplOjU0cHg7bGV0dGVyLXNwYWNpbmc6NC4zcHgiIGZpbGw9IiNGNEY0RjAiPjx0c3BhbiBmb250LXdlaWdodD0iMzAwIj5HQUxMRVJZIDwvdHNwYW4+PHRzcGFuIGZvbnQtd2VpZ2h0PSI3MDAiPk1FT1Q8L3RzcGFuPjwvdGV4dD48L3N2Zz4=',k:'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NDUgMTUyIj48ZyBmaWxsPSIjMTUxNTE1IiB0cmFuc2Zvcm09InNjYWxlKDAuNTUpIj48cG9seWdvbiBwb2ludHM9IjE4NiwwIDE2MywwIDkyLjUsOTIgMjEuNSwwIDAsMCAwLDI3NyAyNCwyNzcgMjQsNDIgODYsMTIyLjUgOTgsMTIyLjUgMTYyLDM4LjUgMTYyLDE0MSAxODYsMTQxIi8+PHJlY3QgeD0iMjE2IiB5PSIwIiB3aWR0aD0iMTUxIiBoZWlnaHQ9IjIyIi8+PHJlY3QgeD0iMjc5IiB5PSIwIiB3aWR0aD0iMjQiIGhlaWdodD0iMjc3Ii8+PHBhdGggZmlsbC1ydWxlPSJldmVub2RkIiBkPSJNNTQsMTcwaDkydjEwN2gtOTJ6IE03NSwxOTF2NjVoNTB2LTY1eiIvPjxwb2x5Z29uIHBvaW50cz0iMjAzLjIwMDAwMDAwMDAwMDA1LDE2Ny44OTk5OTk5OTk5OTk5OCAyMDIuNzk5OTk5OTk5OTk5OTUsMTY4LjUgMjAyLjEwMDAwMDAwMDAwMDAyLDE4NS43OTk5OTk5OTk5OTk5NSAyMDAuODk5OTk5OTk5OTk5OTgsMTkzLjEwMDAwMDAwMDAwMDAyIDE5Ny43OTk5OTk5OTk5OTk5NSwyMDQuMjAwMDAwMDAwMDAwMDUgMTkyLjYwMDAwMDAwMDAwMDAyLDIxNi4xMDAwMDAwMDAwMDAwMiAxODMuODk5OTk5OTk5OTk5OTgsMjMwLjIwMDAwMDAwMDAwMDA1IDE3Ny44OTk5OTk5OTk5OTk5OCwyMzguMCAxNjkuNzk5OTk5OTk5OTk5OTUsMjQ1Ljg5OTk5OTk5OTk5OTk4IDE1NS4zOTk5OTk5OTk5OTk5OCwyNTcuMSAxNTQuNjAwMDAwMDAwMDAwMDIsMjU4LjIwMDAwMDAwMDAwMDA1IDE1NS4wLDI1OS4xIDE2OC4xMDAwMDAwMDAwMDAwMiwyNzUuMCAxNjkuNSwyNzUuMjAwMDAwMDAwMDAwMDUgMTgzLjAsMjY0LjUgMTk0LjUsMjUyLjc5OTk5OTk5OTk5OTk1IDIwNC42MDAwMDAwMDAwMDAwMiwyMzkuNSAyMDkuNjAwMDAwMDAwMDAwMDIsMjMxLjIwMDAwMDAwMDAwMDA1IDIxMy4wLDIyNC4yMDAwMDAwMDAwMDAwNSAyMTQuMCwyMjMuNzk5OTk5OTk5OTk5OTUgMjIxLjEwMDAwMDAwMDAwMDAyLDIzNi4zOTk5OTk5OTk5OTk5OCAyMjguMTAwMDAwMDAwMDAwMDIsMjQ2LjM5OTk5OTk5OTk5OTk4IDIzNC4xMDAwMDAwMDAwMDAwMiwyNTMuNzk5OTk5OTk5OTk5OTUgMjQyLjYwMDAwMDAwMDAwMDAyLDI2Mi42IDI0OC42MDAwMDAwMDAwMDAwMiwyNjguMCAyNTguMSwyNzUuNSAyNTguOSwyNzUuNSAyNjkuNzk5OTk5OTk5OTk5OTUsMjYxLjEgMjcxLjksMjU3Ljc5OTk5OTk5OTk5OTk1IDI3MS43OTk5OTk5OTk5OTk5NSwyNTcuMCAyNTYuMCwyNDMuODk5OTk5OTk5OTk5OTggMjQ5LjM5OTk5OTk5OTk5OTk4LDIzNy4xMDAwMDAwMDAwMDAwMiAyNDEuMCwyMjYuMjAwMDAwMDAwMDAwMDUgMjM1LjAsMjE2LjIwMDAwMDAwMDAwMDA1IDIzMC4xMDAwMDAwMDAwMDAwMiwyMDQuNzk5OTk5OTk5OTk5OTUgMjI3LjAsMTkzLjg5OTk5OTk5OTk5OTk4IDIyNS4xMDAwMDAwMDAwMDAwMiwxODIuMjAwMDAwMDAwMDAwMDUgMjI0Ljg5OTk5OTk5OTk5OTk4LDE2OC4yMDAwMDAwMDAwMDAwNSAyMjQuMzk5OTk5OTk5OTk5OTgsMTY3Ljg5OTk5OTk5OTk5OTk4Ii8+PC9nPjx0ZXh0IHg9IjI0NS44NTAwMDAwMDAwMDAwMiIgeT0iOTUuMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBzdHlsZT0iZm9udC1mYW1pbHk6TW9udHNlcnJhdCwnSGVsdmV0aWNhIE5ldWUnLEFyaWFsLHNhbnMtc2VyaWY7Zm9udC1zaXplOjU0cHg7bGV0dGVyLXNwYWNpbmc6NC4zcHgiIGZpbGw9IiMxNTE1MTUiPjx0c3BhbiBmb250LXdlaWdodD0iMzAwIj5HQUxMRVJZIDwvdHNwYW4+PHRzcGFuIGZvbnQtd2VpZ2h0PSI3MDAiPk1FT1Q8L3RzcGFuPjwvdGV4dD48L3N2Zz4='};
+const logoImgs={};
+function logoImg(t){return logoImgs[t]||(logoImgs[t]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=LOGO[t];}));}
+function areaLight(c,x,y,w,h){const d=c.getImageData(Math.max(0,x|0),Math.max(0,y|0),Math.max(1,w|0),Math.max(1,h|0)).data;let L=0,n=0;for(let i=0;i<d.length;i+=16){L+=.299*d[i]+.587*d[i+1]+.114*d[i+2];n++;}return L/n;}
+async function drawCredit(c){
+  const lw=Math.round(S.bw*0.10),lh=Math.round(lw*152/745),m=Math.round(S.bw*0.022);
+  const x=S.bw-m-lw,y=S.bh-m-lh;
+  const light=areaLight(c,x-m/2,y-m/2,lw+m,lh+m)>150;
+  const im=await logoImg(light?'k':'w');
+  c.save();c.globalAlpha=light?0.62:0.80;
+  if(!light){c.shadowColor='rgba(0,0,0,.35)';c.shadowBlur=lh*0.25;}
+  c.drawImage(im,x,y,lw,lh);c.restore();
+}
+function draw(){
+  if(!S.bg)return;
+  if(cv.width!==S.bw||cv.height!==S.bh){cv.width=S.bw;cv.height=S.bh;}
+  render(ctx,true);
+  const hgt=heights(),o=frameOuter();
+  $('#readout').innerHTML=[
+    [TR('액자 바깥 크기','Framed size'),`${fmt(o.w)} × ${fmt(o.h)} cm`],
+    [TR('가운데 높이','Center'),`${fmt(hgt.ctr)} cm`],
+    [TR('아랫변','Bottom'),`${fmt(hgt.bottom)} cm`],
+    [TR('윗변','Top'),`${fmt(hgt.top)} cm`],
+    S.cal.refH>0?[TR('기준선 위','Above base line'),`${fmt(hgt.aboveRef)} cm`]:null,
+  ].filter(Boolean).map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')+`<span>${TR('(바닥에서)','(from floor)')}</span>`
+    +(outOfWall()?`<span style="color:var(--warn)">${TR('작품이 벽 범위를 벗어나요','Artwork goes outside the wall area')}</span>`:'');
+  hint();
+}
+function handleR(){return Math.max(14,S.bw/80);}
+function corners(pl){const x0=pl.cx-pl.w/2-3,y0=pl.cy-pl.h/2-3,x1=pl.cx+pl.w/2+3,y1=pl.cy+pl.h/2+3;return[[x0,y0],[x1,y0],[x0,y1],[x1,y1]];}
+function hitHandle(x,y){const pl=placement(),h=handleR();return corners(pl).some(([hx,hy])=>Math.abs(x-hx)<=h&&Math.abs(y-hy)<=h);}
+// 액자 바깥 가로(cm)를 정하면 비율을 지켜 작품 크기를 바꿈
+function resizeOuter(ow){const a=S.art,add=(FRAMES[a.frame].w+a.mat)*2,r=a.w/a.h,w=Math.min(600,Math.max(5,ow-add));a.w=w;a.h=w/r;}
+function outOfWall(){const pl=placement(),w=S.cal.wall,e=1;return pl.cx-pl.w/2<w[0]-e||pl.cx+pl.w/2>w[0]+w[2]+e||pl.cy-pl.h/2<w[1]-e||pl.cy+pl.h/2>w[1]+w[3]+e;}
+function fmt(n){return (Math.round(n*10)/10).toString();}
+function hint(){
+  const h=$('#hint');
+  const t={scale:TR('<b>① 크기 기준</b> 폭을 아는 물건의 왼쪽 끝에서 오른쪽 끝까지 끌어서 선을 그어요.','<b>① Size</b> Drag from one end of an object you know the width of to the other.'),
+    ref:TR('<b>② 기준선</b> 가구 윗면 높이(또는 벽과 바닥이 만나는 선)를 눌러요.','<b>② Base line</b> Click the top of the furniture (or where wall meets floor).'),
+    wall:TR('<b>③ 벽 범위</b> 작품을 걸 수 있는 벽을 끌어서 네모로 그려요.','<b>③ Wall area</b> Drag a box over the wall where art can go.')};
+  h.innerHTML=S.tool?t[S.tool]:TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요. 방향키로 1cm(Shift 5cm), +/− 키로 크기를 조금씩 바꿀 수 있어요. 선은 저장한 이미지에 들어가지 않아요.','Drag to move, drag a corner to resize. Arrow keys move 1 cm (Shift: 5 cm), +/− change size. Guides are not saved in the image.');
+}
+
+/* ---------------- 입력 ---------------- */
+function syncUI(){
+  const a=S.art;
+  $('#wCm').value=fmt(a.w);$('#hCm').value=fmt(a.h);
+  $$('#frameSeg button').forEach(b=>b.classList.toggle('on',b.dataset.f===a.frame));
+  $('#mat').value=a.mat;$('#matV').textContent=a.mat+' cm';
+  $$('input[name=pm]').forEach(r=>r.checked=r.value===S.pl.mode);
+  $('#gap').value=fmt(S.pl.gap);$('#ctr').value=fmt(S.pl.ctr);$('#dx').value=fmt(S.pl.dx);
+  $('#refCm').value=fmt(S.cal.refH);
+  $('#scaleCm').value=S.cal.lineCm?fmt(S.cal.lineCm):'';
+  $('#artClear').hidden=!a.img;
+  $$('.bgs button').forEach(b=>b.classList.toggle('on',S.room&&b.dataset.id===S.room.id));
+  $$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===S.tool));
+  const hs=$('#hosu');const m=HOSU.findIndex(([,L,s])=>near(Math.max(a.w,a.h),L)&&near(Math.min(a.w,a.h),s));hs.value=m>=0?String(m):'';
+  calWarn();
+}
+function near(a,b){return Math.abs(a-b)<0.15;}
+function calWarn(){
+  if(S.room){$('#calWarn').textContent='';return;}
+  const c=S.cal,miss=[];
+  if(!c.scaleSet)miss.push(TR('① 크기 기준','① size'));
+  if(!c.refSet)miss.push(TR('② 기준선','② base line'));
+  $('#calWarn').textContent=miss.length?TR(`${miss.join(', ')}을(를) 정해야 실제 크기가 맞아요.`,`Set ${miss.join(', ')} so sizes are true to scale.`):'';
+}
+function setTool(t){S.tool=S.tool===t?null:t;syncUI();hint();}
+
+// 예시 공간 목록
+(function(){
+  const box=$('#bgs');
+  ROOMS.forEach(r=>{
+    const b=document.createElement('button');b.type='button';b.dataset.id=r.id;b.title=TR(r.ko,r.en);
+    const t=document.createElement('img');t.src=`rooms/thumb/${r.id}.jpg`;t.alt='';t.loading='lazy';
+    const s=document.createElement('span');s.textContent=TR(r.ko,r.en);b.append(t,s);
+    b.onclick=()=>useRoom(r);box.append(b);
+  });
+  const hs=$('#hosu');const o0=document.createElement('option');o0.value='';o0.textContent=TR('직접 입력','Custom');hs.append(o0);
+  HOSU.forEach(([n,L,s],i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${n} · ${L} × ${s} cm`;hs.append(o);});
+})();
+
+function loadImage(file){return new Promise((res,rej)=>{if(!file||!/^image\//.test(file.type))return rej(new Error('type'));const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>res(im);im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('load'));};im.src=u;});}
+async function setArt(file){
+  try{const im=await loadImage(file);S.art.img=im;
+    if($('#lock').checked){const r=im.naturalWidth/im.naturalHeight;
+      // 긴 변 길이는 그대로 두고 사진 비율에 맞춤
+      const L=Math.max(S.art.w,S.art.h);if(r>=1){S.art.w=L;S.art.h=L/r;}else{S.art.h=L;S.art.w=L*r;}}
+    syncUI();draw();}catch(e){alert(TR('이 파일은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.','Cannot open this file. Please choose a JPG or PNG photo.'));}
+}
+async function setRoom(file){try{usePhoto(await loadImage(file));}catch(e){alert(TR('이 파일은 열 수 없어요. JPG나 PNG 사진을 골라 주세요.','Cannot open this file. Please choose a JPG or PNG photo.'));}}
+$('#artBtn').onclick=()=>$('#artFile').click();
+$('#artFile').onchange=e=>{setArt(e.target.files[0]);e.target.value='';};
+$('#artClear').onclick=()=>{S.art.img=null;syncUI();draw();};
+$('#roomBtn').onclick=()=>$('#roomFile').click();
+$('#roomFile').onchange=e=>{setRoom(e.target.files[0]);e.target.value='';};
+$('#hosu').onchange=e=>{const i=e.target.value;if(i==='')return;const[,L,s]=HOSU[+i];const port=S.art.h>S.art.w;S.art.w=port?s:L;S.art.h=port?L:s;syncUI();draw();};
+function sizeIn(which){
+  const v=parseFloat($(which==='w'?'#wCm':'#hCm').value);if(!(v>=5&&v<=600))return;
+  const a=S.art;
+  if($('#lock').checked&&a.img){const r=a.img.naturalWidth/a.img.naturalHeight;if(which==='w'){a.w=v;a.h=v/r;}else{a.h=v;a.w=v*r;}}
+  else a[which]=v;
+  syncUI();draw();
+}
+$('#wCm').onchange=()=>sizeIn('w');$('#hCm').onchange=()=>sizeIn('h');
+$('#rotBtn').onclick=()=>{const a=S.art;[a.w,a.h]=[a.h,a.w];if(a.img)$('#lock').checked=false;syncUI();draw();};
+$$('#frameSeg button').forEach(b=>b.onclick=()=>{S.art.frame=b.dataset.f;syncUI();draw();});
+$('#mat').oninput=e=>{S.art.mat=parseFloat(e.target.value)||0;$('#matV').textContent=S.art.mat+' cm';draw();};
+$$('input[name=pm]').forEach(r=>r.onchange=()=>{const h=heights();S.pl.mode=r.value;
+  if(r.value==='center')S.pl.ctr=Math.round(h.ctr);else S.pl.gap=Math.max(0,Math.round(h.aboveRef));syncUI();draw();});
+$('#gap').onchange=e=>{const v=parseFloat(e.target.value);if(v>=0){S.pl.gap=v;S.pl.mode='above';}syncUI();draw();};
+$('#ctr').onchange=e=>{const v=parseFloat(e.target.value);if(v>0){S.pl.ctr=v;S.pl.mode='center';}syncUI();draw();};
+$('#dx').onchange=e=>{const v=parseFloat(e.target.value);if(isFinite(v))S.pl.dx=v;syncUI();draw();};
+$('#centerBtn').onclick=()=>{S.pl.dx=0;syncUI();draw();};
+$$('[data-tool]').forEach(b=>b.onclick=()=>setTool(b.dataset.tool));
+$('#scaleCm').onchange=e=>{const v=parseFloat(e.target.value),ln=S.cal.line;if(!(v>0))return;S.cal.lineCm=v;
+  if(ln){const len=Math.hypot(ln[2]-ln[0],ln[3]-ln[1]);if(len>4){S.cal.ppc=len/v;S.cal.scaleSet=true;}}syncUI();draw();};
+$('#refCm').onchange=e=>{const v=parseFloat(e.target.value);if(v>=0){S.cal.refH=v;S.cal.refSet=true;if(v===0&&S.pl.mode==='above')S.pl.mode='center';}syncUI();draw();};
+
+// 캔버스 끌기
+function pt(e){const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*cv.width/r.width,(e.clientY-r.top)*cv.height/r.height];}
+let drag=null;
+cv.addEventListener('pointerdown',e=>{
+  if(!S.bg)return;const[x,y]=pt(e);cv.setPointerCapture(e.pointerId);
+  if(S.tool==='scale'){drag={t:'scale',x0:x,y0:y};S.cal.line=[x,y,x,y];}
+  else if(S.tool==='ref'){S.cal.refY=y;S.cal.refSet=true;drag={t:'ref'};$('#refCm').focus();}
+  else if(S.tool==='wall'){drag={t:'wall',x0:x,y0:y};S.cal.wall=[x,y,1,1];}
+  else if(hitHandle(x,y)){drag={t:'size'};}
+  else{const pl=placement();if(Math.abs(x-pl.cx)<=pl.w/2&&Math.abs(y-pl.cy)<=pl.h/2){drag={t:'art',ox:x-pl.cx,oy:y-pl.cy};cv.style.cursor='grabbing';}}
+  draw();
+});
+cv.addEventListener('pointermove',e=>{
+  const[x,y]=pt(e);
+  if(!drag){if(!S.tool&&S.bg){const pl=placement();cv.style.cursor=hitHandle(x,y)?'nwse-resize':(Math.abs(x-pl.cx)<=pl.w/2&&Math.abs(y-pl.cy)<=pl.h/2)?'grab':'default';}else cv.style.cursor=S.tool?'crosshair':'default';return;}
+  const c=S.cal,p=c.ppc;
+  if(drag.t==='scale'){let x2=x,y2=y;if(e.shiftKey||Math.abs(y-drag.y0)<Math.abs(x-drag.x0)*0.08)y2=drag.y0;c.line=[drag.x0,drag.y0,x2,y2];}
+  else if(drag.t==='ref'){c.refY=y;}
+  else if(drag.t==='wall'){c.cx=null;c.wall=[Math.min(x,drag.x0),Math.min(y,drag.y0),Math.abs(x-drag.x0),Math.abs(y-drag.y0)];}
+  else if(drag.t==='size'){const pl=placement();resizeOuter(2*Math.abs(x-pl.cx)/p);syncUI();}
+  else if(drag.t==='art'){
+    const cx=x-drag.ox,cy=y-drag.oy,floorY=c.refY+c.refH*p,o=frameOuter();
+    S.pl.dx=Math.round((cx-baseX())/p);
+    if(S.pl.mode==='above')S.pl.gap=Math.max(0,Math.round((c.refY-(cy+o.h*p/2))/p));
+    else S.pl.ctr=Math.round((floorY-cy)/p);
+    $('#gap').value=fmt(S.pl.gap);$('#ctr').value=fmt(S.pl.ctr);$('#dx').value=fmt(S.pl.dx);
+  }
+  draw();
+});
+function endDrag(){
+  if(!drag)return;const t=drag.t;drag=null;cv.style.cursor='default';
+  if(t==='scale'){const ln=S.cal.line,len=Math.hypot(ln[2]-ln[0],ln[3]-ln[1]);
+    if(len<6){S.cal.line=null;}else{if(S.cal.lineCm){S.cal.ppc=len/S.cal.lineCm;S.cal.scaleSet=true;}$('#scaleCm').focus();}}
+  if(t==='wall'){const w=S.cal.wall;if(w[2]<10||w[3]<10)S.cal.wall=[S.bw*.1,S.bh*.08,S.bw*.8,S.bh*.62];}
+  syncUI();draw();
+}
+cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
+// 키보드로 작품 옮기기
+document.addEventListener('keydown',e=>{
+  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  const step=e.shiftKey?5:1;let used=true;
+  if(e.key==='ArrowLeft')S.pl.dx-=step;else if(e.key==='ArrowRight')S.pl.dx+=step;
+  else if(e.key==='ArrowUp'){if(S.pl.mode==='above')S.pl.gap+=step;else S.pl.ctr+=step;}
+  else if(e.key==='ArrowDown'){if(S.pl.mode==='above')S.pl.gap=Math.max(0,S.pl.gap-step);else S.pl.ctr-=step;}
+  else if(e.key==='+'||e.key==='='){resizeOuter(frameOuter().w+step);}
+  else if(e.key==='-'||e.key==='_'){resizeOuter(frameOuter().w-step);}
+  else if(e.key==='Escape'&&S.tool){setTool(S.tool);}
+  else used=false;
+  if(used){e.preventDefault();syncUI();draw();}
+});
+// 끌어다 놓기: 작품 사진
+const cw=$('#cwrap');
+cw.addEventListener('dragover',e=>{e.preventDefault();$('#drop').hidden=false;});
+cw.addEventListener('dragleave',()=>{$('#drop').hidden=true;});
+cw.addEventListener('drop',e=>{e.preventDefault();$('#drop').hidden=true;const f=e.dataTransfer.files[0];if(f)setArt(f);});
+
+// 저장
+$('#saveBtn').onclick=async()=>{
+  if(!S.bg)return;
+  const c=document.createElement('canvas');c.width=S.bw;c.height=S.bh;const x=c.getContext('2d');
+  render(x,false);await drawCredit(x);
+  c.toBlob(b=>{if(!b)return;const u=URL.createObjectURL(b),a=document.createElement('a');
+    const d=new Date(),ds=`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+    a.href=u;a.download=TR(`인룸_${ds}.png`,`inroom_${ds}.png`);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);},'image/png');
+};
+
+useRoom(ROOMS[0]);
+</script>
+</body>
+</html>
