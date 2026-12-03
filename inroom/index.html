@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wznc5+ABjRL2T0mlX/xZ6evWzKVzxqEZ2p+Yu3fz/8o='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qoBRBQK9nMVF2rLsx5vpBbybBNGHqtWWJzsO+puoICM='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 내 작품 걸어보기 · gallery MEOT</title>
 <meta name="description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -22,6 +22,14 @@ button,input,select{font:inherit;color:inherit}
 .top h1{font-size:16px;margin:0;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 .top .sub{color:var(--muted);font-size:13px}
 .top .sp{flex:1}
+.top a.home{color:inherit;text-decoration:none}
+a.btn{color:inherit;text-decoration:none;display:inline-block}
+.help{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(21,21,21,.45);padding:16px}
+.help .box{background:#fff;border-radius:14px;max-width:420px;width:100%;padding:20px 20px 16px;box-shadow:0 10px 40px rgba(0,0,0,.2)}
+.help h3{margin:0 0 12px;font-size:17px}
+.help ol{margin:0 0 14px;padding-left:20px;line-height:1.6;font-size:14px}
+.help li{margin-bottom:6px}
+.help .btn{width:100%}
 .btn{border:1px solid var(--line2);background:#fff;border-radius:8px;padding:7px 12px;line-height:1.25;cursor:pointer;white-space:nowrap}
 .btn:hover:not(:disabled){background:#f6f6f2}
 .btn:disabled{opacity:.45;cursor:default}
@@ -77,15 +85,18 @@ footer.credit .sp{flex:1}
   .side{width:auto;border-left:0;border-top:1px solid var(--line)}
   .cwrap{min-height:56vw}
   .top .sub{display:none}
+  .top{gap:6px;padding:10px 12px}
+  #saveBtn{padding:7px 10px}
 }
 </style>
 </head>
 <body>
 <div class="top">
-  <h1 data-en="InRoom">인룸</h1>
+  <a class="home" href="../" title="gallery MEOT"><h1 data-en="InRoom">인룸</h1></a>
   <span class="sub" data-en="View your art in a room, at true scale">내 작품, 실제 크기로 방에 걸어 보기</span>
   <span class="sp"></span>
-  <a class="btn sm" href="../" data-en="All tools">도구 모음</a>
+  <button class="btn sm" id="helpBtn" type="button" data-en="How to use">사용법</button>
+  <a class="btn sm" href="../" data-en="More tools">다른 도구</a>
   <button class="btn sm" id="langBtn">English</button>
   <button class="btn primary" id="saveBtn" data-en="Save image">이미지 저장</button>
 </div>
@@ -145,27 +156,40 @@ footer.credit .sp{flex:1}
           <div class="row" style="margin-top:0"><b style="font-size:13px" data-en="Set the scale">기준 잡기</b><span class="note" style="margin:0" data-en="Press a step, then draw on the photo.">단추를 누르고 사진 위에서 정해요</span></div>
           <div class="steps">
             <button class="btn sm" data-tool="scale" data-en="① Size">① 크기 기준</button>
-            <button class="btn sm" data-tool="ref" data-en="② Base line">② 기준선</button>
+            <button class="btn sm" data-tool="ref" data-en="② Furniture height">② 가구 높이</button>
             <button class="btn sm" data-tool="wall" data-en="③ Wall area">③ 벽 범위</button>
           </div>
           <div class="row"><label data-en="① Real length of the line">① 그은 선의 실제 길이</label><input type="number" id="scaleCm" min="1" step="0.1"><span>cm</span></div>
-          <div class="row"><label data-en="② Base line height from floor">② 기준선 높이 (바닥에서)</label><input type="number" id="refCm" min="0" step="0.1"><span>cm</span></div>
-          <p class="note" data-en="① Drag across something you know the width of (a sofa, a door, a table). ② Click the top of the furniture, or the floor line (0 cm). ③ Drag the area of wall where art can go.">① 폭을 아는 물건(소파, 문, 탁자) 위로 선을 그어요. ② 가구 윗면이나 벽과 바닥이 만나는 선(0cm)을 눌러요. ③ 작품을 걸 수 있는 벽을 네모로 그려요.</p>
+          <div class="row"><label data-en="② Height of that line from the floor">② 그 선이 바닥에서 몇 cm</label><input type="number" id="refCm" min="0" step="0.1"><span>cm</span></div>
+          <p class="note" data-en="① Drag across something you know the width of (a sofa, a door, a table). ② Click the top of the furniture, or the floor line (0 cm). ③ Drag the area of wall where art can go.">① 폭을 아는 물건(소파, 문, 탁자) 위로 선을 그어요. ② 가구 윗면을 눌러요. 가구가 없으면 벽과 바닥이 만나는 선(0cm)을 눌러요. ③ 작품을 걸 수 있는 벽을 네모로 그려요.</p>
           <p class="warn" id="calWarn"></p>
         </div>
       </div>
     </div>
     <div class="sec">
       <h2><span class="n">3</span><span data-en="Hanging height">거는 높이</span></h2>
-      <label class="radio"><input type="radio" name="pm" value="above"><span><span data-en="Above the base line: gap to the bottom of the frame">기준선(가구 윗면) 위에: 액자 아랫변까지</span> <input type="number" id="gap" min="0" max="200" step="1"> cm</span></label>
-      <label class="radio"><input type="radio" name="pm" value="center"><span><span data-en="Center height from the floor">바닥에서 작품 가운데까지</span> <input type="number" id="ctr" min="20" max="400" step="1"> cm</span></label>
-      <div class="row"><label data-en="Left/right from the wall center">벽 가운데에서 좌우</label><input type="number" id="dx" step="1"><span>cm</span><button class="btn sm" id="centerBtn" data-en="Center">가운데로</button></div>
+      <label class="radio"><input type="radio" name="pm" value="above"><span><span data-en="Above furniture: gap from its top to the frame">가구 위에 걸기: 가구 윗면에서 액자까지</span> <input type="number" id="gap" min="0" max="200" step="1"> cm</span></label>
+      <label class="radio"><input type="radio" name="pm" value="center"><span><span data-en="On an empty wall: floor to the middle of the art">빈 벽에 걸기: 바닥에서 작품 가운데까지</span> <input type="number" id="ctr" min="20" max="400" step="1"> cm</span></label>
+      <div class="row"><label data-en="Move left/right">왼쪽·오른쪽으로</label><input type="number" id="dx" step="1"><span>cm</span><button class="btn sm" id="centerBtn" data-en="Center">가운데로</button></div>
       <p class="note" data-en="Drag the artwork to move it, or a corner to resize. Arrow keys nudge 1 cm. Above furniture, 15–25 cm is common. On an empty wall, the center is often 145–150 cm.">그림 위에서 작품을 끌어 옮기고, 모서리로 크기를 바꿀 수 있어요. 방향키로 1cm씩 옮겨요. 가구 위라면 15~25cm, 빈 벽이라면 가운데 145~150cm를 흔히 써요.</p>
     </div>
     <div class="sec">
       <p class="note" data-en="Photos stay in your browser. Nothing is uploaded or stored.">사진은 브라우저 안에서만 쓰이고, 어디에도 올라가거나 저장되지 않아요.</p>
     </div>
   </aside>
+</div>
+<div class="help" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="box">
+    <h3 id="helpTitle" data-en="How to use InRoom">인룸 사용법</h3>
+    <ol>
+      <li data-en="Add your artwork photo. Tap the empty frame on the wall or the black button.">내 작품 사진을 넣어요. 벽의 빈 액자나 검은 단추를 누르면 돼요.</li>
+      <li data-en="Pick the size. Choose a canvas size (e.g. 20F) or type width and height in cm.">크기를 골라요. 호수(예: 20F)를 고르거나 가로·세로 cm를 넣어요.</li>
+      <li data-en="Pick a room. Try the example rooms, or use a photo of your own wall.">공간을 골라요. 예시 공간을 써 보거나 내 벽 사진을 넣어요.</li>
+      <li data-en="Drag the art to move it. Drag a corner to change its size.">작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요.</li>
+      <li data-en="Press Save image to keep a picture.">마음에 들면 이미지 저장을 눌러요.</li>
+    </ol>
+    <button class="btn primary" id="helpClose" type="button" data-en="Got it">알겠어요</button>
+  </div>
 </div>
 <footer class="credit">
   <span data-en="InRoom · made by gallery MEOT">인룸 · made by gallery MEOT</span>
@@ -182,6 +206,9 @@ const TR=(ko,en)=>EN?en:ko;
 document.documentElement.lang=LANG;
 if(EN){$$('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.title='InRoom — View your art in a room · gallery MEOT';$('#tipLink').href='https://ko-fi.com/gallerymeot';}
 $('#langBtn').textContent=EN?'한국어':'English';
+$('#helpBtn').onclick=()=>{$('#help').hidden=false;$('#helpClose').focus();};
+$('#helpClose').onclick=()=>{$('#help').hidden=true;};
+$('#help').onclick=e=>{if(e.target.id==='help')$('#help').hidden=true;};
 $('#langBtn').onclick=()=>{try{localStorage.setItem(KEY,EN?'ko':'en');}catch(e){}location.reload();};
 
 const CREDIT='gallery MEOT',CREDIT_TXT='made by '+CREDIT;
@@ -314,10 +341,12 @@ function render(c,guides,lines){
   c.save();c.setLineDash([12*k,8*k]);c.strokeStyle='rgba(47,111,208,.8)';c.lineWidth=lw;c.strokeRect(wl[0],wl[1],wl[2],wl[3]);c.restore();
   c.strokeStyle='rgba(210,58,42,.85)';c.lineWidth=lw;c.beginPath();c.moveTo(0,S.cal.refY);c.lineTo(S.bw,S.cal.refY);c.stroke();
   c.fillStyle='rgba(210,58,42,.95)';c.font=`${Math.round(22*k)}px Pretendard, sans-serif`;c.textAlign='left';c.textBaseline='bottom';
-  c.fillText(TR(`기준선 ${fmt(S.cal.refH)} cm`,`Base line ${fmt(S.cal.refH)} cm`),12*k,S.cal.refY-6*k);
+  {const lb=S.cal.refH>0?TR(`가구 윗면 · 바닥에서 ${fmt(S.cal.refH)} cm`,`Furniture top · ${fmt(S.cal.refH)} cm from floor`):TR('바닥','Floor');
+  const tw=c.measureText(lb).width,fh=Math.round(22*k);c.fillStyle='rgba(255,255,255,.85)';c.fillRect(10*k,S.cal.refY-fh-12*k,tw+12*k,fh+8*k);
+  c.fillStyle='rgba(210,58,42,.95)';c.fillText(lb,16*k,S.cal.refY-6*k);}
   }
   if(!S.tool){const h=handleR(),x0=pl.cx-pl.w/2,y0=pl.cy-pl.h/2;
-    c.save();c.strokeStyle='rgba(47,111,208,.9)';c.lineWidth=Math.max(1.5,1.5*k);c.strokeRect(x0-3*k,y0-3*k,pl.w+6*k,pl.h+6*k);
+    c.save();c.strokeStyle='rgba(47,111,208,.9)';c.lineWidth=1.5*cssPx();c.strokeRect(x0-3*k,y0-3*k,pl.w+6*k,pl.h+6*k);
     corners(pl).forEach(([hx,hy])=>{c.fillStyle='#fff';c.fillRect(hx-h/2,hy-h/2,h,h);c.strokeRect(hx-h/2,hy-h/2,h,h);});c.restore();}
   const ln=S.cal.line;
   if(ln){c.strokeStyle='#f2c200';c.lineWidth=lw*1.4;c.beginPath();c.moveTo(ln[0],ln[1]);c.lineTo(ln[2],ln[3]);c.stroke();
@@ -343,18 +372,21 @@ function draw(){
   render(ctx,true,showGuides());
   const hgt=heights(),o=frameOuter();
   $('#readout').innerHTML=[
-    [TR('액자 바깥 크기','Framed size'),`${fmt(o.w)} × ${fmt(o.h)} cm`],
-    [TR('가운데 높이','Center'),`${fmt(hgt.ctr)} cm`],
-    [TR('아랫변','Bottom'),`${fmt(hgt.bottom)} cm`],
-    [TR('윗변','Top'),`${fmt(hgt.top)} cm`],
-    S.cal.refH>0?[TR('기준선 위','Above base line'),`${fmt(hgt.aboveRef)} cm`]:null,
-  ].filter(Boolean).map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')+`<span>${TR('(바닥에서)','(from floor)')}</span>`
+    [TR('액자까지 크기','Size with frame'),`${fmt(o.w)} × ${fmt(o.h)} cm`],
+    [TR('바닥에서 가운데까지','Floor to middle'),`${fmt(hgt.ctr)} cm`],
+    [TR('바닥에서 아래 끝','Floor to bottom'),`${fmt(hgt.bottom)} cm`],
+    [TR('바닥에서 위 끝','Floor to top'),`${fmt(hgt.top)} cm`],
+    S.cal.refH>0?[TR('가구 윗면에서','Above furniture'),`${fmt(hgt.aboveRef)} cm`]:null,
+  ].filter(Boolean).map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')
     +(outOfWall()?`<span style="color:var(--warn)">${TR('작품이 벽 범위를 벗어나요','Artwork goes outside the wall area')}</span>`:'');
   hint();
 }
-function handleR(){return Math.max(14,S.bw/80);}
+const TOUCH=matchMedia('(pointer:coarse)').matches;
+function cssPx(){const w=cv.getBoundingClientRect().width;return w?cv.width/w:1;}
+function handleR(){return (TOUCH?14:11)*cssPx();}
+function hitR(){return (TOUCH?44:18)*cssPx();}
 function corners(pl){const x0=pl.cx-pl.w/2-3,y0=pl.cy-pl.h/2-3,x1=pl.cx+pl.w/2+3,y1=pl.cy+pl.h/2+3;return[[x0,y0],[x1,y0],[x0,y1],[x1,y1]];}
-function hitHandle(x,y){const pl=placement(),h=handleR();return corners(pl).some(([hx,hy])=>Math.abs(x-hx)<=h&&Math.abs(y-hy)<=h);}
+function hitHandle(x,y){const pl=placement(),h=hitR()/2;return corners(pl).some(([hx,hy])=>Math.abs(x-hx)<=h&&Math.abs(y-hy)<=h);}
 // 액자 바깥 가로(cm)를 정하면 비율을 지켜 작품 크기를 바꿈
 function resizeOuter(ow){const a=S.art,add=(FRAMES[a.frame].w+a.mat)*2,r=a.w/a.h,w=Math.min(600,Math.max(5,ow-add));a.w=w;a.h=w/r;}
 function outOfWall(){const pl=placement(),w=S.cal.wall,e=1;return pl.cx-pl.w/2<w[0]-e||pl.cx+pl.w/2>w[0]+w[2]+e||pl.cy-pl.h/2<w[1]-e||pl.cy+pl.h/2>w[1]+w[3]+e;}
@@ -362,10 +394,9 @@ function fmt(n){return (Math.round(n*10)/10).toString();}
 function hint(){
   const h=$('#hint');
   const t={scale:TR('<b>① 크기 기준</b> 폭을 아는 물건의 왼쪽 끝에서 오른쪽 끝까지 끌어서 선을 그어요.','<b>① Size</b> Drag from one end of an object you know the width of to the other.'),
-    ref:TR('<b>② 기준선</b> 가구 윗면 높이(또는 벽과 바닥이 만나는 선)를 눌러요.','<b>② Base line</b> Click the top of the furniture (or where wall meets floor).'),
+    ref:TR('<b>② 가구 높이</b> 가구 윗면을 눌러요. 가구가 없으면 벽과 바닥이 만나는 선을 눌러요.','<b>② Furniture height</b> Click the top of the furniture (or where wall meets floor).'),
     wall:TR('<b>③ 벽 범위</b> 작품을 걸 수 있는 벽을 끌어서 네모로 그려요.','<b>③ Wall area</b> Drag a box over the wall where art can go.')};
-  const touch=matchMedia('(pointer:coarse)').matches;
-  h.innerHTML=S.tool?t[S.tool]:!S.art.img?TR('벽에 걸린 빈 액자를 누르거나 <b>＋ 내 작품 사진 넣기</b>로 사진을 넣어요.','Tap the empty frame on the wall or <b>+ Add your artwork photo</b>.'):touch?TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요.','Drag to move, drag a corner to resize.'):TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요. 방향키로 1cm(Shift 5cm), +/− 키로 크기를 조금씩 바꿀 수 있어요.','Drag to move, drag a corner to resize. Arrow keys move 1 cm (Shift: 5 cm), +/− change size.');
+  h.innerHTML=S.tool?t[S.tool]:!S.art.img?TR('벽에 걸린 빈 액자를 누르거나 <b>＋ 내 작품 사진 넣기</b>로 사진을 넣어요.','Tap the empty frame on the wall or <b>+ Add your artwork photo</b>.'):TOUCH?TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요.','Drag to move, drag a corner to resize.'):TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요. 방향키로 1cm(Shift 5cm), +/− 키로 크기를 조금씩 바꿀 수 있어요.','Drag to move, drag a corner to resize. Arrow keys move 1 cm (Shift: 5 cm), +/− change size.');
 }
 
 /* ---------------- 입력 ---------------- */
@@ -390,7 +421,7 @@ function calWarn(){
   if(S.room){$('#calWarn').textContent='';return;}
   const c=S.cal,miss=[];
   if(!c.scaleSet)miss.push(TR('① 크기 기준','① size'));
-  if(!c.refSet)miss.push(TR('② 기준선','② base line'));
+  if(!c.refSet)miss.push(TR('② 가구 높이','② furniture height'));
   $('#calWarn').textContent=miss.length?TR(`${miss.join(', ')}을(를) 정해야 실제 크기가 맞아요.`,`Set ${miss.join(', ')} so sizes are true to scale.`):'';
 }
 function setTool(t){S.tool=S.tool===t?null:t;syncUI();hint();}
@@ -491,6 +522,7 @@ function endDrag(){
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 // 키보드로 작품 옮기기
 document.addEventListener('keydown',e=>{
+  if(!$('#help').hidden){if(e.key==='Escape')$('#help').hidden=true;return;}
   if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
   const step=e.shiftKey?5:1;let used=true;
   if(e.key==='ArrowLeft')S.pl.dx-=step;else if(e.key==='ArrowRight')S.pl.dx+=step;
