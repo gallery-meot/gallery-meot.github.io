@@ -35,6 +35,16 @@ h2{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin
 .card b .sub{font-size:13px;font-weight:600;color:var(--muted);margin-left:4px}
 .card .calm{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}
 .card .go{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;font-size:14px}
+.card.has-links{position:relative}
+.card .links{display:flex;align-items:center;gap:8px;margin-top:10px}
+.card .links a{text-decoration:none;font-weight:700;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.card .links .go{margin-top:0}
+.card .links .go{padding:0 14px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff}
+.card .links .go:hover{background:#333}
+.card .links .go::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card .links .help{position:relative;z-index:1;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
+.card .links .help:hover{border-color:var(--ink)}
+.card .links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 footer{margin-top:56px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--accent);font-weight:600;text-decoration:none}
@@ -64,16 +74,16 @@ footer .legal a{font-size:13px}
 <div class="wrap">
   <header><img src="logo.png" alt="gallery MEOT"><nav class="top"><a class="lang" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">English</button></nav></header>
   <section class="intro">
-    <h1 data-en="Free tools for artists &amp; exhibitions">작가와 전시를 위한 무료 도구</h1>
-    <p data-en="Hang your work on a gallery wall and track your booth sales.">전시장 벽에 미리 걸어 보고, 부스 판매까지 기록해요.</p>
+    <h1 lang="en">Tools for artists &amp; exhibitions</h1>
+    <p lang="ko">작가와 전시를 위한 도구를 제공합니다</p>
     <p class="note" data-en="Easy for anyone · Free">누구나 쉽게 · 무료</p>
   </section>
   <h2 data-en="Tools">도구</h2>
   <div class="grid">
-    <a class="card" href="exhibition-simulator/">
+    <div class="card has-links">
       <img src="sim.png" alt="흰 벽에 작품 네 점을 걸고 설치 치수를 적은 전시 배치도" data-en-alt="A wall layout plan with four works and install measurements">
-      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터 <span class="sub">전시 배치도 만들기</span></b><span class="hook" data-en="The hanging plan your gallery asks for. Hang your works and get install measurements.">갤러리에 낼 배치도, 걸어 보면 설치 치수까지 나와요.</span><ul class="feat"><li data-en="Plan as PDF / print">배치도 PDF·인쇄</li><li data-en="Install measurements">설치 치수 표기</li><li data-en="Walk through in 3D">3D로 걸어 보기</li><li data-en="Size only, no photo">사진 없이 크기만</li><li data-en="Artwork list (Excel)">작품 목록 엑셀</li></ul><span class="calm" data-en="Free · no sign-up · log in to continue on other devices">무료 · 가입 없이 바로 · 로그인하면 다른 기기에서 이어서</span><span class="go" data-en="Open →">열기 →</span></div>
-    </a>
+      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터 <span class="sub">전시 배치도 만들기</span></b><span class="hook" data-en="The hanging plan your gallery asks for. Hang your works and get install measurements.">갤러리에 낼 배치도, 걸어 보면 설치 치수까지 나와요.</span><ul class="feat"><li data-en="Plan as PDF / print">배치도 PDF·인쇄</li><li data-en="Install measurements">설치 치수 표기</li><li data-en="Walk through in 3D">3D로 걸어 보기</li><li data-en="Size only, no photo">사진 없이 크기만</li><li data-en="Artwork list (Excel)">작품 목록 엑셀</li></ul><span class="calm" data-en="Free · no sign-up · log in to continue on other devices">무료 · 가입 없이 바로 · 로그인하면 다른 기기에서 이어서</span><div class="links"><a class="go" href="exhibition-simulator/" data-en="Open">열기</a><a class="help" href="exhibition-simulator/guide/" data-en="How to use">사용법</a></div></div>
+    </div>
     <!-- 인룸: 사용성 개선 끝날 때까지 홈에서 숨김 (12/3 결정). 다시 보이려면 이 주석만 풀기.
     <a class="card" href="inroom/">
       <img src="inroom/rooms/K1-apt-living.jpg" alt="거실 벽 사진 (gallery MEOT가 AI로 만든 예시 공간)" data-en-alt="A living room wall (example room made by gallery MEOT with AI)">
