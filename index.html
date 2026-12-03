@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p95t5OMECOynEuYZ1LesCDtvn7dWXUxqtK5pRzco2p4='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT</title>
-<meta name="description" content="작가와 전시를 위한 무료 도구. 전시 시뮬레이터, 인룸, Booth Luck.">
-<meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT"><meta property="og:description" content="작가와 전시를 위한 무료 도구. 전시 시뮬레이터, 인룸, Booth Luck."><meta property="og:url" content="https://gallery-meot.github.io/"><meta property="og:image" content="https://gallery-meot.github.io/sim.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="작가와 전시를 위한 무료 도구. 전시 시뮬레이터, 판매노트.">
+<meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT"><meta property="og:description" content="작가와 전시를 위한 무료 도구. 전시 시뮬레이터, 판매노트."><meta property="og:url" content="https://gallery-meot.github.io/"><meta property="og:image" content="https://gallery-meot.github.io/sim.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
 :root{--bg:#f4f4f0;--panel:#ffffff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--accent:#151515;--navy:#151515}
@@ -65,7 +65,7 @@ footer .legal a{font-size:13px}
   <header><img src="logo.png" alt="gallery MEOT"><nav class="top"><a class="lang" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">English</button></nav></header>
   <section class="intro">
     <h1 data-en="Free tools for artists &amp; exhibitions">작가와 전시를 위한 무료 도구</h1>
-    <p data-en="Hang your work on a gallery wall, try it in a room, and track your booth sales.">전시장 벽에 미리 걸어 보고, 집 벽에 걸어 보고, 부스 판매까지 기록해요.</p>
+    <p data-en="Hang your work on a gallery wall and track your booth sales.">전시장 벽에 미리 걸어 보고, 부스 판매까지 기록해요.</p>
     <p class="note" data-en="Free · No sign-up needed">무료 · 가입 없이 바로 써요</p>
   </section>
   <h2 data-en="Tools">도구</h2>
@@ -74,13 +74,15 @@ footer .legal a{font-size:13px}
       <img src="sim.png" alt="흰 벽에 작품 네 점을 걸고 설치 치수를 적은 전시 배치도" data-en-alt="A wall layout plan with four works and install measurements">
       <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터 <span class="sub">전시 배치도 만들기</span></b><span class="hook" data-en="The hanging plan your gallery asks for. Hang your works and get install measurements.">갤러리에 낼 배치도, 걸어 보면 설치 치수까지 나와요.</span><ul class="feat"><li data-en="Plan as PDF / print">배치도 PDF·인쇄</li><li data-en="Install measurements">설치 치수 표기</li><li data-en="Walk through in 3D">3D로 걸어 보기</li><li data-en="Size only, no photo">사진 없이 크기만</li><li data-en="Artwork list (Excel)">작품 목록 엑셀</li></ul><span class="calm" data-en="Free · no sign-up · log in to continue on other devices">무료 · 가입 없이 바로 · 로그인하면 다른 기기에서 이어서</span><span class="go" data-en="Open →">열기 →</span></div>
     </a>
+    <!-- 인룸: 사용성 개선 끝날 때까지 홈에서 숨김 (12/3 결정). 다시 보이려면 이 주석만 풀기.
     <a class="card" href="inroom/">
       <img src="inroom/rooms/K1-apt-living.jpg" alt="거실 벽 사진 (gallery MEOT가 AI로 만든 예시 공간)" data-en-alt="A living room wall (example room made by gallery MEOT with AI)">
       <div class="b"><b data-en="InRoom">인룸 InRoom</b><small data-en="See your artwork on a real room wall, at true size.">내 작품을 실제 크기 그대로 방 벽에 걸어 보세요.</small><span class="go" data-en="Open →">열기 →</span></div>
     </a>
-    <a class="card" href="boothluck/">
-      <div class="thumb bl" aria-hidden="true"><span>Booth Luck</span><i>🤞</i></div>
-      <div class="b"><b>Booth Luck</b><small data-en="Record art fair and market booth sales on your phone.">아트페어·마켓 부스 판매를 폰으로 바로 기록해요.</small><span class="go" data-en="Open →">열기 →</span></div>
+    -->
+    <a class="card" href="salesnote/">
+      <div class="thumb bl" aria-hidden="true"><span>판매노트</span><i>🧾</i></div>
+      <div class="b"><b data-en="Sales Note">판매노트</b><small data-en="Record art fair and market booth sales on your phone.">아트페어·마켓 부스 판매를 폰으로 바로 기록해요.</small><span class="go" data-en="Open →">열기 →</span></div>
     </a>
   </div>
   <footer>

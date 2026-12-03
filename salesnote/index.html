@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Booth Luck 🤞 · gallery MEOT</title>
+<title>판매노트 · gallery MEOT</title>
 <meta name="description" content="부스 판매용 간단 POS. 상품을 눌러 계산하고, 계좌·QR을 보여 주고, 매출을 기록합니다. 가입 없이 브라우저에서만 작동합니다. made by gallery MEOT">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallery MEOT">
-<meta property="og:title" content="Booth Luck 🤞 — 부스 판매 POS">
+<meta property="og:title" content="판매노트 — 부스 판매 POS">
 <meta property="og:description" content="상품을 눌러 계산하고, 계좌·QR을 보여 주고, 매출을 기록하는 부스용 POS. 무료 · 가입 없음.">
-<meta property="og:url" content="https://gallery-meot.github.io/boothluck/">
+<meta property="og:url" content="https://gallery-meot.github.io/salesnote/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Gothic+A1:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -234,7 +234,7 @@ footer.credit p{margin-top:6px}
 /* ---------- modal (product edit / settings / confirm) ---------- */
 .modal{
   background:var(--white);border:var(--px-border);box-shadow:6px 6px 0 var(--ink);
-  width:100%;max-width:420px;padding:20px;max-height:88vh;overflow-y:auto;
+  width:100%;max-width:420px;padding:20px;max-height:88vh;max-height:calc(100dvh - 36px);overflow-y:auto;
 }
 .modal h3{font-size:1rem;font-weight:900;margin-bottom:6px}
 .modal .m-actions{display:flex;gap:10px;margin-top:18px}
@@ -258,7 +258,7 @@ footer.credit p{margin-top:6px}
 <body>
 
 <header>
-  <div class="title">Booth Luck 🤞<small>by gallery MEOT</small></div>
+  <div class="title">판매노트<small>by gallery MEOT</small></div>
   <div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div>
 </header>
 
@@ -373,7 +373,7 @@ footer.credit p{margin-top:6px}
 </main>
 
 <footer class="credit">
-  <a href="https://gallery-meot.github.io/" target="_blank" rel="noopener noreferrer">Booth Luck · made by gallery MEOT</a>
+  <a href="https://gallery-meot.github.io/" target="_blank" rel="noopener noreferrer">판매노트 · made by gallery MEOT</a>
   <p>기록은 이 기기의 브라우저에만 저장돼요. gallery MEOT는 아무것도 수집하지 않아요.</p>
 </footer>
 
@@ -999,11 +999,11 @@ function exportCSV(){
     const items = s.items.map(i=>`${i.name} x${i.qty}(${i.price})`).join(' / ');
     csv += `${dt},${s.method},"${items.replace(/"/g,'""')}",${s.total}\n`;
   });
-  downloadFile(csv, `boothluck_sales_${dateStamp()}.csv`, 'text/csv');
+  downloadFile(csv, `판매노트_판매기록_${dateStamp()}.csv`, 'text/csv');
 }
 function backupJSON(){
   const data = JSON.stringify({products, sales, acct, exported:new Date().toISOString()}, null, 2);
-  downloadFile(data, `boothluck_backup_${dateStamp()}.json`, 'application/json');
+  downloadFile(data, `판매노트_백업_${dateStamp()}.json`, 'application/json');
 }
 function downloadFile(content, name, type){
   const blob = new Blob([content], {type: type+';charset=utf-8'});
