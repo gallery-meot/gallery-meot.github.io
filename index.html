@@ -30,6 +30,14 @@ h2{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin
 .card b{display:block;font-size:16px;margin-bottom:4px}
 .card small{display:block;color:var(--muted);font-size:14px;line-height:1.5}
 .card .go{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;font-size:14px}
+.card.has-links{position:relative}
+.card .links{display:flex;align-items:center;gap:8px;margin-top:10px}
+.card .links a{text-decoration:none;font-weight:700;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.card .links .go{margin-top:0}
+.card .links .go::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card .links .help{position:relative;z-index:1;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
+.card .links .help:hover{border-color:var(--ink)}
+.card .links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 footer{margin-top:56px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--accent);font-weight:600;text-decoration:none}
@@ -58,10 +66,10 @@ footer .cr{margin:10px 0 0;font-size:13px}
   </section>
   <h2 data-en="Tools">도구</h2>
   <div class="grid">
-    <a class="card" href="exhibition-simulator/">
+    <div class="card has-links">
       <img src="sim.png" alt="3D로 본 전시장 벽에 작품이 걸린 모습" data-en-alt="Artworks hung on gallery walls, seen in 3D">
-      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터</b><small data-en="Plan your artwork layout on real wall dimensions.">실제 벽 치수에 맞춰 작품을 미리 걸어 보세요.</small><span class="go" data-en="Open →">열기 →</span></div>
-    </a>
+      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터</b><small data-en="Plan your artwork layout on real wall dimensions.">실제 벽 치수에 맞춰 작품을 미리 걸어 보세요.</small><div class="links"><a class="go" href="exhibition-simulator/" data-en="Open →">열기 →</a><a class="help" href="exhibition-simulator/guide/" data-en="How to use">사용법</a></div></div>
+    </div>
   </div>
   <footer>
     <div class="row">
