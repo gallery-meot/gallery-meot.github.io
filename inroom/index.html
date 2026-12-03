@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mtNezFU/X3MWWYd6BThhiEIMC/ddD8JRdpSva46proM='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zJo5cItRuaAxq5UGRan9+0T8vqS0YYntPS3JrO+l1Rc='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 내 작품 걸어보기 · gallery MEOT</title>
 <meta name="description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -102,6 +102,8 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
   .side{width:auto;border-left:0;border-top:1px solid var(--line)}
   .cwrap{min-height:56vw}
   .top .sub{display:none}
+  .outrow{display:flex;gap:8px;margin-top:10px}
+  .outrow .btn{flex:1;min-height:44px;font-size:15px}
   .top{gap:4px;padding:6px 10px;min-height:46px}
   .brand{margin-right:auto;font-size:13.5px;gap:6px}
   footer.credit{font-size:10px;padding:4px 8px}
@@ -123,6 +125,7 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
 <div class="main">
   <div class="stage">
     <div class="cwrap" id="cwrap"><canvas id="cv" tabindex="0" aria-label="인룸 미리보기"></canvas><div class="drop" id="drop" hidden data-en="Drop a photo">사진을 놓으세요</div></div>
+    <div class="outrow" id="outRow"></div>
     <div class="hint" id="hint"></div>
     <div class="readout" id="readout"></div>
   </div>
@@ -609,6 +612,10 @@ async function sendImage(make,again,fallback){
 }
 const sendBtn=$('#sendBtn'),SEND_TXT=sendBtn.textContent;
 sendBtn.hidden=!CAN_SEND;
+/* 폰 화면에서는 저장·공유를 그림 바로 아래로 */
+const OUTMQ=matchMedia('(max-width:860px)'),saveBtn=$('#saveBtn');
+function placeOut(){if(OUTMQ.matches)$('#outRow').append(saveBtn,sendBtn);else $('#langBtn').before(saveBtn,sendBtn);}
+OUTMQ.addEventListener('change',placeOut);placeOut();
 sendBtn.onclick=()=>{sendBtn.textContent=SEND_TXT;sendImage(makeImage,()=>{sendBtn.textContent=TR('한 번 더 눌러요','Tap again');},saveFile);};
 document.addEventListener('pointerdown',e=>{if(sendReady&&!sendBtn.contains(e.target)){sendReady=null;sendBtn.textContent=SEND_TXT;}},true);
 
