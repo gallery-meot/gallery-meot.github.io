@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Fwtl2QFElVZ7MQf+EY/oFGuYu0vY0+CjOcqWS84m9H4='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wznc5+ABjRL2T0mlX/xZ6evWzKVzxqEZ2p+Yu3fz/8o='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 내 작품 걸어보기 · gallery MEOT</title>
 <meta name="description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -29,6 +29,9 @@ button,input,select{font:inherit;color:inherit}
 .btn.primary:hover:not(:disabled){background:#333}
 .btn.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .btn.sm{padding:5px 9px;font-size:13px}
+.btn.big{padding:11px 16px;font-size:15px;font-weight:700;width:100%}
+.bgs button.extra{display:none}.bgs.all button.extra{display:block}
+.btn.more{width:100%;margin-top:6px}
 .btn:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--guide);outline-offset:2px}
 .main{flex:1;display:flex;min-height:0}
 .stage{flex:1;display:flex;flex-direction:column;min-width:0;padding:16px;gap:10px}
@@ -94,35 +97,13 @@ footer.credit .sp{flex:1}
   </div>
   <aside class="side">
     <div class="sec">
-      <h2><span class="n">1</span><span data-en="Room">공간</span></h2>
-      <div class="bgs" id="bgs"></div>
+      <h2><span class="n">1</span><span data-en="Your artwork">내 작품</span></h2>
       <div class="row">
-        <button class="btn sm" id="roomBtn" data-en="+ My room photo">＋ 내 공간 사진</button>
-        <input type="file" id="roomFile" accept="image/*" hidden>
-      </div>
-      <p class="note" data-en="Example rooms are images made by gallery MEOT with AI. Sizes are measured from the picture, so allow a few cm. Your own photo works best when taken straight-on.">예시 공간은 gallery MEOT가 AI로 만든 이미지예요. 크기는 그림을 보고 잰 값이라 몇 cm 차이가 날 수 있어요. 내 사진은 벽을 정면에서 찍을수록 정확해요.</p>
-      <div id="calSec" hidden>
-        <div class="calbox">
-          <div class="row" style="margin-top:0"><b style="font-size:13px" data-en="Set the scale">기준 잡기</b><span class="note" style="margin:0" data-en="Press a step, then draw on the photo.">단추를 누르고 사진 위에서 정해요</span></div>
-          <div class="steps">
-            <button class="btn sm" data-tool="scale" data-en="① Size">① 크기 기준</button>
-            <button class="btn sm" data-tool="ref" data-en="② Base line">② 기준선</button>
-            <button class="btn sm" data-tool="wall" data-en="③ Wall area">③ 벽 범위</button>
-          </div>
-          <div class="row"><label data-en="① Real length of the line">① 그은 선의 실제 길이</label><input type="number" id="scaleCm" min="1" step="0.1"><span>cm</span></div>
-          <div class="row"><label data-en="② Base line height from floor">② 기준선 높이 (바닥에서)</label><input type="number" id="refCm" min="0" step="0.1"><span>cm</span></div>
-          <p class="note" data-en="① Drag across something you know the width of (a sofa, a door, a table). ② Click the top of the furniture, or the floor line (0 cm). ③ Drag the area of wall where art can go.">① 폭을 아는 물건(소파, 문, 탁자) 위로 선을 그어요. ② 가구 윗면이나 벽과 바닥이 만나는 선(0cm)을 눌러요. ③ 작품을 걸 수 있는 벽을 네모로 그려요.</p>
-          <p class="warn" id="calWarn"></p>
-        </div>
-      </div>
-    </div>
-    <div class="sec">
-      <h2><span class="n">2</span><span data-en="Artwork">작품</span></h2>
-      <div class="row">
-        <button class="btn sm" id="artBtn" data-en="+ Artwork photo">＋ 작품 사진</button>
+        <button class="btn primary big" id="artBtn" data-en="+ Add your artwork photo">＋ 내 작품 사진 넣기</button>
         <input type="file" id="artFile" accept="image/*" hidden>
         <button class="btn sm" id="artClear" hidden data-en="Remove photo">사진 빼기</button>
       </div>
+      <p class="note" style="margin-top:0" data-en="No photo? Just set the size below and see how big it looks.">사진이 없어도 아래에 크기만 넣으면 얼마나 큰지 볼 수 있어요.</p>
       <div class="row">
         <label data-en="Size">크기</label>
         <select id="hosu"></select>
@@ -149,6 +130,30 @@ footer.credit .sp{flex:1}
         <input type="range" id="mat" min="0" max="12" step="0.5"><span id="matV"></span>
       </div>
       <p class="note" data-en="Size is the artwork itself. The frame and mat are added outside it.">크기는 작품 자체예요. 액자와 매트는 그 바깥에 더해져요.</p>
+    </div>
+    <div class="sec">
+      <h2><span class="n">2</span><span data-en="Room">공간</span></h2>
+      <div class="bgs" id="bgs"></div>
+      <button class="btn sm more" id="moreRooms" type="button"></button>
+      <div class="row">
+        <button class="btn sm" id="roomBtn" data-en="+ My room photo">＋ 내 공간 사진</button>
+        <input type="file" id="roomFile" accept="image/*" hidden>
+      </div>
+      <p class="note" data-en="Example rooms are images made by gallery MEOT with AI. Sizes are measured from the picture, so allow a few cm. Your own photo works best when taken straight-on.">예시 공간은 gallery MEOT가 AI로 만든 이미지예요. 크기는 그림을 보고 잰 값이라 몇 cm 차이가 날 수 있어요. 내 사진은 벽을 정면에서 찍을수록 정확해요.</p>
+      <div id="calSec" hidden>
+        <div class="calbox">
+          <div class="row" style="margin-top:0"><b style="font-size:13px" data-en="Set the scale">기준 잡기</b><span class="note" style="margin:0" data-en="Press a step, then draw on the photo.">단추를 누르고 사진 위에서 정해요</span></div>
+          <div class="steps">
+            <button class="btn sm" data-tool="scale" data-en="① Size">① 크기 기준</button>
+            <button class="btn sm" data-tool="ref" data-en="② Base line">② 기준선</button>
+            <button class="btn sm" data-tool="wall" data-en="③ Wall area">③ 벽 범위</button>
+          </div>
+          <div class="row"><label data-en="① Real length of the line">① 그은 선의 실제 길이</label><input type="number" id="scaleCm" min="1" step="0.1"><span>cm</span></div>
+          <div class="row"><label data-en="② Base line height from floor">② 기준선 높이 (바닥에서)</label><input type="number" id="refCm" min="0" step="0.1"><span>cm</span></div>
+          <p class="note" data-en="① Drag across something you know the width of (a sofa, a door, a table). ② Click the top of the furniture, or the floor line (0 cm). ③ Drag the area of wall where art can go.">① 폭을 아는 물건(소파, 문, 탁자) 위로 선을 그어요. ② 가구 윗면이나 벽과 바닥이 만나는 선(0cm)을 눌러요. ③ 작품을 걸 수 있는 벽을 네모로 그려요.</p>
+          <p class="warn" id="calWarn"></p>
+        </div>
+      </div>
     </div>
     <div class="sec">
       <h2><span class="n">3</span><span data-en="Hanging height">거는 높이</span></h2>
@@ -216,6 +221,7 @@ const ROOMS=[
 ];
 const TIER={apt:['아파트','Apartment'],lux:['고급','Premium']};
 const roomImgs={};
+const SHOW_ROOMS=6;
 function roomImage(r){return roomImgs[r.id]||(roomImgs[r.id]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=`rooms/${r.id}.jpg`;}));}
 
 /* ---------------- 상태 ---------------- */
@@ -288,12 +294,15 @@ function drawArt(c,pl,p){
     c.drawImage(a.img,sx,sy,sw,sh,ix,iy,iw,ih);
   }else{
     c.fillStyle='#e9e7e1';c.fillRect(ix,iy,iw,ih);
-    c.fillStyle='#8c8c88';c.font=`${Math.max(12,Math.min(iw,ih)*.09)}px Pretendard, sans-serif`;c.textAlign='center';c.textBaseline='middle';
-    c.fillText(TR('작품 사진','Artwork photo'),ix+iw/2,iy+ih/2-ih*.06);
-    c.fillText(`${fmt(a.w)} × ${fmt(a.h)} cm`,ix+iw/2,iy+ih/2+ih*.08);
+    const fs=Math.max(12,Math.min(iw,ih)*.085);
+    c.fillStyle='#5d5d5a';c.textAlign='center';c.textBaseline='middle';
+    c.font=`600 ${fs*1.9}px Pretendard, sans-serif`;c.fillText('＋',ix+iw/2,iy+ih/2-fs*1.6);
+    c.font=`600 ${fs}px Pretendard, sans-serif`;c.fillText(TR('눌러서 내 작품 사진 넣기','Tap to add your artwork'),ix+iw/2,iy+ih/2+fs*.1);
+    c.fillStyle='#8c8c88';c.font=`${fs*.85}px Pretendard, sans-serif`;c.fillText(`${fmt(a.w)} × ${fmt(a.h)} cm`,ix+iw/2,iy+ih/2+fs*1.4);
   }
 }
-function render(c,guides){
+function showGuides(){return !S.room||!!S.tool||!!(drag&&(drag.t==='art'||drag.t==='size'));}
+function render(c,guides,lines){
   c.clearRect(0,0,S.bw,S.bh);
   c.drawImage(S.bg,0,0,S.bw,S.bh);
   const p=S.cal.ppc,pl=placement();
@@ -301,10 +310,12 @@ function render(c,guides){
   if(!guides)return;
   const k=S.bw/1600,lw=Math.max(2,2.5*k);
   const wl=S.cal.wall;
+  if(lines){
   c.save();c.setLineDash([12*k,8*k]);c.strokeStyle='rgba(47,111,208,.8)';c.lineWidth=lw;c.strokeRect(wl[0],wl[1],wl[2],wl[3]);c.restore();
   c.strokeStyle='rgba(210,58,42,.85)';c.lineWidth=lw;c.beginPath();c.moveTo(0,S.cal.refY);c.lineTo(S.bw,S.cal.refY);c.stroke();
   c.fillStyle='rgba(210,58,42,.95)';c.font=`${Math.round(22*k)}px Pretendard, sans-serif`;c.textAlign='left';c.textBaseline='bottom';
   c.fillText(TR(`기준선 ${fmt(S.cal.refH)} cm`,`Base line ${fmt(S.cal.refH)} cm`),12*k,S.cal.refY-6*k);
+  }
   if(!S.tool){const h=handleR(),x0=pl.cx-pl.w/2,y0=pl.cy-pl.h/2;
     c.save();c.strokeStyle='rgba(47,111,208,.9)';c.lineWidth=Math.max(1.5,1.5*k);c.strokeRect(x0-3*k,y0-3*k,pl.w+6*k,pl.h+6*k);
     corners(pl).forEach(([hx,hy])=>{c.fillStyle='#fff';c.fillRect(hx-h/2,hy-h/2,h,h);c.strokeRect(hx-h/2,hy-h/2,h,h);});c.restore();}
@@ -329,7 +340,7 @@ async function drawCredit(c){
 function draw(){
   if(!S.bg)return;
   if(cv.width!==S.bw||cv.height!==S.bh){cv.width=S.bw;cv.height=S.bh;}
-  render(ctx,true);
+  render(ctx,true,showGuides());
   const hgt=heights(),o=frameOuter();
   $('#readout').innerHTML=[
     [TR('액자 바깥 크기','Framed size'),`${fmt(o.w)} × ${fmt(o.h)} cm`],
@@ -353,7 +364,8 @@ function hint(){
   const t={scale:TR('<b>① 크기 기준</b> 폭을 아는 물건의 왼쪽 끝에서 오른쪽 끝까지 끌어서 선을 그어요.','<b>① Size</b> Drag from one end of an object you know the width of to the other.'),
     ref:TR('<b>② 기준선</b> 가구 윗면 높이(또는 벽과 바닥이 만나는 선)를 눌러요.','<b>② Base line</b> Click the top of the furniture (or where wall meets floor).'),
     wall:TR('<b>③ 벽 범위</b> 작품을 걸 수 있는 벽을 끌어서 네모로 그려요.','<b>③ Wall area</b> Drag a box over the wall where art can go.')};
-  h.innerHTML=S.tool?t[S.tool]:TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요. 방향키로 1cm(Shift 5cm), +/− 키로 크기를 조금씩 바꿀 수 있어요. 선은 저장한 이미지에 들어가지 않아요.','Drag to move, drag a corner to resize. Arrow keys move 1 cm (Shift: 5 cm), +/− change size. Guides are not saved in the image.');
+  const touch=matchMedia('(pointer:coarse)').matches;
+  h.innerHTML=S.tool?t[S.tool]:!S.art.img?TR('벽에 걸린 빈 액자를 누르거나 <b>＋ 내 작품 사진 넣기</b>로 사진을 넣어요.','Tap the empty frame on the wall or <b>+ Add your artwork photo</b>.'):touch?TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요.','Drag to move, drag a corner to resize.'):TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요. 방향키로 1cm(Shift 5cm), +/− 키로 크기를 조금씩 바꿀 수 있어요.','Drag to move, drag a corner to resize. Arrow keys move 1 cm (Shift: 5 cm), +/− change size.');
 }
 
 /* ---------------- 입력 ---------------- */
@@ -367,7 +379,8 @@ function syncUI(){
   $('#refCm').value=fmt(S.cal.refH);
   $('#scaleCm').value=S.cal.lineCm?fmt(S.cal.lineCm):'';
   $('#artClear').hidden=!a.img;
-  $$('.bgs button').forEach(b=>b.classList.toggle('on',S.room&&b.dataset.id===S.room.id));
+  $$('.bgs button').forEach(b=>{const on=!!(S.room&&b.dataset.id===S.room.id);b.classList.toggle('on',on);if(on&&b.classList.contains('extra'))$('#bgs').classList.add('all');});
+  if($('#moreRooms'))$('#moreRooms').textContent=$('#bgs').classList.contains('all')?TR('접기','Show fewer'):TR(`다른 공간 ${ROOMS.length-SHOW_ROOMS}개 더 보기`,`${ROOMS.length-SHOW_ROOMS} more rooms`);
   $$('[data-tool]').forEach(b=>b.classList.toggle('on',b.dataset.tool===S.tool));
   const hs=$('#hosu');const m=HOSU.findIndex(([,L,s])=>near(Math.max(a.w,a.h),L)&&near(Math.min(a.w,a.h),s));hs.value=m>=0?String(m):'';
   calWarn();
@@ -389,8 +402,12 @@ function setTool(t){S.tool=S.tool===t?null:t;syncUI();hint();}
     const b=document.createElement('button');b.type='button';b.dataset.id=r.id;b.title=TR(r.ko,r.en);
     const t=document.createElement('img');t.src=`rooms/thumb/${r.id}.jpg`;t.alt='';t.loading='lazy';
     const s=document.createElement('span');s.textContent=TR(r.ko,r.en);b.append(t,s);
+    if(ROOMS.indexOf(r)>=SHOW_ROOMS)b.classList.add('extra');
     b.onclick=()=>useRoom(r);box.append(b);
   });
+  const mb=$('#moreRooms');
+  const ml=()=>{mb.textContent=box.classList.contains('all')?TR('접기','Show fewer'):TR(`다른 공간 ${ROOMS.length-SHOW_ROOMS}개 더 보기`,`${ROOMS.length-SHOW_ROOMS} more rooms`);};
+  mb.onclick=()=>{box.classList.toggle('all');ml();};ml();
   const hs=$('#hosu');const o0=document.createElement('option');o0.value='';o0.textContent=TR('직접 입력','Custom');hs.append(o0);
   HOSU.forEach(([n,L,s],i)=>{const o=document.createElement('option');o.value=String(i);o.textContent=`${n} · ${L} × ${s} cm`;hs.append(o);});
 })();
@@ -441,7 +458,7 @@ cv.addEventListener('pointerdown',e=>{
   else if(S.tool==='ref'){S.cal.refY=y;S.cal.refSet=true;drag={t:'ref'};$('#refCm').focus();}
   else if(S.tool==='wall'){drag={t:'wall',x0:x,y0:y};S.cal.wall=[x,y,1,1];}
   else if(hitHandle(x,y)){drag={t:'size'};}
-  else{const pl=placement();if(Math.abs(x-pl.cx)<=pl.w/2&&Math.abs(y-pl.cy)<=pl.h/2){drag={t:'art',ox:x-pl.cx,oy:y-pl.cy};cv.style.cursor='grabbing';}}
+  else{const pl=placement();if(Math.abs(x-pl.cx)<=pl.w/2&&Math.abs(y-pl.cy)<=pl.h/2){drag={t:'art',ox:x-pl.cx,oy:y-pl.cy,sx:x,sy:y,moved:false};cv.style.cursor='grabbing';}}
   draw();
 });
 cv.addEventListener('pointermove',e=>{
@@ -453,6 +470,8 @@ cv.addEventListener('pointermove',e=>{
   else if(drag.t==='wall'){c.cx=null;c.wall=[Math.min(x,drag.x0),Math.min(y,drag.y0),Math.abs(x-drag.x0),Math.abs(y-drag.y0)];}
   else if(drag.t==='size'){const pl=placement();resizeOuter(2*Math.abs(x-pl.cx)/p);syncUI();}
   else if(drag.t==='art'){
+    if(Math.hypot(x-drag.sx,y-drag.sy)>S.bw/150)drag.moved=true;
+    if(!drag.moved)return;
     const cx=x-drag.ox,cy=y-drag.oy,floorY=c.refY+c.refH*p,o=frameOuter();
     S.pl.dx=Math.round((cx-baseX())/p);
     if(S.pl.mode==='above')S.pl.gap=Math.max(0,Math.round((c.refY-(cy+o.h*p/2))/p));
@@ -462,7 +481,8 @@ cv.addEventListener('pointermove',e=>{
   draw();
 });
 function endDrag(){
-  if(!drag)return;const t=drag.t;drag=null;cv.style.cursor='default';
+  if(!drag)return;const t=drag.t,tap=t==='art'&&!drag.moved;drag=null;cv.style.cursor='default';
+  if(tap&&!S.art.img){draw();$('#artFile').click();return;}
   if(t==='scale'){const ln=S.cal.line,len=Math.hypot(ln[2]-ln[0],ln[3]-ln[1]);
     if(len<6){S.cal.line=null;}else{if(S.cal.lineCm){S.cal.ppc=len/S.cal.lineCm;S.cal.scaleSet=true;}$('#scaleCm').focus();}}
   if(t==='wall'){const w=S.cal.wall;if(w[2]<10||w[3]<10)S.cal.wall=[S.bw*.1,S.bh*.08,S.bw*.8,S.bh*.62];}
