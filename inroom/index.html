@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-BQjHKPhLXF0UlO6CfRAnYazResC/rcd0TqEulwr59Uk='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mtNezFU/X3MWWYd6BThhiEIMC/ddD8JRdpSva46proM='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 내 작품 걸어보기 · gallery MEOT</title>
 <meta name="description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -115,7 +115,7 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
   <span class="sub" data-en="View your art in a room, at true scale">내 작품, 실제 크기로 방에 걸어 보기</span>
   <span class="sp"></span>
   <button class="btn primary" id="saveBtn" data-en="Save image">이미지 저장</button>
-  <button class="btn" id="sendBtn" hidden data-en="Send image">이미지 보내기</button>
+  <button class="btn" id="sendBtn" hidden data-en="Share image">이미지 공유</button>
   <button class="btn ghost" id="langBtn">English</button>
 </header>
 <div class="main">
@@ -589,7 +589,7 @@ async function makeImage(){
 function saveFile(f){if(!f)return;const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);}
 $('#saveBtn').onclick=async()=>saveFile(await makeImage());
 
-/* 이미지 보내기: 폰 공유창(카카오톡 등)으로 그림 파일을 바로 보냄. 파일 공유가 되는 폰에서만 단추가 보임 */
+/* 이미지 공유: 폰 공유창(카카오톡 등)으로 그림 파일을 바로 보냄. 파일 공유가 되는 폰에서만 단추가 보임 */
 const CAN_SEND=(()=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'a.png',{type:'image/png'})]});}catch(e){return false;}})();
 let sendReady=null,sendBusy=false;
 async function sendImage(make,again,fallback){
