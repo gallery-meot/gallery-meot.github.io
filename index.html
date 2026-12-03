@@ -68,11 +68,12 @@ a.lang{display:inline-flex;align-items:center;text-decoration:none;white-space:n
 .thumb.bl i{font-style:normal}
 footer .legal a{font-size:13px}
 @media(max-width:560px){.intro{margin:36px 0 32px}.intro h1{font-size:26px}header img{height:32px}}
+header a.home{display:inline-flex}
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header><img src="logo.png" alt="gallery MEOT"><nav class="top"><a class="lang" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">English</button></nav></header>
+  <header><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="top"><a class="lang" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">English</button></nav></header>
   <section class="intro">
     <h1 lang="en">Tools for artists &amp; exhibitions</h1>
     <p lang="ko">작가와 전시를 위한 도구를 제공합니다</p>
@@ -81,8 +82,8 @@ footer .legal a{font-size:13px}
   <h2 data-en="Tools">도구</h2>
   <div class="grid">
     <div class="card has-links">
-      <img src="sim.png" alt="흰 벽에 작품 네 점을 걸고 설치 치수를 적은 전시 배치도" data-en-alt="A wall layout plan with four works and install measurements">
-      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터 <span class="sub">전시 배치도 만들기</span></b><span class="hook" data-en="The hanging plan your gallery asks for. Hang your works and get install measurements.">갤러리에 낼 배치도, 걸어 보면 설치 치수까지 나와요.</span><ul class="feat"><li data-en="Plan as PDF / print">배치도 PDF·인쇄</li><li data-en="Install measurements">설치 치수 표기</li><li data-en="Walk through in 3D">3D로 걸어 보기</li><li data-en="Size only, no photo">사진 없이 크기만</li><li data-en="Artwork list (Excel)">작품 목록 엑셀</li></ul><span class="calm" data-en="Free · no sign-up · log in to continue on other devices">무료 · 가입 없이 바로 · 로그인하면 다른 기기에서 이어서</span><div class="links"><a class="go" href="exhibition-simulator/" data-en="Open">열기</a><a class="help" href="exhibition-simulator/guide/" data-en="How to use">사용법</a></div></div>
+      <img src="sim.png" alt="3D로 본 전시장 벽에 작품이 걸린 모형" data-en-alt="Artworks hung on gallery walls, seen in 3D">
+      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터 <span class="sub">전시 배치도 만들기</span></b><span class="hook" data-en="The hanging plan your gallery asks for. Hang your works and get install measurements.">갤러리에 낼 배치도, 걸어 보면 설치 치수까지 나와요.</span><ul class="feat"><li data-en="Plan as PDF / print">배치도 PDF·인쇄</li><li data-en="Install measurements">설치 치수 표기</li><li data-en="Walk through in 3D">3D로 걸어 보기</li><li data-en="Size only, no photo">사진 없이 크기만</li><li data-en="Artwork list (Excel)">작품 목록 엑셀</li></ul><span class="calm" data-en="Free · no sign-up · log in to continue on other devices">무료 · 가입 없이 바로 · 로그인하면 다른 기기에서 이어서</span><div class="links"><a class="go" href="exhibition-simulator/" target="_blank" rel="noopener" data-en="Open">열기</a><a class="help" href="exhibition-simulator/guide/" data-en="How to use">사용법</a></div></div>
     </div>
     <!-- 인룸: 사용성 개선 끝날 때까지 홈에서 숨김 (12/3 결정). 다시 보이려면 이 주석만 풀기.
     <a class="card" href="inroom/">
@@ -92,7 +93,7 @@ footer .legal a{font-size:13px}
     -->
     <div class="card has-links">
       <div class="thumb bl" aria-hidden="true"><span>판매노트</span><i>🧾</i></div>
-      <div class="b"><b data-en="Sales Note">판매노트</b><small data-en="Record art fair and market booth sales on your phone.">아트페어·마켓 부스 판매를 폰으로 바로 기록해요.</small><div class="links"><a class="go" href="salesnote/" data-en="Open">열기</a></div></div>
+      <div class="b"><b data-en="Sales Note">판매노트 <span class="sub">부스 판매 기록</span></b><span class="hook" data-en="Sell, show your bank account and keep records at your booth, all on one phone.">부스에서 폰 하나로, 팔고 계좌 보여 주고 기록까지.</span><ul class="feat"><li data-en="Items &amp; stock">상품·재고 관리</li><li data-en="Cash · transfer · card">현금·이체·카드 기록</li><li data-en="Show account number">계좌번호 크게 보여 주기</li><li data-en="Payment · pre-order QR">송금·선주문 QR</li><li data-en="Sales log (Excel)">판매 기록 엑셀</li></ul><span class="calm" data-en="Free · no sign-up · records stay on this phone">무료 · 가입 없이 바로 · 기록은 이 폰에만 저장</span><div class="links"><a class="go" href="salesnote/" target="_blank" rel="noopener" data-en="Open">열기</a><a class="help" href="salesnote/guide/" data-en="How to use">사용법</a></div></div>
     </div>
   </div>
   <footer>
