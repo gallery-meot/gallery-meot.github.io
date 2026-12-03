@@ -34,8 +34,10 @@ h2{font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin
 .card .links{display:flex;align-items:center;gap:8px;margin-top:10px}
 .card .links a{text-decoration:none;font-weight:700;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
 .card .links .go{margin-top:0}
+.card .links .go{padding:0 14px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff}
+.card .links .go:hover{background:#333}
 .card .links .go::after{content:"";position:absolute;inset:0;border-radius:14px}
-.card .links .help{position:relative;z-index:1;padding:0 12px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
+.card .links .help{position:relative;z-index:1;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
 .card .links .help:hover{border-color:var(--ink)}
 .card .links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 footer{margin-top:56px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
@@ -62,13 +64,13 @@ footer .cr{margin:10px 0 0;font-size:13px}
   <section class="intro">
     <h1 lang="en">Tools for artists &amp; exhibitions</h1>
     <p lang="ko">작가와 전시를 위한 도구를 제공합니다</p>
-    <p class="note" data-en="Free · No sign-up">무료 · 가입 없음</p>
+    <p class="note" data-en="Easy for anyone · Free">누구나 쉽게 · 무료</p>
   </section>
   <h2 data-en="Tools">도구</h2>
   <div class="grid">
     <div class="card has-links">
       <img src="sim.png" alt="3D로 본 전시장 벽에 작품이 걸린 모습" data-en-alt="Artworks hung on gallery walls, seen in 3D">
-      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터</b><small data-en="Plan your artwork layout on real wall dimensions.">실제 벽 치수에 맞춰 작품을 미리 걸어 보세요.</small><div class="links"><a class="go" href="exhibition-simulator/" data-en="Open →">열기 →</a><a class="help" href="exhibition-simulator/guide/" data-en="How to use">사용법</a></div></div>
+      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터</b><small data-en="Plan your artwork layout on real wall dimensions.">실제 벽 치수에 맞춰 작품을 미리 걸어 보세요.</small><div class="links"><a class="go" href="exhibition-simulator/" data-en="Open">열기</a><a class="help" href="exhibition-simulator/guide/" data-en="How to use">사용법</a></div></div>
     </div>
   </div>
   <footer>
@@ -81,7 +83,7 @@ footer .cr{margin:10px 0 0;font-size:13px}
     <div class="row">
       <a id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer" data-en="☕ Buy me a coffee">☕ 커피 한 잔으로 응원하기</a><span class="sep" id="tipSep">·</span><a class="kofi" id="tipKofi" href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer">Ko-fi</a>
     </div>
-    <p class="pv" data-en="All tools run only in your browser. Photos you open are never sent to a server, and gallery MEOT does not collect or store any user data.">모든 도구는 브라우저에서만 작동합니다. 불러온 사진은 서버로 전송되지 않으며, gallery MEOT는 이용자 데이터를 수집하거나 저장하지 않습니다.</p>
+    <p class="pv" data-en="All tools run in your browser. Photos you open are never sent to a server.">모든 도구는 브라우저에서 작동합니다. 불러온 사진은 서버로 전송되지 않습니다.</p>
     <p class="cr">© gallery MEOT</p>
   </footer>
 </div>
