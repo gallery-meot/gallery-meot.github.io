@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self';  base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>판매노트 사용법 | gallery MEOT</title>
-<meta name="description" content="상품 등록부터 계좌 보여주기, 결제 기록, 행사 끝난 뒤 기록 내려받기까지. 판매노트를 순서대로 따라 해 보세요.">
+<meta name="description" content="상품 등록부터 계좌 보여주기, 결제 기록, 행사 끝난 뒤 기록을 엑셀로 받기까지. 판매노트를 순서대로 따라 해 보세요.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="gallery MEOT">
 <meta property="og:title" content="판매노트 사용법 | gallery MEOT">
@@ -106,7 +106,7 @@ footer a{color:var(--muted)}
       <li><b>계좌 정보 저장</b>을 눌러요.</li>
     </ol>
     <div class="phones one"><figure><img src="img/s2-acct.jpg" width="780" height="1560" loading="lazy" alt="은행명, 계좌번호, 예금주를 넣는 계좌 설정 칸"><figcaption>계좌 설정</figcaption></figure></div>
-    <p class="tip">선주문을 받는다면 <b>PRE-ORDER SURVEY</b>에 설문 QR 이미지를 넣어 두세요. 화면 아래 <b>선주문 설문 QR</b>을 누르면 손님에게 크게 보여 줄 수 있어요.</p>
+    <p class="tip">선주문을 받는다면 <b>PRE-ORDER SURVEY</b>에 주문서 QR 이미지를 넣어 두세요. 화면 아래 <b>선주문 받기 QR</b>을 누르면 손님에게 크게 보여 줄 수 있어요.</p>
   </section>
 
   <section class="step" id="sell">
@@ -116,9 +116,9 @@ footer a{color:var(--muted)}
     <ol class="do">
       <li><b>판매</b> 탭에서 상품을 눌러요. 누를 때마다 하나씩 담기고, 아래 <b>CART</b>에서 <b>-</b> <b>+</b>로 수량을 고쳐요.</li>
       <li>합계를 확인하고 <b>현금</b> <b>계좌이체</b> <b>카드</b> 중 하나를 골라요.</li>
-      <li><b>결제 완료</b>를 누르면 기록이 남고 재고가 그만큼 줄어요.</li>
+      <li><b>판매 기록하기</b>를 누르면 기록이 남고 재고가 그만큼 줄어요.</li>
     </ol>
-    <div class="phones"><figure><img src="img/s3-cart.jpg" width="780" height="1560" loading="lazy" alt="장바구니에 엽서 세트 2개와 아크릴 키링 1개가 담겨 합계 32,000원"><figcaption>장바구니와 합계</figcaption></figure><figure><img src="img/s3-pay.jpg" width="780" height="1560" loading="lazy" alt="결제 수단으로 현금을 고른 뒤 결제 완료 버튼"><figcaption>결제 수단 고르고 결제 완료</figcaption></figure></div>
+    <div class="phones"><figure><img src="img/s3-cart.jpg" width="780" height="1560" loading="lazy" alt="장바구니에 엽서 세트 2개와 아크릴 키링 1개가 담겨 합계 32,000원"><figcaption>장바구니와 합계</figcaption></figure><figure><img src="img/s3-pay.jpg" width="780" height="1560" loading="lazy" alt="결제 수단으로 현금을 고른 뒤 결제 완료 버튼"><figcaption>결제 수단 고르고 판매 기록하기</figcaption></figure></div>
   </section>
 
   <section class="step" id="transfer">
@@ -128,7 +128,7 @@ footer a{color:var(--muted)}
     <ol class="do">
       <li><b>계좌이체</b>를 고르거나 화면 아래 <b>계좌번호 보기</b>를 누르면 결제 금액과 계좌가 크게 떠요.</li>
       <li>손님이 메시지로 받아 가고 싶어 하면 <b>계좌번호 복사</b>를 눌러 붙여 넣어 줘요.</li>
-      <li>입금을 확인하면 <b>닫기</b>를 누르고 <b>결제 완료</b>를 눌러요.</li>
+      <li>입금을 확인하면 <b>닫기</b>를 누르고 <b>판매 기록하기</b>를 눌러요.</li>
     </ol>
     <div class="phones one"><figure><img src="img/s4-acct.jpg" width="780" height="1560" loading="lazy" alt="결제 금액 32,000원과 은행, 계좌번호, 예금주가 크게 보이는 계좌 화면"><figcaption>손님에게 보여 주는 계좌 화면</figcaption></figure></div>
   </section>
@@ -139,21 +139,21 @@ footer a{color:var(--muted)}
     <p class="why">오늘 얼마나 팔았는지 바로 보고, 행사가 끝나면 기록을 파일로 챙겨요.</p>
     <ol class="do">
       <li><b>기록</b> 탭에서 총 매출, 판매 건수, 결제 수단별 금액과 판매 내역을 봐요.</li>
-      <li>잘못 누른 판매는 그 줄의 <b>취소 (재고 복구)</b>를 눌러 지워요. 재고도 되돌아가요.</li>
-      <li>행사가 끝나면 <b>재고</b> 탭 아래 <b>DATA</b>에서 <b>판매 기록 CSV 내려받기</b>를 눌러요. 엑셀에서 열 수 있어요.</li>
+      <li>잘못 누른 판매는 그 줄의 <b>판매 취소 (재고 되돌리기)</b>를 눌러 지워요. 재고도 되돌아가요.</li>
+      <li>행사가 끝나면 <b>재고</b> 탭 아래 <b>DATA</b>에서 <b>판매 기록 엑셀로 받기</b>를 눌러요.</li>
     </ol>
-    <div class="phones"><figure><img src="img/s5-log.jpg" width="780" height="1560" loading="lazy" alt="총 매출 87,000원, 판매 2건, 카드와 계좌이체 판매 내역"><figcaption>기록 탭</figcaption></figure><figure><img src="img/s5-data.jpg" width="780" height="1560" loading="lazy" alt="판매 기록 CSV 내려받기, 전체 백업, 판매 기록 초기화 버튼"><figcaption>기록 내려받기</figcaption></figure></div>
-    <p class="tip">기록은 이 폰의 인터넷 창(브라우저)에만 저장돼요. 방문 기록을 지우거나 폰을 바꾸면 사라질 수 있으니, 행사가 끝나면 꼭 CSV나 백업 파일로 내려받아 두세요.</p>
+    <div class="phones"><figure><img src="img/s5-log.jpg" width="780" height="1560" loading="lazy" alt="총 매출 87,000원, 판매 2건, 카드와 계좌이체 판매 내역"><figcaption>기록 탭</figcaption></figure><figure><img src="img/s5-data.jpg" width="780" height="1560" loading="lazy" alt="판매 기록 CSV 내려받기, 전체 백업, 판매 기록 모두 지우기 버튼"><figcaption>기록 내려받기</figcaption></figure></div>
+    <p class="tip">기록은 이 폰의 인터넷 창(브라우저)에만 저장돼요. 방문 기록을 지우거나 폰을 바꾸면 사라질 수 있으니, 행사가 끝나면 꼭 엑셀로 받아 두세요.</p>
   </section>
 
   <section class="faq" aria-labelledby="faq">
     <h2 id="faq">자주 묻는 것</h2>
-    <h3>가입이나 로그인이 필요한가요?</h3>
-    <p>아니요. 열자마자 바로 쓸 수 있어요.</p>
+    <h3>로그인해야 하나요?</h3>
+    <p>아니요. 로그인하지 않아도 바로 쓸 수 있어요.</p>
     <h3>판매 기록이 어딘가로 보내지나요?</h3>
     <p>아니요. 기록, 계좌, 상품 사진은 모두 이 기기의 브라우저에만 저장되고 gallery MEOT는 아무것도 받지 않아요.</p>
     <h3>다음 행사 때 다시 써도 되나요?</h3>
-    <p>네. 같은 폰, 같은 브라우저로 열면 상품과 계좌가 그대로 있어요. 지난 행사 기록을 내려받은 뒤 <b>판매 기록 초기화</b>를 누르면 상품과 재고는 남기고 판매 기록만 비워요.</p>
+    <p>네. 같은 폰, 같은 브라우저로 열면 상품과 계좌가 그대로 있어요. 지난 행사 기록을 내려받은 뒤 <b>판매 기록 모두 지우기</b>를 누르면 상품과 재고는 남기고 판매 기록만 비워요.</p>
   </section>
 
   <div class="end">

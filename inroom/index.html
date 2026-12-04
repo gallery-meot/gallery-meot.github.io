@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zJo5cItRuaAxq5UGRan9+0T8vqS0YYntPS3JrO+l1Rc='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LBNUUw5cc3Mocjho/5mT4WjgWlLa+YpDhqsy6OD2B1w='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 내 작품 걸어보기 · gallery MEOT</title>
 <meta name="description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -116,7 +116,7 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
 <body>
 <header class="top">
   <a class="brand" href="../" title="gallery MEOT"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="InRoom">인룸</span></a>
-  <span class="sub" data-en="View your art in a room, at true scale">내 작품, 실제 크기로 방에 걸어 보기</span>
+  <span class="sub" data-en="View your art in a room, at true scale">내 작품을 실제 크기로 방에 걸어 보기</span>
   <span class="sp"></span>
   <button class="btn primary" id="saveBtn" data-en="Save image">이미지 저장</button>
   <button class="btn" id="sendBtn" hidden data-en="Share image">이미지 공유</button>
@@ -142,11 +142,11 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
       <p class="note" data-en="Example rooms are images made by gallery MEOT with AI. Sizes are measured from the picture, so allow a few cm. Your own photo works best when taken straight-on.">예시 공간은 gallery MEOT가 AI로 만든 이미지예요. 크기는 그림을 보고 잰 값이라 몇 cm 차이가 날 수 있어요. 내 사진은 벽을 정면에서 찍을수록 정확해요.</p>
       <div id="calSec" hidden>
         <div class="calbox">
-          <div class="row" style="margin-top:0"><b style="font-size:13px" data-en="Set the scale">기준 잡기</b><span class="note" style="margin:0" data-en="Press a step, then draw on the photo.">단추를 누르고 사진 위에서 정해요</span></div>
+          <div class="row" style="margin-top:0"><b style="font-size:13px" data-en="Set the scale">기준 잡기</b><span class="note" style="margin:0" data-en="Press a step, then draw on the photo.">버튼을 누르고 사진 위에서 정해요</span></div>
           <div class="steps">
-            <button class="btn sm" data-tool="scale" data-en="① Size">① 크기 기준</button>
-            <button class="btn sm" data-tool="ref" data-en="② Furniture height">② 가구 높이</button>
-            <button class="btn sm" data-tool="wall" data-en="③ Wall area">③ 벽 범위</button>
+            <button class="btn sm" data-tool="scale" data-en="① Size">① 길이 재기</button>
+            <button class="btn sm" data-tool="ref" data-en="② Furniture height">② 가구 윗면 찍기</button>
+            <button class="btn sm" data-tool="wall" data-en="③ Wall area">③ 벽 표시하기</button>
           </div>
           <div class="row"><label data-en="① Real length of the line">① 그은 선의 실제 길이</label><input type="number" id="scaleCm" min="1" step="0.1"><span>cm</span></div>
           <div class="row"><label data-en="② Height of that line from the floor">② 그 선이 바닥에서 몇 cm</label><input type="number" id="refCm" min="0" step="0.1"><span>cm</span></div>
@@ -207,7 +207,7 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
       </div>
     </div>
     <div class="sec">
-      <p class="note" data-en="Photos stay in your browser. Nothing is uploaded or stored.">사진은 브라우저 안에서만 쓰이고, 어디에도 올라가거나 저장되지 않아요.</p>
+      <p class="note" data-en="Photos stay in your browser. Nothing is uploaded or stored.">사진은 내 기기 밖으로 나가지 않아요.</p>
     </div>
   </aside>
 </div>
@@ -278,7 +278,7 @@ const ROOMS=[
   {id:'L12-refined-hotel-bedroom',ko:'호텔 침실 · 은은한 빛',en:'Hotel bedroom · soft light',tier:'lux',ppc:3.6,refY:528,refH:89.4,gap:18,wall:[235,40,1092,470],cx:780},
   {id:'L13-city-suite-evening',ko:'도시 스위트 · 저녁',en:'City suite · evening',tier:'lux',ppc:3.04,refY:528,refH:95.4,gap:18,wall:[30,60,1162,455],cx:610},
 ];
-const TIER={apt:['아파트','Apartment'],lux:['고급','Premium']};
+const TIER={apt:['아파트','Apartment'],lux:['호텔·라운지','Premium']};
 const roomImgs={};
 const SHOW_ROOMS=6;
 function roomImage(r){return roomImgs[r.id]||(roomImgs[r.id]=new Promise((res,rej)=>{const im=new Image();im.onload=()=>res(im);im.onerror=rej;im.src=`rooms/${r.id}.jpg`;}));}
@@ -297,7 +297,7 @@ const cv=$('#cv'),ctx=cv.getContext('2d');
 let roomReq=0;
 async function useRoom(r){
   const my=++roomReq;S.room=r;syncUI();
-  let im;try{im=await roomImage(r);}catch(e){delete roomImgs[r.id];$('#hint').textContent=TR('배경을 불러오지 못했어요. 다시 눌러 주세요.','Could not load this room. Please try again.');return;}
+  let im;try{im=await roomImage(r);}catch(e){delete roomImgs[r.id];$('#hint').textContent=TR('배경이 열리지 않아요. 다시 눌러 주세요.','Could not load this room. Please try again.');return;}
   if(my!==roomReq)return;
   S.bg=im;S.bw=W;S.bh=H;
   S.cal={ppc:r.ppc,refY:r.refY,refH:r.refH,wall:r.wall.slice(),cx:r.cx,line:null,ok:true};
@@ -410,7 +410,7 @@ function draw(){
     [TR('바닥에서 위 끝','Floor to top'),`${fmt(hgt.top)} cm`],
     S.cal.refH>0?[TR('가구 윗면에서','Above furniture'),`${fmt(hgt.aboveRef)} cm`]:null,
   ].filter(Boolean).map(([k,v])=>`<span>${k} <b>${v}</b></span>`).join('')
-    +(outOfWall()?`<span style="color:var(--warn)">${TR('작품이 벽 범위를 벗어나요','Artwork goes outside the wall area')}</span>`:'');
+    +(outOfWall()?`<span style="color:var(--warn)">${TR('작품이 벽 밖으로 나가요','Artwork goes outside the wall area')}</span>`:'');
   hint();
 }
 const TOUCH=matchMedia('(pointer:coarse)').matches;
@@ -425,9 +425,9 @@ function outOfWall(){const pl=placement(),w=S.cal.wall,e=1;return pl.cx-pl.w/2<w
 function fmt(n){return (Math.round(n*10)/10).toString();}
 function hint(){
   const h=$('#hint');
-  const t={scale:TR('<b>① 크기 기준</b> 폭을 아는 물건의 왼쪽 끝에서 오른쪽 끝까지 끌어서 선을 그어요.','<b>① Size</b> Drag from one end of an object you know the width of to the other.'),
-    ref:TR('<b>② 가구 높이</b> 가구 윗면을 눌러요. 가구가 없으면 벽과 바닥이 만나는 선을 눌러요.','<b>② Furniture height</b> Click the top of the furniture (or where wall meets floor).'),
-    wall:TR('<b>③ 벽 범위</b> 작품을 걸 수 있는 벽을 끌어서 네모로 그려요.','<b>③ Wall area</b> Drag a box over the wall where art can go.')};
+  const t={scale:TR('<b>① 길이 재기</b> 폭을 아는 물건의 왼쪽 끝에서 오른쪽 끝까지 끌어서 선을 그어요.','<b>① Size</b> Drag from one end of an object you know the width of to the other.'),
+    ref:TR('<b>② 가구 윗면 찍기</b> 가구 윗면을 눌러요. 가구가 없으면 벽과 바닥이 만나는 선을 눌러요.','<b>② Furniture height</b> Click the top of the furniture (or where wall meets floor).'),
+    wall:TR('<b>③ 벽 표시하기</b> 작품을 걸 수 있는 벽을 끌어서 네모로 그려요.','<b>③ Wall area</b> Drag a box over the wall where art can go.')};
   h.innerHTML=S.tool?t[S.tool]:!S.art.img?TR('벽에 걸린 빈 액자를 누르거나 <b>＋ 내 작품 사진 넣기</b>로 사진을 넣어요.','Tap the empty frame on the wall or <b>+ Add your artwork photo</b>.'):TOUCH?TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요.','Drag to move, drag a corner to resize.'):TR('작품을 끌어 옮기고, 모서리를 끌어 크기를 바꿔요. 방향키로 1cm(Shift 5cm), +/− 키로 크기를 조금씩 바꿀 수 있어요.','Drag to move, drag a corner to resize. Arrow keys move 1 cm (Shift: 5 cm), +/− change size.');
 }
 
@@ -456,9 +456,9 @@ function near(a,b){return Math.abs(a-b)<0.15;}
 function calWarn(){
   if(S.room){$('#calWarn').textContent='';return;}
   const c=S.cal,miss=[];
-  if(!c.scaleSet)miss.push(TR('① 크기 기준','① size'));
-  if(!c.refSet)miss.push(TR('② 가구 높이','② furniture height'));
-  $('#calWarn').textContent=miss.length?TR(`${miss.join(', ')}을(를) 정해야 실제 크기가 맞아요.`,`Set ${miss.join(', ')} so sizes are true to scale.`):'';
+  if(!c.scaleSet)miss.push(TR('① 길이 재기','① size'));
+  if(!c.refSet)miss.push(TR('② 가구 윗면 찍기','② furniture height'));
+  $('#calWarn').textContent=miss.length?TR(`${miss.join(', ')} 단계를 해야 실제 크기가 맞아요.`,`Set ${miss.join(', ')} so sizes are true to scale.`):'';
 }
 function setTool(t){S.tool=S.tool===t?null:t;syncUI();hint();}
 
