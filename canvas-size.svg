@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630"><rect width="1200" height="630" fill="#E9E6E0"/>
+<rect x="398" y="67.3" width="397.4" height="494.7" fill="#ffffff" stroke="#151515" stroke-width="4"/>
+<text x="781.4" y="107.3" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="32" font-weight="700" text-anchor="end" fill="#151515">100호</text>
+<rect x="398" y="205.8" width="277.6" height="356.2" fill="#F3EADA" stroke="#151515" stroke-width="4"/>
+<text x="661.5" y="245.8" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="32" font-weight="700" text-anchor="end" fill="#151515">50호</text>
+<rect x="398" y="284.8" width="221.7" height="277.2" fill="#DDC59E" stroke="#151515" stroke-width="4"/>
+<text x="605.7" y="324.8" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="32" font-weight="700" text-anchor="end" fill="#151515">30호</text>
+<rect x="398" y="400.4" width="138.8" height="161.6" fill="#B08850" stroke="#151515" stroke-width="4"/>
+<text x="522.8" y="444.4" font-family="Pretendard,'Apple SD Gothic Neo','Malgun Gothic',sans-serif" font-size="32" font-weight="700" text-anchor="end" fill="#fff">10호</text>
+</svg>
