@@ -63,6 +63,20 @@ header .title small{display:block;font-family:'Press Start 2P',monospace;font-si
 }
 #todayTotal small{display:block;font-family:'Gothic A1',sans-serif;font-size:.62rem;font-weight:500;color:#b9c4ee;margin-bottom:5px;letter-spacing:.05em}
 
+.head-r{display:flex;align-items:center;gap:12px}
+header .title,#todayTotal{white-space:nowrap}
+@media (max-width:400px){
+  header{padding-left:12px;padding-right:12px}
+  header .brand,.head-r{gap:8px}
+  header .title small{font-size:.4rem}
+  #todayTotalV{font-size:.62rem}
+}
+#langBtn{
+  flex:none;min-width:44px;height:40px;padding:0 8px;font-family:'Gothic A1',sans-serif;font-weight:900;font-size:.85rem;
+  background:var(--white);color:var(--ink);border:2px solid var(--ink);box-shadow:2px 2px 0 var(--ink);cursor:pointer;
+}
+#langBtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+
 /* ---------- tabs ---------- */
 nav{
   display:flex;gap:8px;padding:12px 12px 0;max-width:760px;margin:0 auto;
@@ -226,7 +240,7 @@ footer.credit p{margin-top:6px}
 .info-card .num{
   font-family:'Press Start 2P',monospace;font-size:clamp(.95rem,4.6vw,1.35rem);
   background:var(--white);color:var(--ink);border:3px solid var(--ink);
-  padding:16px 10px;margin:0 0 12px;letter-spacing:.02em;word-break:break-all;line-height:1.5;
+  padding:16px 10px;margin:0 0 12px;letter-spacing:.02em;overflow-wrap:anywhere;line-height:1.5;
 }
 .info-card .holder{font-size:1rem;font-weight:700;color:#cfd9ff;margin-bottom:16px}
 .info-card .payamt{
@@ -265,7 +279,7 @@ footer.credit p{margin-top:6px}
 
 <header>
   <a class="brand" href="../" title="gallery MEOT"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span class="title">판매노트<small>by gallery MEOT</small></span></a>
-  <div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div>
+  <div class="head-r"><div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div><button type="button" id="langBtn" onclick="toggleLang()">EN</button></div>
 </header>
 
 <nav>
@@ -468,6 +482,154 @@ footer.credit p{margin-top:6px}
 
 <script>
 'use strict';
+/* ================= language (다른 도구와 같은 설정을 씀) ================= */
+const LANG_KEY = 'exhibit-sim-lang';
+let EN = (()=>{ try{ const v=localStorage.getItem(LANG_KEY); if(v==='ko'||v==='en') return v==='en'; }catch(e){} return !/^ko/i.test(navigator.language||''); })();
+const EN_TEXT = {
+  "판매노트":"Sales Note",
+  "오늘 매출":"Today",
+  "판매":"Sell",
+  "재고":"Stock",
+  "기록":"Log",
+  "아직 상품이 없어요.":"No products yet.",
+  "재고 탭에서 상품을 추가해 주세요.":"Add some in the Stock tab.",
+  "상품을 눌러 담아 주세요":"Tap a product to add it",
+  "합계":"Total",
+  "현금":"Cash",
+  "계좌이체":"Transfer",
+  "카드":"Card",
+  "판매 기록하기":"Record sale",
+  "장바구니 비우기":"Empty cart",
+  "+ 상품 추가":"+ Add product",
+  "은행명":"Bank",
+  "예: 카카오뱅크":"e.g. Kakao Bank",
+  "계좌번호":"Account number",
+  "예: 3333-01-1234567":"e.g. 3333-01-1234567",
+  "예금주":"Account holder",
+  "예: 홍길동":"e.g. Jane Doe",
+  "QR 코드 이미지":"QR code image",
+  "(선택 · 토스, 카카오페이 등)":"(optional · any payment app)",
+  "QR 미리보기":"QR preview",
+  "아직 QR 이미지가 없어요":"No QR image yet",
+  "QR 이미지 선택":"Choose QR image",
+  "삭제":"Delete",
+  "계좌 정보 저장":"Save account",
+  "선주문 받기 QR 이미지":"Pre-order QR image",
+  "선주문 QR 미리보기":"Pre-order QR preview",
+  "판매 기록 엑셀로 받기":"Download sales for Excel",
+  "판매 기록 모두 지우기":"Delete all sales",
+  "판매 기록은 이 기기에만 저장돼요. 행사가 끝나면 엑셀로 꼭 받아 두세요.":"Sales are saved only on this device. Download them when your event ends.",
+  "총 매출":"Total sales",
+  "판매 건수":"Number of sales",
+  "아직 판매 기록이 없어요":"No sales yet",
+  "판매노트 · made by gallery MEOT":"Sales Note · made by gallery MEOT",
+  "기록은 이 기기의 브라우저에만 저장돼요. gallery MEOT는 아무것도 수집하지 않아요.":"Your records stay in this browser. gallery MEOT collects nothing.",
+  "계좌번호 보기":"Bank account",
+  "선주문 받기 QR":"Pre-order QR",
+  "계좌 정보":"Bank account",
+  "결제 금액":"Amount due",
+  "계좌를 설정해 주세요":"Add your account",
+  "송금 QR 코드":"Payment QR code",
+  "QR로 바로 송금하기":"Scan to pay",
+  "계좌번호 복사":"Copy number",
+  "닫기":"Close",
+  "재고 탭에서 QR 이미지를 등록해 주세요":"Add a QR image in the Stock tab",
+  "선주문 받기 QR 코드":"Pre-order QR code",
+  "상품 추가":"Add product",
+  "상품 수정":"Edit product",
+  "상품명":"Name",
+  "예: 아크릴 키링":"e.g. Acrylic keyring",
+  "가격 (원)":"Price",
+  "예: 55000":"e.g. 25",
+  "재고 수량":"Quantity in stock",
+  "예: 20":"e.g. 20",
+  "상품 이미지":"Product image",
+  "(선택)":"(optional)",
+  "상품 이미지 미리보기":"Product image preview",
+  "이미지 없음":"No image",
+  "이미지 선택":"Choose image",
+  "취소":"Cancel",
+  "저장":"Save",
+  "그대로 두기":"Keep",
+  "확인":"OK",
+  "지우기":"Delete",
+  "저장 공간이 부족해요":"Not enough storage",
+  "품절":"Sold out",
+  "재고가 없어요":"Out of stock",
+  "빼기":"Remove one",
+  "더하기":"Add one",
+  "남은 재고보다 많이 담을 수 없어요":"No more in stock",
+  "장바구니가 비어 있어요":"Your cart is empty",
+  "결제 수단을 선택해 주세요":"Choose a payment method",
+  "담은 상품이 없어요":"Your cart is empty",
+  "상품을 추가해 주세요":"No products yet",
+  "재고 빼기":"Decrease stock",
+  "재고 더하기":"Increase stock",
+  "수정":"Edit",
+  "상품명을 입력해 주세요":"Enter a name",
+  "가격을 확인해 주세요":"Check the price",
+  "재고 수량을 확인해 주세요":"Check the quantity",
+  "저장됨":"Saved",
+  "이미지 파일만 골라 주세요":"Choose an image file",
+  "이미지가 열리지 않아요":"This image won't open",
+  "상품 삭제":"Delete product",
+  "이 상품을 목록에서 지울까요? 판매 기록은 남아요.":"Remove this product from the list? Its sales records stay.",
+  "삭제됨":"Deleted",
+  "계좌 정보 저장됨":"Account saved",
+  "은행 이름 없음":"No bank name",
+  "재고 탭에서 계좌를 설정해 주세요":"Add your account in the Stock tab",
+  "계좌번호가 없어요":"No account number",
+  "복사됨":"Copied",
+  "복사가 안 돼요. 번호를 길게 눌러 복사해 주세요":"Couldn't copy. Press and hold the number to copy it",
+  "QR 이미지 저장됨":"QR image saved",
+  "QR 이미지 삭제":"Delete QR image",
+  "QR 이미지를 지울까요?":"Delete this QR image?",
+  "QR 이미지 삭제됨":"QR image deleted",
+  "선주문 QR 저장됨":"Pre-order QR saved",
+  "선주문 받기 QR 이미지를 지울까요?":"Delete the pre-order QR image?",
+  "선주문 QR 삭제됨":"Pre-order QR deleted",
+  "판매 취소 (재고 되돌리기)":"Undo sale (restock)",
+  "판매 취소":"Undo sale",
+  "판매 취소됨 (지운 상품의 재고는 그대로)":"Sale undone (deleted products not restocked)",
+  "판매 취소됨":"Sale undone",
+  "판매 취소하기":"Undo sale",
+  "아직 받을 기록이 없어요":"No sales to download yet",
+  "일시,결제수단,상품내역,합계":"Date,Payment,Items,Total",
+  "판매노트_판매기록_":"sales-note_",
+  "내려받는 중":"Downloading",
+  "판매 기록이 모두 지워지고 되돌릴 수 없어요. 상품과 재고는 남아요. 엑셀로 먼저 받아 두셨나요?":"This deletes every sale and can't be undone. Products and stock stay. Have you downloaded your sales?",
+  "판매 기록 모두 지워짐":"All sales deleted"
+};
+const T = s => EN && Object.hasOwn(EN_TEXT, s) ? EN_TEXT[s] : s;
+/* 화면에 처음부터 있는 글. 목록을 그리기 전에 모아 두어 사용자가 넣은 이름은 건드리지 않음 */
+const PAGE_TEXT = [];
+(()=>{
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while(w.nextNode()){
+    const n = w.currentNode, k = n.data.trim();
+    if(n.parentNode.tagName!=='SCRIPT' && Object.hasOwn(EN_TEXT, k)){ const raw = n.data; PAGE_TEXT.push(()=>{ n.data = raw.replace(k, ()=>T(k)); }); }
+  }
+  ['placeholder','alt','aria-label'].forEach(a=>document.querySelectorAll('['+a+']').forEach(el=>{
+    const k = el.getAttribute(a);
+    if(Object.hasOwn(EN_TEXT, k)) PAGE_TEXT.push(()=>el.setAttribute(a, T(k)));
+  }));
+})();
+function applyLang(){
+  document.documentElement.lang = EN ? 'en' : 'ko';
+  document.title = T('판매노트') + ' · gallery MEOT';
+  PAGE_TEXT.forEach(f=>f());
+  document.getElementById('pmPrice').step = EN ? '1' : '1000';
+  document.getElementById('pmPrice').inputMode = EN ? 'decimal' : 'numeric';
+  const b = document.getElementById('langBtn');
+  b.textContent = EN ? 'KO' : 'EN';
+  b.setAttribute('aria-label', EN ? 'KO, 한국어로 보기' : 'EN, View in English');
+}
+function toggleLang(){
+  EN = !EN;
+  try{ localStorage.setItem(LANG_KEY, EN ? 'en' : 'ko'); }catch(e){}
+  applyLang();
+  renderGrid(); renderCart(); renderInv(); renderLog();
+}
 /* ================= state ================= */
 const LS = {
   products:'ub_products', sales:'ub_sales', acct:'ub_acct', survey:'ub_survey'
@@ -484,7 +646,7 @@ let pendingProductImage = null; // 상품 등록/수정 모달에서 임시로 �
 function cartTotal(){
   return Object.keys(cart).reduce((sum, id)=>{
     const p = products.find(x=>x.id===id);
-    return p ? sum + p.price * cart[id] : sum;
+    return p ? cents(sum + p.price * cart[id]) : sum;
   }, 0);
 }
 
@@ -496,7 +658,8 @@ function save(k, v){
   try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
   catch(e){ toast('저장 공간이 부족해요'); return false; }
 }
-const won = n => n.toLocaleString('ko-KR') + '원';
+const won = n => n.toLocaleString('ko-KR') + (EN ? '' : '원');   // 영어 화면은 나라마다 돈이 달라 단위를 붙이지 않음
+const cents = n => Math.round(n*100)/100;
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7);
 
 /* ================= tabs ================= */
@@ -525,7 +688,7 @@ function renderGrid(){
     b.innerHTML = `${p.image ? `<div class="p-thumb"><img src="${p.image}" alt=""></div>` : ''}
       <div class="nm">${esc(p.name)}</div>
       <div class="pr">${p.price.toLocaleString('ko-KR')}</div>
-      ${left<=0 ? '<div class="st">품절</div>' : ''}`;
+      ${left<=0 ? `<div class="st">${T('품절')}</div>` : ''}`;
     b.onclick = ()=>{
       const cur = cart[p.id] || 0;          // 클릭 시점의 실제 수량
       if(p.stock - cur <= 0){ toast('재고가 없어요'); return; }
@@ -541,7 +704,7 @@ function renderCart(){
   const sum  = document.getElementById('cartSummary');
   const ids = Object.keys(cart).filter(id=>cart[id]>0);
   if(!ids.length){
-    rows.innerHTML = '<div class="empty">상품을 눌러 담아 주세요</div>';
+    rows.innerHTML = `<div class="empty">${T('상품을 눌러 담아 주세요')}</div>`;
     sum.style.display = 'none';
     return;
   }
@@ -552,14 +715,14 @@ function renderCart(){
     const p = products.find(x=>x.id===id);
     if(!p){ delete cart[id]; return; }
     const q = cart[id];
-    sub += p.price*q;
+    sub = cents(sub + p.price*q);
     const r = document.createElement('div');
     r.className = 'c-row';
     r.innerHTML = `<div class="cn">${esc(p.name)}</div>
       <div class="cq">
-        <button type="button" aria-label="빼기" onclick="chQty('${id}',-1)">−</button>
+        <button type="button" aria-label="${T('빼기')}" onclick="chQty('${id}',-1)">−</button>
         <span>${q}</span>
-        <button type="button" aria-label="더하기" onclick="chQty('${id}',1)">+</button>
+        <button type="button" aria-label="${T('더하기')}" onclick="chQty('${id}',1)">+</button>
       </div>
       <div class="cp">${won(p.price*q)}</div>`;
     rows.appendChild(r);
@@ -601,9 +764,9 @@ function checkout(){
   for(const id of ids){
     const p = products.find(x=>x.id===id);
     if(!p) continue;
-    if(cart[id] > p.stock){ toast(`'${p.name}' 재고가 부족해요`); return; }
+    if(cart[id] > p.stock){ toast(EN ? `Not enough '${p.name}' in stock` : `'${p.name}' 재고가 부족해요`); return; }
     items.push({pid:p.id, name:p.name, price:p.price, qty:cart[id]});
-    sub += p.price*cart[id];
+    sub = cents(sub + p.price*cart[id]);
   }
   const total = sub;
   if(!items.length){ toast('담은 상품이 없어요'); clearCart(); return; }
@@ -619,7 +782,7 @@ function checkout(){
 
   clearCart();
   renderTodayTotal();
-  toast(`판매 기록됨 · ${won(total)}`);
+  toast(`${EN ? 'Sale recorded' : '판매 기록됨'} · ${won(total)}`);
 }
 
 /* ================= inventory ================= */
@@ -627,7 +790,7 @@ function renderInv(){
   const box = document.getElementById('invRows');
   box.innerHTML = '';
   if(!products.length){
-    box.innerHTML = '<div class="empty">상품을 추가해 주세요</div>';
+    box.innerHTML = `<div class="empty">${T('상품을 추가해 주세요')}</div>`;
     return;
   }
   products.forEach(p=>{
@@ -637,11 +800,11 @@ function renderInv(){
       <div class="inv-thumb">${p.image ? `<img src="${p.image}" alt="${esc(p.name)}">` : ''}</div>
       <div class="in" onclick="openProductModal('${p.id}')"><b>${esc(p.name)}</b><small>${won(p.price)}</small></div>
       <div class="stk">
-        <button type="button" aria-label="재고 빼기" onclick="chStock('${p.id}',-1)">−</button>
+        <button type="button" aria-label="${T('재고 빼기')}" onclick="chStock('${p.id}',-1)">−</button>
         <span class="n ${p.stock<=0?'zero':''}">${p.stock}</span>
-        <button type="button" aria-label="재고 더하기" onclick="chStock('${p.id}',1)">+</button>
+        <button type="button" aria-label="${T('재고 더하기')}" onclick="chStock('${p.id}',1)">+</button>
       </div>
-      <button class="btn btn-sm" onclick="openProductModal('${p.id}')">수정</button>`;
+      <button class="btn btn-sm" onclick="openProductModal('${p.id}')">${T('수정')}</button>`;
     box.appendChild(r);
   });
 }
@@ -655,7 +818,7 @@ function chStock(id, d){
 
 function openProductModal(id){
   editingId = id || null;
-  document.getElementById('prodModalTitle').textContent = id ? '상품 수정' : '상품 추가';
+  document.getElementById('prodModalTitle').textContent = T(id ? '상품 수정' : '상품 추가');
   document.getElementById('pmDelete').style.display = id ? 'block' : 'none';
   const p = id ? products.find(x=>x.id===id) : null;
   document.getElementById('pmName').value  = p ? p.name : '';
@@ -672,7 +835,7 @@ function closeProductModal(){
 }
 function saveProduct(){
   const name  = document.getElementById('pmName').value.trim();
-  const price = parseInt(document.getElementById('pmPrice').value);
+  const price = cents(parseFloat(document.getElementById('pmPrice').value));
   const stock = parseInt(document.getElementById('pmStock').value);
   if(!name){ toast('상품명을 입력해 주세요'); return; }
   if(isNaN(price) || price<0){ toast('가격을 확인해 주세요'); return; }
@@ -760,9 +923,9 @@ function saveAcct(){
   if(save(LS.acct, acct)) toast('계좌 정보 저장됨');
 }
 function openAcct(){
-  document.getElementById('acctBank').textContent   = acct.bank || '은행 이름 없음';
-  document.getElementById('acctNum').textContent    = acct.num || '재고 탭에서 계좌를 설정해 주세요';
-  document.getElementById('acctHolder').textContent = acct.holder ? '예금주 · ' + acct.holder : '';
+  document.getElementById('acctBank').textContent   = acct.bank || T('은행 이름 없음');
+  document.getElementById('acctNum').textContent    = acct.num || T('재고 탭에서 계좌를 설정해 주세요');
+  document.getElementById('acctHolder').textContent = acct.holder ? T('예금주') + ' · ' + acct.holder : '';
   const qrWrap = document.getElementById('acctQrWrap');
   if(acct.qr){
     document.getElementById('acctQr').src = acct.qr;
@@ -773,7 +936,7 @@ function openAcct(){
   const amtBox = document.getElementById('acctPayAmt');
   const total = (payMethod === '계좌이체') ? cartTotal() : 0;
   if(total > 0){
-    document.getElementById('acctPayAmtV').textContent = total.toLocaleString('ko-KR') + '원';
+    document.getElementById('acctPayAmtV').textContent = won(total);
     amtBox.style.display = 'block';
   }else{
     amtBox.style.display = 'none';
@@ -787,7 +950,7 @@ function closeAcct(){
 function copyAcct(){
   if(!acct.num){ toast('계좌번호가 없어요'); return; }
   const text = `${acct.bank} ${acct.num} ${acct.holder}`.trim();
-  const done = ()=>{ document.getElementById('copyMsg').textContent = '복사됨'; };
+  const done = ()=>{ document.getElementById('copyMsg').textContent = T('복사됨'); };
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done).catch(()=>fallbackCopy(text, done));
   }else{
@@ -959,7 +1122,7 @@ function renderLog(){
   const box = document.getElementById('logRows');
   box.innerHTML = '';
   if(!sales.length){
-    box.innerHTML = '<div class="empty">아직 판매 기록이 없어요</div>';
+    box.innerHTML = `<div class="empty">${T('아직 판매 기록이 없어요')}</div>`;
     return;
   }
   [...sales].reverse().forEach(s=>{
@@ -971,18 +1134,18 @@ function renderLog(){
     r.innerHTML = `
       <div class="lr-top">
         <span class="lt">${time}</span>
-        <span class="lm">${s.method}</span>
+        <span class="lm">${T(s.method)}</span>
         <span class="la">${s.total.toLocaleString('ko-KR')}</span>
       </div>
       <div class="li">${itemsTxt}</div>
-      <div class="lr-bottom"><button class="btn btn-sm" onclick="undoSale('${s.id}')">판매 취소 (재고 되돌리기)</button></div>`;
+      <div class="lr-bottom"><button class="btn btn-sm" onclick="undoSale('${s.id}')">${T('판매 취소 (재고 되돌리기)')}</button></div>`;
     box.appendChild(r);
   });
 }
 function undoSale(id){
   const s = sales.find(x=>x.id===id);
   if(!s) return;
-  openConfirm('판매 취소', `${won(s.total)} 판매 기록을 지우고 재고를 되돌릴까요?`, ()=>{
+  openConfirm('판매 취소', EN ? `Delete this sale of ${won(s.total)} and put the items back in stock?` : `${won(s.total)} 판매 기록을 지우고 재고를 되돌릴까요?`, ()=>{
     let missing = 0;
     s.items.forEach(it=>{
       const p = products.find(x=>x.id===it.pid) || products.find(x=>x.name===it.name);
@@ -998,14 +1161,14 @@ function undoSale(id){
 /* ================= data export ================= */
 function exportCSV(){
   if(!sales.length){ toast('아직 받을 기록이 없어요'); return; }
-  let csv = '\uFEFF일시,결제수단,상품내역,합계\n';
+  let csv = '\uFEFF' + T('일시,결제수단,상품내역,합계') + '\n';
   sales.forEach(s=>{
     const d = new Date(s.ts);
     const dt = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
     const items = s.items.map(i=>`${i.name} x${i.qty}(${i.price})`).join(' / ');
-    csv += `${dt},${s.method},"${items.replace(/"/g,'""')}",${s.total}\n`;
+    csv += `${dt},${T(s.method)},"${items.replace(/"/g,'""')}",${s.total}\n`;
   });
-  downloadFile(csv, `판매노트_판매기록_${dateStamp()}.csv`, 'text/csv');
+  downloadFile(csv, `${T('판매노트_판매기록_')}${dateStamp()}.csv`, 'text/csv');
 }
 function backupJSON(){
   const data = JSON.stringify({products, sales, acct, exported:new Date().toISOString()}, null, 2);
@@ -1036,9 +1199,9 @@ function confirmReset(){
 /* ================= confirm modal ================= */
 let confirmCb = null;
 function openConfirm(title, body, cb, yes){
-  document.getElementById('confirmYes').textContent = yes || '지우기';
-  document.getElementById('confirmTitle').textContent = title;
-  document.getElementById('confirmBody').textContent = body;
+  document.getElementById('confirmYes').textContent = T(yes || '지우기');
+  document.getElementById('confirmTitle').textContent = T(title);
+  document.getElementById('confirmBody').textContent = T(body);
   confirmCb = cb;
   document.getElementById('confirmOverlay').classList.add('on');
 }
@@ -1050,7 +1213,7 @@ function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;
 let toastTimer = null;
 function toast(msg){
   const t = document.getElementById('toast');
-  t.textContent = msg;
+  t.textContent = T(msg);
   t.classList.remove('show'); void t.offsetWidth;
   t.classList.add('show');
   clearTimeout(toastTimer);
@@ -1064,6 +1227,7 @@ document.addEventListener('keydown', e=>{
 
 /* ================= init ================= */
 (function init(){
+  applyLang();
   document.getElementById('setBank').value   = acct.bank || '';
   document.getElementById('setAcct').value   = acct.num || '';
   document.getElementById('setHolder').value = acct.holder || '';

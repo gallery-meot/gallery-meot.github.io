@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-LBNUUw5cc3Mocjho/5mT4WjgWlLa+YpDhqsy6OD2B1w='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H+YNcqrGMqCKEgZ5iQD5cdX4QSNt+tq5IqxlN2pzc/k='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 내 작품 걸어보기 · gallery MEOT</title>
 <meta name="description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
 <meta property="og:type" content="website">
@@ -120,7 +120,7 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
   <span class="sp"></span>
   <button class="btn primary" id="saveBtn" data-en="Save image">이미지 저장</button>
   <button class="btn" id="sendBtn" hidden data-en="Share image">이미지 공유</button>
-  <button class="btn ghost" id="langBtn">English</button>
+  <button class="btn ghost" id="langBtn">EN</button>
 </header>
 <div class="main">
   <div class="stage">
@@ -222,7 +222,7 @@ const EN=LANG==='en';
 const TR=(ko,en)=>EN?en:ko;
 document.documentElement.lang=LANG;
 if(EN){$$('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.title='InRoom — View your art in a room · gallery MEOT';}
-$('#langBtn').textContent=EN?'한국어':'English';
+$('#langBtn').textContent=EN?'KO':'EN';$('#langBtn').setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');
 (()=>{const tl=$('#tipLink'),tk=$('#tipKofi'),qp=$('#qrPop');
   if(EN){tl.href='https://ko-fi.com/gallerymeot';tl.textContent='☕ Buy me a coffee';tk.hidden=true;return;}
   const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.platform));

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-p95t5OMECOynEuYZ1LesCDtvn7dWXUxqtK5pRzco2p4='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-rm/M+KtQwhY16SPBaaJY+F5gRCPAuu+OEGpqf/qZUVg='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="전시 배치도 만들기와 부스 판매 기록. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT | 작가를 위한 도구"><meta property="og:description" content="전시 배치도 만들기와 부스 판매 기록. 누구나 쉽게, 무료."><meta property="og:url" content="https://gallery-meot.github.io/"><meta property="og:image" content="https://gallery-meot.github.io/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -91,7 +91,7 @@ header a.home{display:inline-flex}
 </head>
 <body>
 <div class="wrap">
-  <header><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="top"><a class="lang" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">English</button></nav></header>
+  <header><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="top"><a class="lang" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">EN</button></nav></header>
   <section class="intro">
     <h1 data-en="Tools for artists &amp; exhibitions">작가를 위한 도구</h1>
     <p data-en="From planning a show to logging sales. Easy for anyone, free.">전시 준비부터 판매 기록까지. 누구나 쉽게, 무료.</p>
@@ -135,7 +135,7 @@ const EN=LANG==='en';
 document.documentElement.lang=LANG;
 if(EN){document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});}
 const lb=document.getElementById('langBtn');
-lb.textContent=EN?'한국어':'English';lb.setAttribute('aria-label',EN?'한국어로 보기':'View in English');
+lb.textContent=EN?'KO':'EN';lb.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');
 lb.onclick=()=>{try{localStorage.setItem(KEY,EN?'ko':'en');}catch(e){}location.reload();};
 const tl=document.getElementById('tipLink'),tk=document.getElementById('tipKofi'),qp=document.getElementById('qrPop');
 if(EN){tl.href='https://ko-fi.com/gallerymeot';tk.hidden=true;document.getElementById('tipSep').hidden=true;}
