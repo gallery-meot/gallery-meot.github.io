@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-7iH9Tp5P6kkYDNAZsgHFypDl4IYMjnstqql76thVmFY='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self';  base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A7lv2IRSvYqbkwptabsZkm+6N3m0j9KkBscLn4wMoqk='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self';  base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>캔버스 호수 크기표 (cm) | gallery MEOT</title>
 <meta name="description" content="캔버스 10호 크기는 53×45.5cm, 30호는 90.9×72.7cm, 50호는 116.8×91cm, 100호는 162.2×130.3cm. 0호부터 500호까지 F·P·M·S형 크기를 한 표로 보세요.">
 <link rel="canonical" href="https://gallery-meot.github.io/canvas-size/">
@@ -45,7 +45,7 @@ tr:target>*{background:#eef4f3}
 .cmp svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .cmp rect,.shapes rect{fill:#eef4f3;stroke:var(--teal);stroke-width:1.2}
 .cmp text{font-weight:600;text-anchor:middle;fill:var(--ink)}
-.p{fill:#b9b9b2} .fl{stroke:#b9b9b2;stroke-width:1.5}
+.cmp .t{fill:var(--muted)} .fl{stroke:#b9b9b2;stroke-width:1.5}
 .shapes{list-style:none;margin:0 0 14px;padding:18px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:center}
 .shapes svg{width:100%;max-width:110px;height:auto;display:block;margin:0 auto 8px} .shapes rect{stroke-width:.7}
 .shapes strong{display:block;font-size:15px;line-height:1.4} .shapes span{font-size:14px;color:var(--muted)}
@@ -98,8 +98,8 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
 
   <section id="compare">
   <h2>사람 옆에 걸면 이만해요</h2>
-  <p class="note" id="cmpNote" aria-live="polite">키 170cm인 사람과 세로로 건 F형 캔버스예요.</p>
-  <div class="cmp"><svg viewBox="0 0 457.9 268.3" role="img" aria-label="키 170cm인 사람 옆에 F형 10호, 30호, 50호, 100호 캔버스를 건 크기 비교"><g class="p" transform="translate(-7.0 16.3)"><circle cx="30" cy="92" r="12"></circle><path d="M14 122q0-14 16-14t16 14v58h-7v70h-8v-64h-2v64h-8v-70h-7z"></path></g><g class="c" data-k="F" data-n="10"><rect x="59.1" y="89.8" width="45.5" height="53"></rect><text x="81.8" y="81.9" font-size="17.6">10호</text></g><g class="c" data-k="F" data-n="30"><rect x="123.6" y="70.9" width="72.7" height="90.9"></rect><text x="160.0" y="63.0" font-size="17.6">30호</text></g><g class="c" data-k="F" data-n="50"><rect x="213.4" y="57.9" width="91" height="116.8"></rect><text x="258.9" y="50.0" font-size="17.6">50호</text></g><g class="c" data-k="F" data-n="100"><rect x="321.6" y="35.2" width="130.3" height="162.2"></rect><text x="386.7" y="27.3" font-size="17.6">100호</text></g><path class="fl" d="M0 267.3H457.9"></path></svg></div>
+  <p class="note" id="cmpNote" aria-live="polite">세로로 건 F형 캔버스예요.</p>
+  <div class="cmp"><svg viewBox="0 0 461.9 268.3" role="img" aria-label="키 170cm인 사람 옆에 F형 10호, 30호, 50호, 100호 캔버스를 건 크기 비교"><image class="p" href="person.webp" x="0.2" y="96.3" width="45.6" height="170"></image><text class="t" x="23.0" y="88.4" font-size="15.0">170cm</text><g class="c" data-k="F" data-n="10"><rect x="65.1" y="89.8" width="45.5" height="53"></rect><text x="87.8" y="81.9" font-size="17.6">10호</text></g><g class="c" data-k="F" data-n="30"><rect x="129.6" y="70.9" width="72.7" height="90.9"></rect><text x="166.0" y="63.0" font-size="17.6">30호</text></g><g class="c" data-k="F" data-n="50"><rect x="219.4" y="57.9" width="91" height="116.8"></rect><text x="264.9" y="50.0" font-size="17.6">50호</text></g><g class="c" data-k="F" data-n="100"><rect x="327.6" y="35.2" width="130.3" height="162.2"></rect><text x="392.7" y="27.3" font-size="17.6">100호</text></g><path class="fl" d="M0 267.3H461.9"></path></svg></div>
   <a id="back" href="#h10" hidden>↑ 다른 크기 고르기</a>
   </section>
 
@@ -119,8 +119,8 @@ const $=s=>document.querySelector(s),Z={},NAME={F:'인물형',P:'풍경형',M:'�
 document.querySelectorAll('td button').forEach(b=>{const[L,S]=b.textContent.split('×').map(Number);(Z[b.dataset.k]=Z[b.dataset.k]||[]).push({n:b.dataset.n,w:b.dataset.k==='F'?S:L,h:b.dataset.k==='F'?L:S,t:b.textContent,b});});
 function draw(k,list,sel){
   const H0=Math.max(190,...list.map(a=>Math.max(12,150-a.h/2)+a.h)),U=Math.max(1.5*H0,70+list.reduce((s,a)=>s+a.w+20,0)),fs=U*.036,gap=U*.035;
-  const slot=a=>Math.max(a.w,fs*2.8),H=H0+fs*2,need=46+list.reduce((s,a)=>s+slot(a)+gap,0),W=Math.max(need,1.5*H);
-  let x=(W-need)/2,o=`<g class="p" transform="translate(${(x-7).toFixed(1)} ${(H-250).toFixed(1)})"><circle cx="30" cy="92" r="12"/><path d="M14 122q0-14 16-14t16 14v58h-7v70h-8v-64h-2v64h-8v-70h-7z"/></g>`;x+=40+gap;
+  const slot=a=>Math.max(a.w,fs*2.8),H=H0+fs*2,pw=Math.max(46,fs*2.5),need=pw+4+list.reduce((s,a)=>s+slot(a)+gap,0),W=Math.max(need,1.5*H);
+  let x=(W-need)/2,o=`<image class="p" href="person.webp" x="${(x+pw/2-22.8).toFixed(1)}" y="${(H-170).toFixed(1)}" width="45.6" height="170"/><text class="t" x="${(x+pw/2).toFixed(1)}" y="${(H-170-fs*.45).toFixed(1)}" font-size="${(fs*.85).toFixed(1)}">170cm</text>`;x+=pw+gap;
   list.forEach(a=>{const c=x+slot(a)/2,y=H-Math.max(12,150-a.h/2)-a.h;o+=`<g class="c${a===sel?' on':''}" data-k="${k}" data-n="${a.n}"><rect x="${(c-a.w/2).toFixed(1)}" y="${y.toFixed(1)}" width="${a.w}" height="${a.h}"/><text x="${c.toFixed(1)}" y="${(y-fs*.45).toFixed(1)}" font-size="${fs.toFixed(1)}">${a.n}호</text></g>`;x+=slot(a)+gap;});
   $('.cmp').innerHTML=`<svg viewBox="0 0 ${W.toFixed(1)} ${(H+2).toFixed(1)}" role="img" aria-label="키 170cm인 사람 옆에 ${k}형 ${list.map(a=>a.n+'호').join(', ')} 캔버스를 건 크기 비교">${o}<path class="fl" d="M0 ${(H+1).toFixed(1)}H${W.toFixed(1)}"/></svg>`;
 }
@@ -128,7 +128,7 @@ function pick(k,n){
   const A=Z[k],i=A.findIndex(a=>a.n===n),s=Math.max(0,Math.min(i-1,A.length-3)),a=A[i];
   draw(k,A.slice(s,s+3),a);
   document.querySelectorAll('td button').forEach(b=>b.setAttribute('aria-pressed',b===a.b));
-  $('#cmpNote').textContent=`${k} ${NAME[k]} ${n}호 · ${a.t}cm · 사람 키 170cm`;$('#back').hidden=false;$('#back').href='#h'+n;
+  $('#cmpNote').textContent=`${k} ${NAME[k]} ${n}호 · ${a.t}cm`;$('#back').hidden=false;$('#back').href='#h'+n;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;pick(b.dataset.k,b.dataset.n);
   if(b.tagName==='BUTTON')$('#compare').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});});
