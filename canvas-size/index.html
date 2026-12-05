@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-A7lv2IRSvYqbkwptabsZkm+6N3m0j9KkBscLn4wMoqk='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self';  base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-si9V6ljfh5ovExdQGkXvR9Ko9+Tv+W+RpmXkbe5PUe4='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>캔버스 호수 크기표 (cm) | gallery MEOT</title>
 <meta name="description" content="캔버스 10호 크기는 53×45.5cm, 30호는 90.9×72.7cm, 50호는 116.8×91cm, 100호는 162.2×130.3cm. 0호부터 500호까지 F·P·M·S형 크기를 한 표로 보세요.">
 <link rel="canonical" href="https://gallery-meot.github.io/canvas-size/">
@@ -114,6 +114,10 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
   <footer><a href="/">도구</a> · made by gallery MEOT</footer>
 </div>
 <script>
+/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보내요. 입력한 내용·사진·금액은 보내지 않아요. */
+(()=>{if(location.hostname!=='gallery-meot.github.io')return;const ev={};
+const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
+go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 (()=>{
 const $=s=>document.querySelector(s),Z={},NAME={F:'인물형',P:'풍경형',M:'해경형',S:'정방형'};
 document.querySelectorAll('td button').forEach(b=>{const[L,S]=b.textContent.split('×').map(Number);(Z[b.dataset.k]=Z[b.dataset.k]||[]).push({n:b.dataset.n,w:b.dataset.k==='F'?S:L,h:b.dataset.k==='F'?L:S,t:b.textContent,b});});

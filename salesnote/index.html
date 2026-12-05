@@ -481,6 +481,10 @@ footer.credit p{margin-top:6px}
 <div id="toast" role="status"></div>
 
 <script>
+/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보내요. 입력한 내용·사진·금액은 보내지 않아요. */
+(()=>{if(location.hostname!=='gallery-meot.github.io')return;const ev={"[onclick^=\"checkout\"]": "판매노트: 판매 기록", "[onclick^=\"openAcct\"]": "판매노트: 계좌 띄우기", "[onclick^=\"exportCSV\"]": "판매노트: 기록 내보내기"};
+const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
+go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 'use strict';
 /* ================= language (다른 도구와 같은 설정을 씀) ================= */
 const LANG_KEY = 'exhibit-sim-lang';
