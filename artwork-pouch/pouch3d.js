@@ -107,7 +107,7 @@ function all(){if(!size()){$('cut').textContent='–';return;}$('cut').textConte
 let on=false,last=0;const set=v=>{T=v;$('t').value=v;ask();},stop=()=>{on=false;$('play').textContent=TR('재생','Play');};
 function tick(ms){if(!on)return;const dt=Math.min(.05,Math.max(0,ms-last)/1000);last=ms;set(Math.min(4,T+dt*(Math.abs(T-Math.round(T))<.04&&T>.04?.09:.5)));if(T>=4)stop();else requestAnimationFrame(tick);}
 function go(){if(T>=4)T=0;on=true;$('play').textContent=TR('멈춤','Pause');last=performance.now();requestAnimationFrame(tick);}
-$('play').onclick=()=>on?stop():go();
+$('play').onclick=()=>on?stop():go();$('langBtn').addEventListener('click',()=>{$('play').textContent=on?TR('멈춤','Pause'):TR('재생','Play');});
 $('t').oninput=e=>{stop();T=+e.target.value;ask();};
 let dr=null;const g=$('gl');g.onpointerdown=e=>{dr=[e.clientX,e.clientY];g.setPointerCapture(e.pointerId);};g.onpointermove=e=>{if(!dr)return;yaw-=(e.clientX-dr[0])*.008;if(e.pointerType==='mouse')pit=cl(pit+(e.clientY-dr[1])*.006,-.28,.6);dr=[e.clientX,e.clientY];ask();};g.onpointerup=g.onpointercancel=()=>{dr=null;};
 g.onkeydown=e=>{const k={ArrowLeft:.15,ArrowRight:-.15}[e.key];if(k){yaw+=k;e.preventDefault();ask();}};

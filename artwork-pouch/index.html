@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ocxWzTArgba+bJUAVTUY0oNTkOr+UAWarToem6Yr5Ew='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-AI2R5gPqhv84/YRiCz0Tvsyx9ADGa9d6OQ8ZPUR/yM8='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>작품 포장 파우치 만들기 (캔버스 크기별 자르는 크기) | gallery MEOT</title>
 <meta name="description" content="캔버스 크기를 넣으면 작품 포장에 쓸 발포지를 자를 크기가 나와요. 만드는 방법은 영상과 3D로 봐요. 누구나 쉽게, 무료.">
 <link rel="canonical" href="https://gallery-meot.github.io/artwork-pouch/">
@@ -160,7 +160,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <div class="stage"><canvas id="gl" tabindex="0" role="img" aria-label="파우치가 접히는 3D 모습"></canvas>
 <ul class="legend" id="legend"></ul><span class="drag" data-en="Drag to turn">끌면 돌려 볼 수 있어요</span><div id="err" hidden data-en="3D can't open on this device.">이 기기에서는 3D 화면이 열리지 않아요.</div></div>
 <p class="say" aria-live="polite"><b id="sayT"></b><span id="sayD"></span></p>
-<div class="bar"><button class="play" id="play">재생</button><input class="rng" id="t" type="range" min="0" max="4" step="0.005" value="2" aria-label="접는 순서"></div>
+<div class="bar"><button class="play" id="play" data-ko="재생" data-en="Play">재생</button><input class="rng" id="t" type="range" min="0" max="4" step="0.005" value="2" aria-label="접는 순서"></div>
 <h3 style="font-size:17px;margin:40px 0 4px" data-en="More detail">더 자세히</h3>
 <details>
 <summary data-en="Making the inner sleeve">속봉투 만드는 법</summary>
@@ -531,11 +531,11 @@ applyLang();buildTypes();buildHo(true);renderList();
 /* ── 만드는 영상: [시작 초, 그림 초, 이름, 설명, 영어 이름, 영어 설명] ── */
 {const v=$('v'),C={in:[[0,.2,'펼치기','크기대로 잘라 접을 선을 그어요.','Lay flat','Cut to size and draw the fold lines.'],[.9,1.8,'바닥 접기','앞판을 뒤판 위로 접어요. 바닥은 2cm 남겨요.','Fold the base','Fold the front over the back. Leave 2 cm for the base.'],[3,4.9,'테이프 붙이기','양옆을 감싸 붙이고, 입구와 날개 끝도 감싸요.','Tape','Wrap both sides, then the opening and the flap edges.'],[5.35,6.1,'모서리 덧대기','바닥 양쪽 모서리에 발포지를 한 겹 더 대요.','Patch corners','Add one more layer of foam to both bottom corners.'],[6.4,8.3,'작품 넣기','세워서 작품을 위에서 넣어요.','Put the work in','Stand it up and slide the work in from the top.'],[9.4,12.2,'날개 덮기','날개를 앞으로 덮어요. 테이프는 안 붙여요.','Close the flap','Fold the flap over the front. No tape.']],
 out:[[0,.2,'펼치기','은박이 바닥에 닿게 놓고 접을 선을 그어요.','Lay flat','Foil side down. Draw the fold lines.'],[.9,1.9,'바닥 접기','앞판을 뒤판 위로 접어요. 은박이 바깥으로 와요.','Fold the base','Fold the front over the back. Foil faces out.'],[3,6.1,'테이프 붙이기','양옆과 가장자리를 감싸요. 앞에는 받침 테이프와 라벨을 붙여요.','Tape','Wrap the sides and edges. Then add the tape pad and label to the front.'],[6.4,8.2,'속봉투 넣기','작품이 든 속봉투를 세워서 넣어요.','Put the sleeve in','Slide in the sleeve with the work inside.'],[9.4,10.5,'뚜껑 덮기','뚜껑을 앞으로 넘겨 덮어요.','Close the flap','Fold the flap over the front.'],[11.2,12.7,'닫기','짧은 테이프를 받침 테이프 위에 붙여 닫아요. 은박에 바로 붙이면 찢어져요.','Seal','Close it with a short piece of tape on the tape pad. Tape on bare foil tears it.']]};
-let c='in',k=-1,held=false,want=null;const url={},e=()=>LANG==='en'?2:0,label=()=>{$('vP').textContent=v.paused?TR('재생','Play'):TR('멈춤','Pause');};
-const src=x=>url[x]||(url[x]=fetch('guide/'+x+'.mp4').then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>URL.createObjectURL(b)).catch(()=>'guide/'+x+'.mp4'));
+let c='in',k=-1,held=false,want=null;const url={},G=()=>LANG==='en'?'guide/en/':'guide/',e=()=>LANG==='en'?2:0,label=()=>{$('vP').textContent=v.paused?TR('재생','Play'):TR('멈춤','Pause');};
+const src=x=>{const f=G()+x+'.mp4';return url[f]||(url[f]=fetch(f).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>URL.createObjectURL(b)).catch(()=>f));};
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function names(){$('vS').innerHTML=C[c].map((s,i)=>`<li><button data-i="${i}"><img src="guide/${c}${i}.jpg" alt="">${s[2+e()]}</button></li>`).join('');k=-1;label();show();}
-async function film(auto){const x=c;v.poster='guide/'+x+'0.jpg';$('vR').value=0;const u=await src(x);if(c!==x)return;v.src=u;if(want!==null){v.currentTime=want;want=null;}else if(auto&&!still)v.play().catch(()=>{});}
+function names(){$('vS').innerHTML=C[c].map((s,i)=>`<li><button data-i="${i}"><img src="${G()}${c}${i}.jpg" alt="">${s[2+e()]}</button></li>`).join('');k=-1;label();show();}
+async function film(auto){const x=c;v.poster=G()+x+'0.jpg';$('vR').value=0;const u=await src(x);if(c!==x)return;v.src=u;if(want!==null){v.currentTime=want;want=null;}else if(auto&&!still)v.play().catch(()=>{});}
 function show(){const t=v.currentTime||0;let i=C[c].length-1;while(i&&t<C[c][i][0]-.05)i--;if(!held&&v.duration)$('vR').value=t/v.duration*1000;
  if(i!==k){k=i;$('vT').textContent=C[c][i][2+e()];$('vD').textContent=C[c][i][3+e()];document.querySelectorAll('#vS button').forEach((b,j)=>j===i?b.setAttribute('aria-current','step'):b.removeAttribute('aria-current'));}}
 (function loop(){if(!v.paused||v.seeking)show();requestAnimationFrame(loop);})();v.onseeked=show;
@@ -544,7 +544,8 @@ $('vR').oninput=x=>{held=true;v.pause();if(v.duration)v.currentTime=x.target.val
 $('vS').onclick=x=>{const b=x.target.closest('button');if(!b)return;const s=C[c][b.dataset.i][1];v.pause();if(v.readyState)v.currentTime=s;else want=s;};
 document.querySelectorAll('.tabs').forEach((g,n)=>g.onclick=x=>{const b=x.target.closest('button');if(!b||b.dataset.c===c)return;c=b.dataset.c;v.pause();v.removeAttribute('src');v.load();
  document.querySelectorAll('.tabs button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.c===c));names();film(!n);if(window.pouch3d)pouch3d(c);});
-$('langBtn').addEventListener('click',names);names();
+/* 영상 속 글자도 언어에 맞춘다: 영어는 guide/en/ */
+$('langBtn').addEventListener('click',()=>{names();if(v.getAttribute('src')){v.pause();v.removeAttribute('src');v.load();film(false);}else v.poster=G()+c+'0.jpg';});v.poster=G()+c+'0.jpg';names();
 /* 가까이 왔을 때만 영상과 3D를 불러온다 */
 const near=(el,f)=>{const o=new IntersectionObserver(a=>{if(a.some(x=>x.isIntersecting)){o.disconnect();f();}},{rootMargin:'300px'});o.observe(el);};
 const add=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.body.append(s);});
