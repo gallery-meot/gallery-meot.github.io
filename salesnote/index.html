@@ -4,11 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>판매노트 · gallery MEOT</title>
-<meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둬요. 누구나 쉽게, 무료.">
+<meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallery MEOT">
 <meta property="og:title" content="판매노트 | 부스 판매 기록">
-<meta property="og:description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둬요. 누구나 쉽게, 무료.">
+<meta property="og:description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:url" content="https://gallerymeot.com/salesnote/">
 <meta property="og:image" content="https://gallerymeot.com/salesnote/og.png">
 <meta property="og:image:width" content="1200">
@@ -298,13 +298,13 @@ footer.credit p{margin-top:6px}
     <div class="section-label">SELECT ITEM</div>
     <div id="productGrid"></div>
     <div id="noProducts" class="empty" style="display:none">
-      아직 상품이 없어요.<br>재고 탭에서 상품을 추가해 주세요.
+      아직 상품이 없습니다.<br>재고 탭에서 상품을 추가해 주십시오.
     </div>
   </div>
 
   <div class="card" id="cartBox">
     <div class="section-label">CART</div>
-    <div id="cartRows"><div class="empty">상품을 눌러 담아 주세요</div></div>
+    <div id="cartRows"><div class="empty">상품을 눌러 담아 주십시오</div></div>
     <div id="cartSummary" style="display:none">
       <div class="sumline total"><span>합계</span><span class="amt" id="grandT">0</span></div>
 
@@ -341,7 +341,7 @@ footer.credit p{margin-top:6px}
     <label class="f">QR 코드 이미지 <small style="font-weight:400;color:#888">(선택 · 토스, 카카오페이 등)</small></label>
     <div class="qr-slot">
       <img id="qrPreview" alt="QR 미리보기" style="display:none">
-      <div id="qrPlaceholder" class="qr-empty">아직 QR 이미지가 없어요</div>
+      <div id="qrPlaceholder" class="qr-empty">아직 QR 이미지가 없습니다</div>
     </div>
     <input type="file" id="qrFile" accept="image/*" style="display:none" onchange="handleQrUpload(event)">
     <div style="display:flex;gap:8px;margin-top:10px">
@@ -357,7 +357,7 @@ footer.credit p{margin-top:6px}
     <label class="f">선주문 받기 QR 이미지</label>
     <div class="qr-slot">
       <img id="surveyQrImgPreview" alt="선주문 QR 미리보기" style="display:none">
-      <div id="surveyQrImgPlaceholder" class="qr-empty">아직 QR 이미지가 없어요</div>
+      <div id="surveyQrImgPlaceholder" class="qr-empty">아직 QR 이미지가 없습니다</div>
     </div>
     <input type="file" id="surveyQrFile" accept="image/*" style="display:none" onchange="handleSurveyQrUpload(event)">
     <div style="display:flex;gap:8px;margin-top:10px">
@@ -374,7 +374,7 @@ footer.credit p{margin-top:6px}
     <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreJSON(event)">
     <button class="btn btn-sm btn-red mt8" onclick="confirmReset()">판매 기록 모두 지우기</button>
     <p style="font-size:.72rem;color:#888;margin-top:12px;line-height:1.6">
-      판매 기록은 이 기기에만 저장돼요. 행사가 끝나면 엑셀로 꼭 받아 두세요.
+      판매 기록은 이 기기에만 저장됩니다. 행사가 끝나면 엑셀로 꼭 받아 두십시오.
     </p>
   </div>
 </section>
@@ -390,7 +390,7 @@ footer.credit p{margin-top:6px}
   </div>
   <div class="card">
     <div class="section-label">SALES LOG</div>
-    <div id="logRows"><div class="empty">아직 판매 기록이 없어요</div></div>
+    <div id="logRows"><div class="empty">아직 판매 기록이 없습니다</div></div>
   </div>
 </section>
 
@@ -398,7 +398,7 @@ footer.credit p{margin-top:6px}
 
 <footer class="credit">
   <a href="https://gallerymeot.com/" target="_blank" rel="noopener noreferrer">판매노트 · made by gallery MEOT</a>
-  <p>기록은 이 기기의 브라우저에만 저장돼요. gallery MEOT는 아무것도 수집하지 않아요.</p>
+  <p>기록은 이 기기의 브라우저에만 저장됩니다. gallery MEOT는 아무것도 수집하지 않습니다.</p>
 </footer>
 
 <div id="fabBar">
@@ -412,7 +412,7 @@ footer.credit p{margin-top:6px}
     <div class="tag">BANK TRANSFER</div>
     <div class="payamt" id="acctPayAmt"><small>결제 금액</small><span id="acctPayAmtV"></span></div>
     <div class="bank" id="acctBank">-</div>
-    <div class="num" id="acctNum">계좌를 설정해 주세요</div>
+    <div class="num" id="acctNum">계좌를 설정해 주십시오</div>
     <div class="holder" id="acctHolder">-</div>
     <div class="qr-wrap" id="acctQrWrap" style="display:none">
       <img id="acctQr" alt="송금 QR 코드">
@@ -430,7 +430,7 @@ footer.credit p{margin-top:6px}
 <div class="overlay" id="surveyOverlay" onclick="if(event.target===this)closeSurvey()">
   <div id="surveyCard" class="info-card" role="dialog" aria-modal="true" aria-label="선주문 받기 QR">
     <div class="tag">PRE-ORDER SURVEY</div>
-    <div class="holder mt8" id="surveyEmptyMsg" style="display:none">재고 탭에서 QR 이미지를 등록해 주세요</div>
+    <div class="holder mt8" id="surveyEmptyMsg" style="display:none">재고 탭에서 QR 이미지를 등록해 주십시오</div>
     <div class="qr-wrap" id="surveyQrWrap" style="display:none">
       <img id="surveyQrPopup" alt="선주문 받기 QR 코드">
     </div>
@@ -485,7 +485,7 @@ footer.credit p{margin-top:6px}
 <div id="toast" role="status"></div>
 
 <script>
-/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보내요. 입력한 내용·사진·금액은 보내지 않아요. */
+/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
 (()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"[onclick^=\"checkout\"]": "판매노트: 판매 기록", "[onclick^=\"openAcct\"]": "판매노트: 계좌 띄우기", "[onclick^=\"exportCSV\"]": "판매노트: 기록 내보내기"};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
@@ -499,9 +499,9 @@ const EN_TEXT = {
   "판매":"Sell",
   "재고":"Stock",
   "기록":"Log",
-  "아직 상품이 없어요.":"No products yet.",
-  "재고 탭에서 상품을 추가해 주세요.":"Add some in the Stock tab.",
-  "상품을 눌러 담아 주세요":"Tap a product to add it",
+  "아직 상품이 없습니다.":"No products yet.",
+  "재고 탭에서 상품을 추가해 주십시오.":"Add some in the Stock tab.",
+  "상품을 눌러 담아 주십시오":"Tap a product to add it",
   "합계":"Total",
   "현금":"Cash",
   "계좌이체":"Transfer",
@@ -518,7 +518,7 @@ const EN_TEXT = {
   "QR 코드 이미지":"QR code image",
   "(선택 · 토스, 카카오페이 등)":"(optional · any payment app)",
   "QR 미리보기":"QR preview",
-  "아직 QR 이미지가 없어요":"No QR image yet",
+  "아직 QR 이미지가 없습니다":"No QR image yet",
   "QR 이미지 선택":"Choose QR image",
   "삭제":"Delete",
   "계좌 정보 저장":"Save account",
@@ -526,22 +526,22 @@ const EN_TEXT = {
   "선주문 QR 미리보기":"Pre-order QR preview",
   "판매 기록 엑셀로 받기":"Download sales for Excel",
   "판매 기록 모두 지우기":"Delete all sales",
-  "판매 기록은 이 기기에만 저장돼요. 행사가 끝나면 엑셀로 꼭 받아 두세요.":"Sales are saved only on this device. Download them when your event ends.",
+  "판매 기록은 이 기기에만 저장됩니다. 행사가 끝나면 엑셀로 꼭 받아 두십시오.":"Sales are saved only on this device. Download them when your event ends.",
   "총 매출":"Total sales",
   "판매 건수":"Number of sales",
-  "아직 판매 기록이 없어요":"No sales yet",
+  "아직 판매 기록이 없습니다":"No sales yet",
   "판매노트 · made by gallery MEOT":"Sales Note · made by gallery MEOT",
-  "기록은 이 기기의 브라우저에만 저장돼요. gallery MEOT는 아무것도 수집하지 않아요.":"Your records stay in this browser. gallery MEOT collects nothing.",
+  "기록은 이 기기의 브라우저에만 저장됩니다. gallery MEOT는 아무것도 수집하지 않습니다.":"Your records stay in this browser. gallery MEOT collects nothing.",
   "계좌번호 보기":"Bank account",
   "선주문 받기 QR":"Pre-order QR",
   "계좌 정보":"Bank account",
   "결제 금액":"Amount due",
-  "계좌를 설정해 주세요":"Add your account",
+  "계좌를 설정해 주십시오":"Add your account",
   "송금 QR 코드":"Payment QR code",
   "QR로 바로 송금하기":"Scan to pay",
   "계좌번호 복사":"Copy number",
   "닫기":"Close",
-  "재고 탭에서 QR 이미지를 등록해 주세요":"Add a QR image in the Stock tab",
+  "재고 탭에서 QR 이미지를 등록해 주십시오":"Add a QR image in the Stock tab",
   "선주문 받기 QR 코드":"Pre-order QR code",
   "상품 추가":"Add product",
   "상품 수정":"Edit product",
@@ -561,56 +561,56 @@ const EN_TEXT = {
   "그대로 두기":"Keep",
   "확인":"OK",
   "지우기":"Delete",
-  "저장 공간이 부족해요":"Not enough storage",
+  "저장 공간이 부족합니다":"Not enough storage",
   "품절":"Sold out",
-  "재고가 없어요":"Out of stock",
+  "재고가 없습니다":"Out of stock",
   "빼기":"Remove one",
   "더하기":"Add one",
-  "남은 재고보다 많이 담을 수 없어요":"No more in stock",
-  "장바구니가 비어 있어요":"Your cart is empty",
-  "결제 수단을 선택해 주세요":"Choose a payment method",
-  "담은 상품이 없어요":"Your cart is empty",
-  "상품을 추가해 주세요":"No products yet",
+  "남은 재고보다 많이 담을 수 없습니다":"No more in stock",
+  "장바구니가 비어 있습니다":"Your cart is empty",
+  "결제 수단을 선택해 주십시오":"Choose a payment method",
+  "담은 상품이 없습니다":"Your cart is empty",
+  "상품을 추가해 주십시오":"No products yet",
   "재고 빼기":"Decrease stock",
   "재고 더하기":"Increase stock",
   "수정":"Edit",
-  "상품명을 입력해 주세요":"Enter a name",
-  "가격을 확인해 주세요":"Check the price",
-  "재고 수량을 확인해 주세요":"Check the quantity",
+  "상품명을 입력해 주십시오":"Enter a name",
+  "가격을 확인해 주십시오":"Check the price",
+  "재고 수량을 확인해 주십시오":"Check the quantity",
   "저장됨":"Saved",
-  "이미지 파일만 골라 주세요":"Choose an image file",
-  "이미지가 열리지 않아요":"This image won't open",
+  "이미지 파일만 골라 주십시오":"Choose an image file",
+  "이미지가 열리지 않습니다":"This image won't open",
   "상품 삭제":"Delete product",
-  "이 상품을 목록에서 지울까요? 판매 기록은 남아요.":"Remove this product from the list? Its sales records stay.",
+  "이 상품을 목록에서 지우시겠습니까? 판매 기록은 남습니다.":"Remove this product from the list? Its sales records stay.",
   "삭제됨":"Deleted",
   "계좌 정보 저장됨":"Account saved",
   "은행 이름 없음":"No bank name",
-  "재고 탭에서 계좌를 설정해 주세요":"Add your account in the Stock tab",
-  "계좌번호가 없어요":"No account number",
+  "재고 탭에서 계좌를 설정해 주십시오":"Add your account in the Stock tab",
+  "계좌번호가 없습니다":"No account number",
   "복사됨":"Copied",
-  "복사가 안 돼요. 번호를 길게 눌러 복사해 주세요":"Couldn't copy. Press and hold the number to copy it",
+  "복사가 안 됩니다. 번호를 길게 눌러 복사해 주십시오":"Couldn't copy. Press and hold the number to copy it",
   "QR 이미지 저장됨":"QR image saved",
   "QR 이미지 삭제":"Delete QR image",
-  "QR 이미지를 지울까요?":"Delete this QR image?",
+  "QR 이미지를 지우시겠습니까?":"Delete this QR image?",
   "QR 이미지 삭제됨":"QR image deleted",
   "선주문 QR 저장됨":"Pre-order QR saved",
-  "선주문 받기 QR 이미지를 지울까요?":"Delete the pre-order QR image?",
+  "선주문 받기 QR 이미지를 지우시겠습니까?":"Delete the pre-order QR image?",
   "선주문 QR 삭제됨":"Pre-order QR deleted",
   "판매 취소 (재고 되돌리기)":"Undo sale (restock)",
   "판매 취소":"Undo sale",
   "판매 취소됨 (지운 상품의 재고는 그대로)":"Sale undone (deleted products not restocked)",
   "판매 취소됨":"Sale undone",
   "판매 취소하기":"Undo sale",
-  "아직 받을 기록이 없어요":"No sales to download yet",
+  "아직 받을 기록이 없습니다":"No sales to download yet",
   "일시,결제수단,상품내역,합계":"Date,Payment,Items,Total",
   "판매노트_판매기록_":"sales-note_",
   "내려받는 중":"Downloading",
-  "판매 기록이 모두 지워지고 되돌릴 수 없어요. 상품과 재고는 남아요. 엑셀로 먼저 받아 두셨나요?":"This deletes every sale and can't be undone. Products and stock stay. Have you downloaded your sales?",
+  "판매 기록이 모두 지워지고 되돌릴 수 없습니다. 상품과 재고는 남습니다. 엑셀로 먼저 받아 두셨습니까?":"This deletes every sale and can't be undone. Products and stock stay. Have you downloaded your sales?",
   "판매 기록 모두 지워짐":"All sales deleted",
   "전체 백업 받기":"Download full backup",
   "백업 불러오기":"Open backup",
-  "판매노트 백업 파일이 아니에요":"This isn't a Sales Note backup file",
-  "지금 이 기기에 있는 상품·재고·판매 기록·계좌가 백업 파일 내용으로 바뀌어요.":"Products, stock, sales and account on this device will be replaced with the backup.",
+  "판매노트 백업 파일이 아닙니다":"This isn't a Sales Note backup file",
+  "지금 이 기기에 있는 상품·재고·판매 기록·계좌가 백업 파일 내용으로 바뀝니다.":"Products, stock, sales and account on this device will be replaced with the backup.",
   "불러오기":"Open",
   "백업 불러옴":"Backup opened"
 };
@@ -670,7 +670,7 @@ function load(k, fallback){
 }
 function save(k, v){
   try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
-  catch(e){ toast('저장 공간이 부족해요'); return false; }
+  catch(e){ toast('저장 공간이 부족합니다'); return false; }
 }
 const won = n => n.toLocaleString('ko-KR') + (EN ? '' : '원');   // 영어 화면은 나라마다 돈이 달라 단위를 붙이지 않음
 const cents = n => Math.round(n*100)/100;
@@ -705,7 +705,7 @@ function renderGrid(){
       ${left<=0 ? `<div class="st">${T('품절')}</div>` : ''}`;
     b.onclick = ()=>{
       const cur = cart[p.id] || 0;          // 클릭 시점의 실제 수량
-      if(p.stock - cur <= 0){ toast('재고가 없어요'); return; }
+      if(p.stock - cur <= 0){ toast('재고가 없습니다'); return; }
       cart[p.id] = cur + 1;
       renderGrid(); renderCart();
     };
@@ -718,7 +718,7 @@ function renderCart(){
   const sum  = document.getElementById('cartSummary');
   const ids = Object.keys(cart).filter(id=>cart[id]>0);
   if(!ids.length){
-    rows.innerHTML = `<div class="empty">${T('상품을 눌러 담아 주세요')}</div>`;
+    rows.innerHTML = `<div class="empty">${T('상품을 눌러 담아 주십시오')}</div>`;
     sum.style.display = 'none';
     return;
   }
@@ -748,7 +748,7 @@ function chQty(id, d){
   const p = products.find(x=>x.id===id);
   if(!p) return;
   const next = (cart[id]||0) + d;
-  if(d>0 && next > p.stock){ toast('남은 재고보다 많이 담을 수 없어요'); return; }
+  if(d>0 && next > p.stock){ toast('남은 재고보다 많이 담을 수 없습니다'); return; }
   if(next<=0) delete cart[id]; else cart[id]=next;
   renderGrid(); renderCart();
 }
@@ -771,19 +771,19 @@ function updatePayBtns(){
 
 function checkout(){
   const ids = Object.keys(cart).filter(id=>cart[id]>0);
-  if(!ids.length){ toast('장바구니가 비어 있어요'); return; }
-  if(!payMethod){ toast('결제 수단을 선택해 주세요'); return; }
+  if(!ids.length){ toast('장바구니가 비어 있습니다'); return; }
+  if(!payMethod){ toast('결제 수단을 선택해 주십시오'); return; }
   let sub = 0;
   const items = [];
   for(const id of ids){
     const p = products.find(x=>x.id===id);
     if(!p) continue;
-    if(cart[id] > p.stock){ toast(EN ? `Not enough '${p.name}' in stock` : `'${p.name}' 재고가 부족해요`); return; }
+    if(cart[id] > p.stock){ toast(EN ? `Not enough '${p.name}' in stock` : `'${p.name}' 재고가 부족합니다`); return; }
     items.push({pid:p.id, name:p.name, price:p.price, qty:cart[id]});
     sub = cents(sub + p.price*cart[id]);
   }
   const total = sub;
-  if(!items.length){ toast('담은 상품이 없어요'); clearCart(); return; }
+  if(!items.length){ toast('담은 상품이 없습니다'); clearCart(); return; }
 
   ids.forEach(id=>{
     const p = products.find(x=>x.id===id);
@@ -804,7 +804,7 @@ function renderInv(){
   const box = document.getElementById('invRows');
   box.innerHTML = '';
   if(!products.length){
-    box.innerHTML = `<div class="empty">${T('상품을 추가해 주세요')}</div>`;
+    box.innerHTML = `<div class="empty">${T('상품을 추가해 주십시오')}</div>`;
     return;
   }
   products.forEach(p=>{
@@ -851,9 +851,9 @@ function saveProduct(){
   const name  = document.getElementById('pmName').value.trim();
   const price = cents(parseFloat(document.getElementById('pmPrice').value));
   const stock = parseInt(document.getElementById('pmStock').value);
-  if(!name){ toast('상품명을 입력해 주세요'); return; }
-  if(isNaN(price) || price<0){ toast('가격을 확인해 주세요'); return; }
-  if(isNaN(stock) || stock<0){ toast('재고 수량을 확인해 주세요'); return; }
+  if(!name){ toast('상품명을 입력해 주십시오'); return; }
+  if(isNaN(price) || price<0){ toast('가격을 확인해 주십시오'); return; }
+  if(isNaN(stock) || stock<0){ toast('재고 수량을 확인해 주십시오'); return; }
   const image = pendingProductImage || null;
   if(editingId){
     const p = products.find(x=>x.id===editingId);
@@ -871,7 +871,7 @@ function saveProduct(){
 function handleProductImageUpload(e){
   const file = e.target.files && e.target.files[0];
   if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주세요'); return; }
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주십시오'); return; }
   const reader = new FileReader();
   reader.onload = ()=>{
     const img = new Image();
@@ -889,10 +889,10 @@ function handleProductImageUpload(e){
       pendingProductImage = cv.toDataURL('image/jpeg', 0.85);
       renderProductImagePreview();
     };
-    img.onerror = ()=> toast('이미지가 열리지 않아요');
+    img.onerror = ()=> toast('이미지가 열리지 않습니다');
     img.src = reader.result;
   };
-  reader.onerror = ()=> toast('이미지가 열리지 않아요');
+  reader.onerror = ()=> toast('이미지가 열리지 않습니다');
   reader.readAsDataURL(file);
   e.target.value = '';
 }
@@ -919,7 +919,7 @@ function renderProductImagePreview(){
 
 function deleteProduct(){
   if(!editingId) return;
-  openConfirm('상품 삭제', '이 상품을 목록에서 지울까요? 판매 기록은 남아요.', ()=>{
+  openConfirm('상품 삭제', '이 상품을 목록에서 지우시겠습니까? 판매 기록은 남습니다.', ()=>{
     products = products.filter(x=>x.id!==editingId);
     delete cart[editingId];
     save(LS.products, products);
@@ -938,7 +938,7 @@ function saveAcct(){
 }
 function openAcct(){
   document.getElementById('acctBank').textContent   = acct.bank || T('은행 이름 없음');
-  document.getElementById('acctNum').textContent    = acct.num || T('재고 탭에서 계좌를 설정해 주세요');
+  document.getElementById('acctNum').textContent    = acct.num || T('재고 탭에서 계좌를 설정해 주십시오');
   document.getElementById('acctHolder').textContent = acct.holder ? T('예금주') + ' · ' + acct.holder : '';
   const qrWrap = document.getElementById('acctQrWrap');
   if(acct.qr){
@@ -962,7 +962,7 @@ function closeAcct(){
   document.getElementById('acctOverlay').classList.remove('on');
 }
 function copyAcct(){
-  if(!acct.num){ toast('계좌번호가 없어요'); return; }
+  if(!acct.num){ toast('계좌번호가 없습니다'); return; }
   const text = `${acct.bank} ${acct.num} ${acct.holder}`.trim();
   const done = ()=>{ document.getElementById('copyMsg').textContent = T('복사됨'); };
   if(navigator.clipboard && navigator.clipboard.writeText){
@@ -975,14 +975,14 @@ function fallbackCopy(text, done){
   const ta = document.createElement('textarea');
   ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
   document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 안 돼요. 번호를 길게 눌러 복사해 주세요'); }
+  try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 안 됩니다. 번호를 길게 눌러 복사해 주십시오'); }
   document.body.removeChild(ta);
 }
 
 function handleQrUpload(e){
   const file = e.target.files && e.target.files[0];
   if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주세요'); return; }
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주십시오'); return; }
   const reader = new FileReader();
   reader.onload = ()=>{
     const img = new Image();
@@ -1007,15 +1007,15 @@ function handleQrUpload(e){
         renderQrPreview();
       }
     };
-    img.onerror = ()=> toast('이미지가 열리지 않아요');
+    img.onerror = ()=> toast('이미지가 열리지 않습니다');
     img.src = reader.result;
   };
-  reader.onerror = ()=> toast('이미지가 열리지 않아요');
+  reader.onerror = ()=> toast('이미지가 열리지 않습니다');
   reader.readAsDataURL(file);
   e.target.value = '';
 }
 function removeQr(){
-  openConfirm('QR 이미지 삭제', 'QR 이미지를 지울까요?', ()=>{
+  openConfirm('QR 이미지 삭제', 'QR 이미지를 지우시겠습니까?', ()=>{
     delete acct.qr;
     save(LS.acct, acct);
     renderQrPreview();
@@ -1059,7 +1059,7 @@ function closeSurvey(){
 function handleSurveyQrUpload(e){
   const file = e.target.files && e.target.files[0];
   if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주세요'); return; }
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주십시오'); return; }
   const reader = new FileReader();
   reader.onload = ()=>{
     const img = new Image();
@@ -1084,15 +1084,15 @@ function handleSurveyQrUpload(e){
         renderSurveyQrPreview();
       }
     };
-    img.onerror = ()=> toast('이미지가 열리지 않아요');
+    img.onerror = ()=> toast('이미지가 열리지 않습니다');
     img.src = reader.result;
   };
-  reader.onerror = ()=> toast('이미지가 열리지 않아요');
+  reader.onerror = ()=> toast('이미지가 열리지 않습니다');
   reader.readAsDataURL(file);
   e.target.value = '';
 }
 function removeSurveyQr(){
-  openConfirm('QR 이미지 삭제', '선주문 받기 QR 이미지를 지울까요?', ()=>{
+  openConfirm('QR 이미지 삭제', '선주문 받기 QR 이미지를 지우시겠습니까?', ()=>{
     delete survey.qr;
     save(LS.survey, survey);
     renderSurveyQrPreview();
@@ -1136,7 +1136,7 @@ function renderLog(){
   const box = document.getElementById('logRows');
   box.innerHTML = '';
   if(!sales.length){
-    box.innerHTML = `<div class="empty">${T('아직 판매 기록이 없어요')}</div>`;
+    box.innerHTML = `<div class="empty">${T('아직 판매 기록이 없습니다')}</div>`;
     return;
   }
   [...sales].reverse().forEach(s=>{
@@ -1159,7 +1159,7 @@ function renderLog(){
 function undoSale(id){
   const s = sales.find(x=>x.id===id);
   if(!s) return;
-  openConfirm('판매 취소', EN ? `Delete this sale of ${won(s.total)} and put the items back in stock?` : `${won(s.total)} 판매 기록을 지우고 재고를 되돌릴까요?`, ()=>{
+  openConfirm('판매 취소', EN ? `Delete this sale of ${won(s.total)} and put the items back in stock?` : `${won(s.total)} 판매 기록을 지우고 재고를 되돌리시겠습니까?`, ()=>{
     let missing = 0;
     s.items.forEach(it=>{
       const p = products.find(x=>x.id===it.pid) || products.find(x=>x.name===it.name);
@@ -1174,7 +1174,7 @@ function undoSale(id){
 
 /* ================= data export ================= */
 function exportCSV(){
-  if(!sales.length){ toast('아직 받을 기록이 없어요'); return; }
+  if(!sales.length){ toast('아직 받을 기록이 없습니다'); return; }
   let csv = '\uFEFF' + T('일시,결제수단,상품내역,합계') + '\n';
   sales.forEach(s=>{
     const d = new Date(s.ts);
@@ -1194,8 +1194,8 @@ function restoreJSON(ev){
   const r = new FileReader();
   r.onload = ()=>{
     let d; try{ d = JSON.parse(r.result); }catch(e){ d = null; }
-    if(!d || !Array.isArray(d.products) || !Array.isArray(d.sales)){ toast('판매노트 백업 파일이 아니에요'); return; }
-    openConfirm('백업 불러오기', '지금 이 기기에 있는 상품·재고·판매 기록·계좌가 백업 파일 내용으로 바뀌어요.', ()=>{
+    if(!d || !Array.isArray(d.products) || !Array.isArray(d.sales)){ toast('판매노트 백업 파일이 아닙니다'); return; }
+    openConfirm('백업 불러오기', '지금 이 기기에 있는 상품·재고·판매 기록·계좌가 백업 파일 내용으로 바뀝니다.', ()=>{
       products = d.products; sales = d.sales;
       acct = (d.acct && typeof d.acct==='object') ? d.acct : {bank:'', num:'', holder:''};
       survey = (d.survey && typeof d.survey==='object') ? d.survey : {};
@@ -1220,7 +1220,7 @@ function dateStamp(){
   return `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
 }
 function confirmReset(){
-  openConfirm('판매 기록 모두 지우기', '판매 기록이 모두 지워지고 되돌릴 수 없어요. 상품과 재고는 남아요. 엑셀로 먼저 받아 두셨나요?', ()=>{
+  openConfirm('판매 기록 모두 지우기', '판매 기록이 모두 지워지고 되돌릴 수 없습니다. 상품과 재고는 남습니다. 엑셀로 먼저 받아 두셨습니까?', ()=>{
     sales = [];
     save(LS.sales, sales);
     renderLog(); renderTodayTotal();

@@ -93,11 +93,11 @@ function aim(p,asp,yw,pt){const c=box.getCenter(new THREE.Vector3()),sz=box.getS
  const tv=Math.tan(C.fov*PI/360),th=tv*asp;let dist=0;const A=sheet.attributes.position.array,n=A.length/3;for(let i=0;i<n+4;i+=i<n?11:1){if(i<n)V.set(A[i*3],A[i*3+1],A[i*3+2]).applyMatrix4(M);else V.set((i&1?.5:-.5)*W,box.max.y-G.position.y,(i&2?.5:-.5)*D);V.y+=G.position.y;V.sub(c);const d=V.dot(dir);dist=Math.max(dist,d+Math.abs(V.dot(rt))/th*1.1,d+Math.abs(V.dot(upv))/tv*1.16);}
  C.aspect=asp;C.position.copy(c).addScaledVector(dir,dist);C.lookAt(c);C.near=Math.max(1,dist-L*2);C.far=dist+L*4;C.updateProjectionMatrix();
  const r=Math.max(sz.x,sz.y,sz.z)*.8;sun.target.position.copy(c);sun.position.copy(c).add(V.set(-.6*r,1.05*r,1.5*r));const k=sun.shadow.camera;k.left=k.bottom=-r*1.2;k.right=k.top=r*1.2;k.near=.1;k.far=r*4;k.updateProjectionMatrix();}
-const TXT=[[()=>TR('펼치기','Lay flat'),()=>TR(`${w} × ${L}로 잘라 펼쳐 놓아요.`,`Cut to ${w} × ${L} and lay it flat.`)],
- [()=>TR('바닥 접기','Fold the base'),()=>TR('앞판을 뒤판 위로 접어요. 바닥은 2cm 남겨요.','Fold the front over the back. Leave 2 cm for the base.')],
- [()=>TR('양옆 붙이기','Tape the sides'),()=>TR('양옆을 테이프로 감싸 붙여요.','Wrap both sides with tape.')],
- [()=>kind==='in'?TR('작품 넣기','Put the work in'):TR('속봉투 넣기','Put the sleeve in'),()=>kind==='in'?TR('세워서 작품을 위에서 넣어요.','Stand it up and slide the work in from the top.'):TR('작품이 든 속봉투를 세워서 넣어요.','Slide in the sleeve with the work inside.')],
- [()=>kind==='in'?TR('날개 덮기','Close the flap'):TR('뚜껑 덮기','Close the flap'),()=>kind==='in'?TR('날개를 앞으로 넘겨 덮어요. 테이프는 안 붙여요.','Fold the flap over the front. No tape.'):TR('뚜껑을 앞으로 넘겨 덮고 테이프로 닫아요.','Fold the flap over the front and close it with tape.')]];
+const TXT=[[()=>TR('펼치기','Lay flat'),()=>TR(`${w} × ${L}로 잘라 펼쳐 놓습니다.`,`Cut to ${w} × ${L} and lay it flat.`)],
+ [()=>TR('바닥 접기','Fold the base'),()=>TR('앞판을 뒤판 위로 접습니다. 바닥은 2cm 남깁니다.','Fold the front over the back. Leave 2 cm for the base.')],
+ [()=>TR('양옆 붙이기','Tape the sides'),()=>TR('양옆을 테이프로 감싸 붙입니다.','Wrap both sides with tape.')],
+ [()=>kind==='in'?TR('작품 넣기','Put the work in'):TR('속봉투 넣기','Put the sleeve in'),()=>kind==='in'?TR('세워서 작품을 위에서 넣습니다.','Stand it up and slide the work in from the top.'):TR('작품이 든 속봉투를 세워서 넣습니다.','Slide in the sleeve with the work inside.')],
+ [()=>kind==='in'?TR('날개 덮기','Close the flap'):TR('뚜껑 덮기','Close the flap'),()=>kind==='in'?TR('날개를 앞으로 넘겨 덮습니다. 테이프는 안 붙입니다.','Fold the flap over the front. No tape.'):TR('뚜껑을 앞으로 넘겨 덮고 테이프로 닫습니다.','Fold the flap over the front and close it with tape.')]];
 let now=-1,q=0;
 function draw(){const g=$('gl'),cw=g.clientWidth,ch=g.clientHeight;if(!cw)return;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(cw,ch,false);aim(shape(T),cw/ch,yaw,pit);R.render(S,C);
  const k=T<.02?0:T<=1.02?1:T<=2.02?2:T<=3.02?3:4;if(k!==now){now=k;$('sayT').textContent=TXT[k][0]();$('sayD').textContent=TXT[k][1]();}}
