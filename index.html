@@ -87,6 +87,8 @@ header a.home{display:inline-flex}
   footer{margin-top:36px}
   html[lang=en] .intro h1{font-size:26px}
 }
+/* 넓은 화면: 3열, 폭 최대 1200px. 글 상자는 너무 길어지지 않게 */
+@media(min-width:1024px){.wrap{max-width:1200px}.grid{grid-template-columns:repeat(3,1fr)}.nl{max-width:880px}}
 @media(max-width:360px){
   header img{height:26px}.card .pic{flex-basis:88px}.card .links{gap:6px}.card .links .go,.card .links .help{padding:0 11px;font-size:13px}
   .soon-img .badge{left:6px;padding:3px 7px;font-size:11px}
