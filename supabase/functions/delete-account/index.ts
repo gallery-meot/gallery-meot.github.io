@@ -57,7 +57,13 @@ Deno.serve(async (req) => {
       const { error: e } = await admin.storage.from(BUCKET).remove(files.slice(i, i + 100));
       if (e) throw e;
     }
-    const { error: e2 } = await admin.from("exhibitions").delete().eq("user_id", uid);
+    // 전시 기록은 본인 로그인으로 지운다 (테이블 권한이 authenticated에만 있고, 본인 행만 지우는 규칙이 있음)
+    const key = req.headers.get("apikey") || Deno.env.get("SUPABASE_ANON_KEY")!;
+    const asUser = createClient(Deno.env.get("SUPABASE_URL")!, key, {
+      auth: { persistSession: false },
+      global: { headers: { Authorization: `Bearer ${jwt}` } },
+    });
+    const { error: e2 } = await asUser.from("exhibitions").delete().eq("user_id", uid);
     if (e2) throw e2;
     const { error: e3 } = await admin.auth.admin.deleteUser(uid);
     if (e3) throw e3;
