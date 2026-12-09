@@ -2,4 +2,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gallery-meot.github.io/sitemap.xml
+Sitemap: https://gallerymeot.com/sitemap.xml

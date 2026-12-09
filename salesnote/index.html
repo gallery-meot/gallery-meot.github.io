@@ -9,8 +9,8 @@
 <meta property="og:site_name" content="gallery MEOT">
 <meta property="og:title" content="판매노트 | 부스 판매 기록">
 <meta property="og:description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둬요. 누구나 쉽게, 무료.">
-<meta property="og:url" content="https://gallery-meot.github.io/salesnote/">
-<meta property="og:image" content="https://gallery-meot.github.io/salesnote/og.png">
+<meta property="og:url" content="https://gallerymeot.com/salesnote/">
+<meta property="og:image" content="https://gallerymeot.com/salesnote/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -367,7 +367,9 @@ footer.credit p{margin-top:6px}
   <div class="card">
     <div class="section-label">DATA</div>
     <button class="btn btn-sm" onclick="exportCSV()">판매 기록 엑셀로 받기</button>
-    <!-- 전체 백업(JSON) 버튼: 다시 불러오는 기능이 생기면 되살리기. backupJSON()은 남겨 둠 -->
+    <button class="btn btn-sm mt8" onclick="backupJSON()">전체 백업 받기</button>
+    <button class="btn btn-sm mt8" onclick="document.getElementById('restoreFile').click()">백업 불러오기</button>
+    <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreJSON(event)">
     <button class="btn btn-sm btn-red mt8" onclick="confirmReset()">판매 기록 모두 지우기</button>
     <p style="font-size:.72rem;color:#888;margin-top:12px;line-height:1.6">
       판매 기록은 이 기기에만 저장돼요. 행사가 끝나면 엑셀로 꼭 받아 두세요.
@@ -393,7 +395,7 @@ footer.credit p{margin-top:6px}
 </main>
 
 <footer class="credit">
-  <a href="https://gallery-meot.github.io/" target="_blank" rel="noopener noreferrer">판매노트 · made by gallery MEOT</a>
+  <a href="https://gallerymeot.com/" target="_blank" rel="noopener noreferrer">판매노트 · made by gallery MEOT</a>
   <p>기록은 이 기기의 브라우저에만 저장돼요. gallery MEOT는 아무것도 수집하지 않아요.</p>
 </footer>
 
@@ -482,7 +484,7 @@ footer.credit p{margin-top:6px}
 
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보내요. 입력한 내용·사진·금액은 보내지 않아요. */
-(()=>{if(location.hostname!=='gallery-meot.github.io')return;const ev={"[onclick^=\"checkout\"]": "판매노트: 판매 기록", "[onclick^=\"openAcct\"]": "판매노트: 계좌 띄우기", "[onclick^=\"exportCSV\"]": "판매노트: 기록 내보내기"};
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"[onclick^=\"checkout\"]": "판매노트: 판매 기록", "[onclick^=\"openAcct\"]": "판매노트: 계좌 띄우기", "[onclick^=\"exportCSV\"]": "판매노트: 기록 내보내기"};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 'use strict';
@@ -602,7 +604,13 @@ const EN_TEXT = {
   "판매노트_판매기록_":"sales-note_",
   "내려받는 중":"Downloading",
   "판매 기록이 모두 지워지고 되돌릴 수 없어요. 상품과 재고는 남아요. 엑셀로 먼저 받아 두셨나요?":"This deletes every sale and can't be undone. Products and stock stay. Have you downloaded your sales?",
-  "판매 기록 모두 지워짐":"All sales deleted"
+  "판매 기록 모두 지워짐":"All sales deleted",
+  "전체 백업 받기":"Download full backup",
+  "백업 불러오기":"Open backup",
+  "판매노트 백업 파일이 아니에요":"This isn't a Sales Note backup file",
+  "지금 이 기기에 있는 상품·재고·판매 기록·계좌가 백업 파일 내용으로 바뀌어요.":"Products, stock, sales and account on this device will be replaced with the backup.",
+  "불러오기":"Open",
+  "백업 불러옴":"Backup opened"
 };
 const T = s => EN && Object.hasOwn(EN_TEXT, s) ? EN_TEXT[s] : s;
 /* 화면에 처음부터 있는 글. 목록을 그리기 전에 모아 두어 사용자가 넣은 이름은 건드리지 않음 */
@@ -1175,8 +1183,26 @@ function exportCSV(){
   downloadFile(csv, `${T('판매노트_판매기록_')}${dateStamp()}.csv`, 'text/csv');
 }
 function backupJSON(){
-  const data = JSON.stringify({products, sales, acct, exported:new Date().toISOString()}, null, 2);
+  const data = JSON.stringify({app:'salesnote', products, sales, acct, survey, exported:new Date().toISOString()}, null, 2);
   downloadFile(data, `판매노트_백업_${dateStamp()}.json`, 'application/json');
+}
+function restoreJSON(ev){
+  const f = ev.target.files && ev.target.files[0]; ev.target.value = '';
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ()=>{
+    let d; try{ d = JSON.parse(r.result); }catch(e){ d = null; }
+    if(!d || !Array.isArray(d.products) || !Array.isArray(d.sales)){ toast('판매노트 백업 파일이 아니에요'); return; }
+    openConfirm('백업 불러오기', '지금 이 기기에 있는 상품·재고·판매 기록·계좌가 백업 파일 내용으로 바뀌어요.', ()=>{
+      products = d.products; sales = d.sales;
+      acct = (d.acct && typeof d.acct==='object') ? d.acct : {bank:'', num:'', holder:''};
+      survey = (d.survey && typeof d.survey==='object') ? d.survey : {};
+      cart = {};
+      save(LS.products, products); save(LS.sales, sales); save(LS.acct, acct); save(LS.survey, survey);
+      location.reload();
+    }, '불러오기');
+  };
+  r.readAsText(f);
 }
 function downloadFile(content, name, type){
   const blob = new Blob([content], {type: type+';charset=utf-8'});
@@ -1240,6 +1266,10 @@ document.addEventListener('keydown', e=>{
   renderSurveyQrPreview();
   renderGrid(); renderCart(); renderInv(); renderTodayTotal();
 })();
+
+/* 주소 이사 안내 (12/11 gallerymeot.com). 새 주소에서는 안 뜸 */
+function moveNote(t,close){if(/(^|\.)gallerymeot\.com$/.test(location.hostname))return;const d=document.createElement('div');d.setAttribute('role','status');Object.assign(d.style,{position:'fixed',left:'50%',bottom:'16px',transform:'translateX(-50%)',zIndex:'9999',width:'min(560px,calc(100% - 24px))',boxSizing:'border-box',background:'#151515',color:'#fff',padding:'12px 40px 12px 14px',borderRadius:'10px',fontSize:'14px',lineHeight:'1.55',boxShadow:'0 4px 18px rgba(0,0,0,.25)',whiteSpace:'pre-line'});d.textContent=t;const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',close);Object.assign(x.style,{position:'absolute',top:'6px',right:'8px',background:'none',border:'0',color:'#fff',fontSize:'22px',cursor:'pointer',lineHeight:'1',padding:'4px'});x.onclick=()=>d.remove();d.appendChild(x);document.body.appendChild(d);}
+if(products.length||sales.length)moveNote(!EN?'12월 11일부터 주소가 gallerymeot.com으로 바뀌어요.\n이 기기에 저장된 상품·판매 기록은 새 주소에서 보이지 않아요. 재고 탭 아래 \'전체 백업 받기\'로 받아 두고, 새 주소에서 \'백업 불러오기\'를 누르세요.':'From Dec 11 this site moves to gallerymeot.com.\nProducts and sales saved on this device won\'t show there. Tap \'Download full backup\' at the bottom of the Stock tab, then \'Open backup\' on the new site.',EN?'Close':'닫기');
 </script>
 </body>
 </html>
