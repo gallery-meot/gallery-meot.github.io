@@ -155,10 +155,11 @@ label.f small,.opt{font-weight:400;color:var(--muted)}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 /* ---------- 재고 ---------- */
-.inv-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.inv-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.inv-row .btn-sm{padding:0 10px!important}
 .inv-thumb{width:48px;height:48px;flex:0 0 48px;border:1px solid var(--line);background:var(--bg);overflow:hidden}
 .inv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.inv-row .in{flex:1;min-width:120px;cursor:pointer}
+.inv-row .in{flex:1;min-width:0;cursor:pointer}
 .inv-row .in b{display:block;font-size:15px;word-break:keep-all}
 .inv-row .in small{color:var(--muted);font-size:14px}
 .inv-row .stk{display:flex;align-items:center;gap:4px}
@@ -189,12 +190,14 @@ footer.credit p{margin-top:0}
 
 /* ---------- 계좌·QR 바로 보기 (아래 고정) ---------- */
 #fabBar{
-  position:fixed;left:50%;transform:translateX(-50%);z-index:55;
-  bottom:calc(var(--tabh) + var(--safe) + 10px);
-  display:flex;gap:8px;width:100%;max-width:520px;padding:0 16px;
+  position:fixed;left:0;right:0;z-index:55;
+  bottom:calc(var(--tabh) + var(--safe));
+  display:flex;justify-content:center;gap:8px;
+  padding:8px max(16px, calc((100% - 520px) / 2));
+  background:var(--bg);border-top:1px solid var(--line);
 }
 #fabBar button{flex:1;min-width:0;min-height:52px;font-size:16px;font-weight:700}
-@media (min-width:768px){#fabBar{bottom:20px}}
+@media (min-width:768px){#fabBar{bottom:0;padding-bottom:12px}}
 
 /* ---------- 띄우는 창 ---------- */
 .overlay{
