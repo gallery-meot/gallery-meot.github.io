@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-grE+UExjAp1HnQZEK3kzLPq/sSb6yYkDmlsl1tq401w='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-wS8x5HiCKknnf5mQn5LvHM8Q50FemirLJhjR+hRihU0=' 'sha256-bHfFp8TJKiQ1bnsc8+6DueUgKJVN7dYlilB/GSH5s8s='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>작품 포장 파우치 만들기 (캔버스 크기별 자르는 크기) | gallery MEOT</title>
 <meta name="description" content="캔버스 크기를 넣으면 작품 포장에 쓸 발포지를 자를 크기가 나와요. 만드는 방법은 영상과 3D로 봐요. 누구나 쉽게, 무료.">
 <link rel="canonical" href="https://gallerymeot.com/artwork-pouch/">
@@ -563,9 +563,6 @@ const near=(el,f)=>{const o=new IntersectionObserver(a=>{if(a.some(x=>x.isInters
 const add=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.body.append(s);});
 near(v,()=>film(true));near($('gl'),()=>add('three.js').then(()=>add('pouch3d.js')).catch(()=>{$('err').hidden=false;}));}
 
-/* 주소 이사 안내 (12/11 gallerymeot.com). 새 주소에서는 안 뜸 */
-function moveNote(t,close){if(/(^|\.)gallerymeot\.com$/.test(location.hostname))return;const d=document.createElement('div');d.setAttribute('role','status');Object.assign(d.style,{position:'fixed',left:'50%',bottom:'16px',transform:'translateX(-50%)',zIndex:'9999',width:'min(560px,calc(100% - 24px))',boxSizing:'border-box',background:'#151515',color:'#fff',padding:'12px 40px 12px 14px',borderRadius:'10px',fontSize:'14px',lineHeight:'1.55',boxShadow:'0 4px 18px rgba(0,0,0,.25)',whiteSpace:'pre-line'});d.textContent=t;const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',close);Object.assign(x.style,{position:'absolute',top:'6px',right:'8px',background:'none',border:'0',color:'#fff',fontSize:'22px',cursor:'pointer',lineHeight:'1',padding:'4px'});x.onclick=()=>d.remove();d.appendChild(x);document.body.appendChild(d);}
-if(list.length)moveNote(TR('12월 11일부터 주소가 gallerymeot.com으로 바뀌어요.\n이 기기에 저장된 목록은 새 주소에서 보이지 않아요. 필요하면 \'목록 인쇄\'로 남겨 두세요.','From Dec 11 this site moves to gallerymeot.com.\nThe list saved on this device won\'t show there. Use \'Print list\' if you want to keep it.'),TR('닫기','Close'));
 </script>
 </body>
 </html>

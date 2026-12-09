@@ -1269,9 +1269,6 @@ document.addEventListener('keydown', e=>{
   renderGrid(); renderCart(); renderInv(); renderTodayTotal();
 })();
 
-/* 주소 이사 안내 (12/11 gallerymeot.com). 새 주소에서는 안 뜸 */
-function moveNote(t,close){if(/(^|\.)gallerymeot\.com$/.test(location.hostname))return;const d=document.createElement('div');d.setAttribute('role','status');Object.assign(d.style,{position:'fixed',left:'50%',bottom:'16px',transform:'translateX(-50%)',zIndex:'9999',width:'min(560px,calc(100% - 24px))',boxSizing:'border-box',background:'#151515',color:'#fff',padding:'12px 40px 12px 14px',borderRadius:'10px',fontSize:'14px',lineHeight:'1.55',boxShadow:'0 4px 18px rgba(0,0,0,.25)',whiteSpace:'pre-line'});d.textContent=t;const x=document.createElement('button');x.type='button';x.textContent='×';x.setAttribute('aria-label',close);Object.assign(x.style,{position:'absolute',top:'6px',right:'8px',background:'none',border:'0',color:'#fff',fontSize:'22px',cursor:'pointer',lineHeight:'1',padding:'4px'});x.onclick=()=>d.remove();d.appendChild(x);document.body.appendChild(d);}
-if(products.length||sales.length)moveNote(!EN?'12월 11일부터 주소가 gallerymeot.com으로 바뀌어요.\n이 기기에 저장된 상품·판매 기록은 새 주소에서 보이지 않아요. 재고 탭 아래 \'전체 백업 받기\'로 받아 두고, 새 주소에서 \'백업 불러오기\'를 누르세요.':'From Dec 11 this site moves to gallerymeot.com.\nProducts and sales saved on this device won\'t show there. Tap \'Download full backup\' at the bottom of the Stock tab, then \'Open backup\' on the new site.',EN?'Close':'닫기');
 </script>
 </body>
 </html>
