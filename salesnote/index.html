@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>판매노트 · gallery MEOT</title>
+<title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallery MEOT">
-<meta property="og:title" content="판매노트 | 부스 판매 기록">
+<meta property="og:title" content="판매노트 | 아트페어 부스 판매 기록">
 <meta property="og:description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:url" content="https://gallerymeot.com/salesnote/">
 <meta property="og:image" content="https://gallerymeot.com/salesnote/og.png">
@@ -630,7 +630,7 @@ const PAGE_TEXT = [];
 })();
 function applyLang(){
   document.documentElement.lang = EN ? 'en' : 'ko';
-  document.title = T('판매노트') + ' · gallery MEOT';
+  document.title = EN ? 'Art Fair Booth Sales Log — Sales Note | gallery MEOT' : '아트페어 부스 판매 기록 — 판매노트 | gallery MEOT';
   PAGE_TEXT.forEach(f=>f());
   document.getElementById('pmPrice').step = EN ? '1' : '1000';
   document.getElementById('pmPrice').inputMode = EN ? 'decimal' : 'numeric';
