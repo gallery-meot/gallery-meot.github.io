@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0FvYK8rNNXT6jC+4i/R9947FMrBtaLdvIQrk/6kDJNs='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wYONL+WEw7GgjWkZTj8NHLH9mPbLXzvh1fZtLn45NN0='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>로그인/가입 · gallery MEOT</title>
@@ -48,10 +48,10 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
 
   <section class="box" id="vOut" hidden>
     <h1>로그인/가입</h1>
-    <p class="lead">비밀번호는 필요 없어요. 처음이면 자동으로 가입돼요.</p>
+    <p class="lead">비밀번호는 필요 없습니다. 처음이면 자동으로 가입됩니다.</p>
     <form id="fm" novalidate>
-      <label class="chk"><input type="checkbox" id="agPv"><span>(필수) 만 14세 이상이에요.</span></label>
-      <label class="chk"><input type="checkbox" id="agNl"><span>(선택) 새 도구·공모 소식 등 광고성 정보를 이메일로 받을래요.<small>안 골라도 로그인할 수 있어요. 언제든 끌 수 있어요.</small></span></label>
+      <label class="chk"><input type="checkbox" id="agPv"><span>(필수) 만 14세 이상입니다.</span></label>
+      <label class="chk"><input type="checkbox" id="agNl"><span>(선택) 새 도구·공모 소식 등 광고성 정보를 이메일로 받겠습니다.<small>안 골라도 로그인할 수 있습니다. 언제든 끌 수 있습니다.</small></span></label>
       <button class="g" id="gBtn" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.8-6.8C35.9 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Google로 계속하기</button>
       <button class="g k" id="kBtn" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.8-.8 3.2-.1.5.2.5.4.4.2-.1 2.9-2 4-2.7.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오로 계속하기</button>
       <button class="g n" id="nBtn" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.27 3v9.07L7.73 3H3v18h4.73v-9.07L16.27 21H21V3z"/></svg>네이버 로그인</button>
@@ -60,19 +60,19 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
       <input type="email" id="em" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
       <button class="p" id="send" type="submit" disabled>로그인 링크 받기</button>
       <p class="msg" id="msgOut" role="status" aria-live="polite"></p>
-      <p class="note">로그인하면 <a href="../terms/" target="_blank" rel="noopener">이용약관</a>이 적용되고, 이메일은 로그인과 저장 기능을 위해 <a href="../privacy/" target="_blank" rel="noopener">개인정보 처리방침</a>에 따라 처리돼요.</p>
+      <p class="note">로그인하면 <a href="../terms/" target="_blank" rel="noopener">이용약관</a>이 적용되고, 이메일은 로그인과 저장 기능을 위해 <a href="../privacy/" target="_blank" rel="noopener">개인정보 처리방침</a>에 따라 처리됩니다.</p>
     </form>
   </section>
 
   <section class="box" id="vSent" hidden>
-    <h1>메일을 확인해 주세요</h1>
-    <p class="lead"><b id="sentTo"></b>(으)로 로그인 링크를 보냈어요. 메일의 링크를 누르면 이 페이지로 돌아와 로그인돼요.</p>
-    <p class="note">메일이 안 보이면 스팸함도 확인해 주세요. 링크는 한 번만 쓸 수 있어요.</p>
+    <h1>메일을 확인해 주십시오</h1>
+    <p class="lead"><b id="sentTo"></b>(으)로 로그인 링크를 보냈습니다. 메일의 링크를 누르면 이 페이지로 돌아와 로그인됩니다.</p>
+    <p class="note">메일이 안 보이면 스팸함도 확인해 주십시오. 링크는 한 번만 쓸 수 있습니다.</p>
     <div class="row"><button class="s" id="again" type="button">다른 이메일로 하기</button></div>
   </section>
 
 
-  <p class="note">gallery MEOT는 로그인에 이메일 주소를 써요. 로그인하면 전시 시뮬레이터 작업이 클라우드에 저장돼, 다른 기기에서도 이어서 할 수 있어요. 내 작업은 나만 볼 수 있어요. <a href="../privacy/">개인정보 처리방침</a></p>
+  <p class="note">gallery MEOT는 로그인에 이메일 주소를 씁니다. 로그인하면 전시 시뮬레이터 작업이 클라우드에 저장되어, 다른 기기에서도 이어서 할 수 있습니다. 내 작업은 나만 볼 수 있습니다. <a href="../privacy/">개인정보 처리방침</a></p>
 </div>
 <script>
 (()=>{
@@ -119,11 +119,11 @@ async function readCode(){
   const v=sessionStorage.getItem(VKEY);sessionStorage.removeItem(VKEY);
   if(q.has('error')){
     const d=q.get('error_description')||q.get('error');
-    return {error:/provider is not enabled|Unsupported provider/i.test(d)?'이 로그인 방식은 아직 준비 중이에요.':(/access_denied/i.test(q.get('error'))?'로그인을 취소했어요.':'로그인하지 못했어요: '+d)};
+    return {error:/provider is not enabled|Unsupported provider/i.test(d)?'이 로그인 방식은 아직 준비 중입니다.':(/access_denied/i.test(q.get('error'))?'로그인을 취소했습니다.':'로그인하지 못했습니다: '+d)};
   }
-  if(!v)return {error:'로그인을 시작한 브라우저에서 다시 시도해 주세요.'};
+  if(!v)return {error:'로그인을 시작한 브라우저에서 다시 시도해 주십시오.'};
   const r=await api('/auth/v1/token?grant_type=pkce',{method:'POST',body:{auth_code:q.get('code'),code_verifier:v}});
-  if(!r.ok)return {error:'로그인하지 못했어요. 다시 시도해 주세요. ('+r.status+')'};
+  if(!r.ok)return {error:'로그인하지 못했습니다. 다시 시도해 주십시오. ('+r.status+')'};
   save({access_token:r.data.access_token,refresh_token:r.data.refresh_token,expires_at:r.data.expires_at||now()+(r.data.expires_in||3600)});
   return {ok:true};
 }
@@ -133,7 +133,7 @@ function readReturn(){
   history.replaceState(null,'',location.pathname);
   if(h.has('error')){
     const d=h.get('error_description')||h.get('error');
-    return {error:/expired|invalid/i.test(d)?'링크가 만료됐거나 이미 쓰였어요. 다시 받아 주세요.':'로그인하지 못했어요: '+d};
+    return {error:/expired|invalid/i.test(d)?'링크가 만료됐거나 이미 쓰였습니다. 다시 받아 주십시오.':'로그인하지 못했습니다: '+d};
   }
   const s={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_at:+h.get('expires_at')||now()+(+h.get('expires_in')||3600)};
   save(s);return {ok:true};
@@ -159,10 +159,10 @@ async function syncUser(s){
 const agUpd=()=>{$('send').disabled=$('gBtn').disabled=$('kBtn').disabled=$('nBtn').disabled=!$('agPv').checked;};
 $('agPv').addEventListener('change',agUpd);agUpd();addEventListener('pageshow',agUpd);
 const social=(btn,provider,label)=>$(btn).addEventListener('click',async()=>{
-  if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있어요.','err');return;}
+  if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있습니다.','err');return;}
   localStorage.setItem(PKEY,JSON.stringify({nl:$('agNl').checked,age_at:new Date().toISOString()}));
   $(btn).disabled=true;say($('msgOut'),label+'(으)로 이동하는 중…');
-  try{await startOAuth(provider);}catch(e){$(btn).disabled=false;say($('msgOut'),'이 브라우저에서는 시작할 수 없어요.','err');}
+  try{await startOAuth(provider);}catch(e){$(btn).disabled=false;say($('msgOut'),'이 브라우저에서는 시작할 수 없습니다.','err');}
 });
 social('gBtn','google','Google');
 social('kBtn','kakao','카카오');
@@ -170,15 +170,15 @@ social('nBtn','custom:naver','네이버');
 $('fm').addEventListener('submit',async e=>{
   e.preventDefault();
   const em=$('em').value.trim();
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say($('msgOut'),'이메일 주소를 확인해 주세요.','err');$('em').focus();return;}
-  if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있어요.','err');return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say($('msgOut'),'이메일 주소를 확인해 주십시오.','err');$('em').focus();return;}
+  if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있습니다.','err');return;}
   const nl=$('agNl').checked,t=new Date().toISOString();
   $('send').disabled=true;say($('msgOut'),'보내는 중…');
   const redirect=location.origin+location.pathname;
   const r=await api('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email:em,create_user:true,data:{age14_confirmed_at:t,newsletter:nl,newsletter_changed_at:t}}});
   $('send').disabled=false;
   if(!r.ok){
-    say($('msgOut'),r.status===429?'잠시 뒤에 다시 시도해 주세요. 짧은 시간에 여러 번 보낼 수 없어요.':'보내지 못했어요. 잠시 뒤에 다시 시도해 주세요.','err');
+    say($('msgOut'),r.status===429?'잠시 뒤에 다시 시도해 주십시오. 짧은 시간에 여러 번 보낼 수 없습니다.':'보내지 못했습니다. 잠시 뒤에 다시 시도해 주십시오.','err');
     return;
   }
   localStorage.setItem(PKEY,JSON.stringify({nl,age_at:t}));

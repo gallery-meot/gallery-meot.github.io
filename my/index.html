@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JKJx3ZJnagHuymi+S2Gadzx7vmbqJP0MCyLmce+CGBY='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-N8HUfZcdlUlEtx+vEES40CfuuJ/s3AwIUESIChEAz78='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>내 페이지 · gallery MEOT</title>
@@ -68,13 +68,13 @@ label.r{cursor:pointer}
     <section class="sec">
       <h2>내 작업 · 클라우드</h2>
       <div class="list"><a class="r" href="/exhibition-simulator/">전시 시뮬레이터<span class="v" id="exCnt"></span><span class="ch" aria-hidden="true">›</span></a></div>
-      <p class="hint">폰과 컴퓨터에서 이어서 할 수 있어요.</p>
+      <p class="hint">폰과 컴퓨터에서 이어서 할 수 있습니다.</p>
     </section>
 
     <section class="sec">
       <h2>이 기기에만 저장</h2>
       <div class="list"><a class="r" href="/salesnote/">판매노트<span class="ch" aria-hidden="true">›</span></a><a class="r" href="/inroom/">인룸<span class="ch" aria-hidden="true">›</span></a></div>
-      <p class="hint">이 기기에만 있어요. 탈퇴해도 지워지지 않아요.</p>
+      <p class="hint">이 기기에만 있습니다. 탈퇴해도 지워지지 않습니다.</p>
     </section>
 
     <section class="sec">
@@ -89,18 +89,18 @@ label.r{cursor:pointer}
         <button class="r" id="out" type="button">로그아웃</button>
         <button class="r mut" id="delT" type="button" aria-expanded="false" aria-controls="delBox">탈퇴하기<span class="ch" id="delAr" aria-hidden="true" style="transform:rotate(90deg)">›</span></button>
         <div class="drop" id="delBox" hidden>
-          <p><b>탈퇴하면 바로 지워지고 되돌릴 수 없어요.</b></p>
+          <p><b>탈퇴하면 바로 지워지고 되돌릴 수 없습니다.</b></p>
           <ul><li>계정과 이메일 주소</li><li id="delEx">클라우드에 저장한 전시와 사진</li></ul>
-          <p class="sub">이 기기에만 있는 판매노트·인룸 기록은 남아요. 같은 방법으로 다시 로그인하면 새 계정이 만들어져요.</p>
-          <label class="chk"><input type="checkbox" id="delOk"><span>지워지는 걸 확인했어요</span></label>
+          <p class="sub">이 기기에만 있는 판매노트·인룸 기록은 남습니다. 같은 방법으로 다시 로그인하면 새 계정이 만들어집니다.</p>
+          <label class="chk"><input type="checkbox" id="delOk"><span>지워지는 것을 확인했습니다</span></label>
           <button class="dx" id="delYes" type="button" disabled>탈퇴하기</button>
           <p class="msg" id="msgDel" role="status" aria-live="polite"></p>
-          <p class="sub">메일만 끄고 싶다면 위 '알림'에서 끌 수 있어요.</p>
+          <p class="sub">메일만 끄고 싶다면 위 '알림'에서 끌 수 있습니다.</p>
         </div>
       </div>
     </section>
   </main>
-  <p class="note">gallery MEOT는 로그인에 이메일 주소를 써요. 내 작업은 나만 볼 수 있어요. <a href="../privacy/">개인정보 처리방침</a></p>
+  <p class="note">gallery MEOT는 로그인에 이메일 주소를 씁니다. 내 작업은 나만 볼 수 있습니다. <a href="../privacy/">개인정보 처리방침</a></p>
 </div>
 <script>
 (()=>{
@@ -155,7 +155,7 @@ $('nl').addEventListener('change',async()=>{
     localStorage.setItem(NLKEY,on?'1':'0');nlNote(on,at);
     $('saved').hidden=false;clearTimeout(savedT);savedT=setTimeout(()=>{$('saved').hidden=true;},2500);
   }else{
-    $('nl').checked=!on;$('nlNote').className='hint err';$('nlNote').textContent='저장 안 됨 · 다시 눌러 주세요';
+    $('nl').checked=!on;$('nlNote').className='hint err';$('nlNote').textContent='저장 안 됨 · 다시 눌러 주십시오';
   }
 });
 
@@ -179,13 +179,13 @@ $('delYes').addEventListener('click',async()=>{
   let ok=false;try{const r=await fetch(SB+'/functions/v1/delete-account',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token}});ok=r.ok;}catch(e){}
   if(ok){clear();location.replace('/?deleted='+Date.now());return;}
   $('delYes').disabled=!$('delOk').checked;$('msgDel').className='msg err';
-  $('msgDel').textContent='탈퇴하지 못했어요. 다시 눌러 주세요. 계속 안 되면 studiomeotofficial@gmail.com으로 알려 주세요.';
+  $('msgDel').textContent='탈퇴하지 못했습니다. 다시 눌러 주십시오. 계속 안 되면 studiomeotofficial@gmail.com으로 알려 주십시오.';
 });
 
 (async()=>{
   const s=await session();if(!s){toLogin();return;}
   const r=await api('/auth/v1/user',{token:s.access_token});
-  if(!r.ok){if(r.status===401||r.status===403){clear();toLogin();return;}$('load').textContent='불러오지 못했어요. 새로고침해 주세요.';return;}
+  if(!r.ok){if(r.status===401||r.status===403){clear();toLogin();return;}$('load').textContent='불러오지 못했습니다. 새로고침해 주십시오.';return;}
   const u=r.data,md=u.user_metadata||{},am=u.app_metadata||{};
   $('who').textContent=u.email||'';
   const p=am.provider||'';$('via').textContent=VIA[p]?VIA[p]+' 로그인':'';
