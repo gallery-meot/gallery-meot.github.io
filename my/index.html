@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-JKJx3ZJnagHuymi+S2Gadzx7vmbqJP0MCyLmce+CGBY='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>내 페이지 · gallery MEOT</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+<style>
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--err:#b3261e;--ok:#1e6b3a}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:440px;margin:0 auto;padding:24px 20px 48px}
+header a{display:inline-block}header img{height:36px;display:block}
+h1{font-size:22px;margin:32px 0 4px;letter-spacing:-.02em}
+.me{margin:0;color:var(--muted);font-size:14px;line-height:1.5;word-break:break-all}
+.me small{display:block;font-size:12px}
+#main{min-height:60vh}
+.sec{margin-top:28px}
+.sec h2{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 8px 4px}
+.list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.r{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;margin:0;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:15px;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+.list>.r:first-child{border-top:0}
+.r:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.r .v{margin-left:auto;color:var(--muted);font-size:14px}
+.r .ch{margin-left:auto;color:var(--muted);font-size:18px;line-height:1;display:inline-block;transition:transform .15s}
+.r .v+.ch{margin-left:0}
+.r.mut{color:var(--muted);font-size:14px}
+.hint{margin:8px 4px 0;font-size:13px;color:var(--muted);line-height:1.55}
+.hint.err{color:var(--err)}
+label.r{cursor:pointer}
+.saved{margin-left:auto;color:var(--ok);font-size:13px}
+.sw{position:relative;flex:none;width:44px;height:26px;margin-left:auto}
+.saved:not([hidden])+.sw{margin-left:0}
+.sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.sw span{position:absolute;inset:0;border-radius:13px;background:#c9c9c3;transition:background .15s}
+.sw span:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw input:checked+span{background:var(--ink)}
+.sw input:checked+span:after{transform:translateX(18px)}
+.sw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.sw input:disabled+span{opacity:.5}
+.drop{padding:4px 16px 18px;font-size:14px;line-height:1.6;border-top:1px dashed var(--line)}
+.drop p{margin:12px 0 0}
+.drop ul{margin:6px 0 0;padding-left:18px}
+.drop .sub{color:var(--muted);font-size:13px}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}
+.chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.dx{margin-top:14px;width:100%;min-height:48px;border:1.5px solid var(--err);border-radius:10px;background:#fff;color:var(--err);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.dx:disabled{opacity:.4;cursor:default}
+.dx:not(:disabled){background:var(--err);color:#fff}
+.msg{margin:10px 0 0;font-size:14px;line-height:1.55}
+.msg.err{color:var(--err)}
+.note{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.6}
+.note a{color:var(--muted)}
+.load{margin-top:40px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><a href="../"><img src="../logo.png" alt="gallery MEOT 홈"></a></header>
+  <p class="load" id="load">불러오는 중…</p>
+  <main id="main" hidden>
+    <h1>내 페이지</h1>
+    <p class="me"><span id="who"></span><small id="via"></small></p>
+
+    <section class="sec">
+      <h2>내 작업 · 클라우드</h2>
+      <div class="list"><a class="r" href="/exhibition-simulator/">전시 시뮬레이터<span class="v" id="exCnt"></span><span class="ch" aria-hidden="true">›</span></a></div>
+      <p class="hint">폰과 컴퓨터에서 이어서 할 수 있어요.</p>
+    </section>
+
+    <section class="sec">
+      <h2>이 기기에만 저장</h2>
+      <div class="list"><a class="r" href="/salesnote/">판매노트<span class="ch" aria-hidden="true">›</span></a><a class="r" href="/inroom/">인룸<span class="ch" aria-hidden="true">›</span></a></div>
+      <p class="hint">이 기기에만 있어요. 탈퇴해도 지워지지 않아요.</p>
+    </section>
+
+    <section class="sec">
+      <h2>알림</h2>
+      <div class="list"><label class="r" for="nl">새 도구·공모 소식 메일<span class="saved" id="saved" hidden>저장됨</span><span class="sw"><input type="checkbox" id="nl" role="switch"><span></span></span></label></div>
+      <p class="hint" id="nlNote" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="sec">
+      <h2>계정</h2>
+      <div class="list">
+        <button class="r" id="out" type="button">로그아웃</button>
+        <button class="r mut" id="delT" type="button" aria-expanded="false" aria-controls="delBox">탈퇴하기<span class="ch" id="delAr" aria-hidden="true" style="transform:rotate(90deg)">›</span></button>
+        <div class="drop" id="delBox" hidden>
+          <p><b>탈퇴하면 바로 지워지고 되돌릴 수 없어요.</b></p>
+          <ul><li>계정과 이메일 주소</li><li id="delEx">클라우드에 저장한 전시와 사진</li></ul>
+          <p class="sub">이 기기에만 있는 판매노트·인룸 기록은 남아요. 같은 방법으로 다시 로그인하면 새 계정이 만들어져요.</p>
+          <label class="chk"><input type="checkbox" id="delOk"><span>지워지는 걸 확인했어요</span></label>
+          <button class="dx" id="delYes" type="button" disabled>탈퇴하기</button>
+          <p class="msg" id="msgDel" role="status" aria-live="polite"></p>
+          <p class="sub">메일만 끄고 싶다면 위 '알림'에서 끌 수 있어요.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <p class="note">gallery MEOT는 로그인에 이메일 주소를 써요. 내 작업은 나만 볼 수 있어요. <a href="../privacy/">개인정보 처리방침</a></p>
+</div>
+<script>
+(()=>{
+const SB='https://kokvgluncbendavrhomq.supabase.co';
+const KEY='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
+const SKEY='meot_session',NLKEY='meot_nl';
+const $=id=>document.getElementById(id);
+const now=()=>Math.floor(Date.now()/1000);
+const toLogin=()=>location.replace('/login/?next=/my/');
+
+async function api(path,{method='GET',body,token}={}){
+  const h={'apikey':KEY,'Content-Type':'application/json'};
+  if(token)h['Authorization']='Bearer '+token;
+  const r=await fetch(SB+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
+  let j=null;try{j=await r.json();}catch(e){}
+  return {ok:r.ok,status:r.status,data:j};
+}
+const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY));}catch(e){return null;}};
+const save=s=>localStorage.setItem(SKEY,JSON.stringify(s));
+const clear=()=>{localStorage.removeItem(SKEY);localStorage.removeItem(NLKEY);};
+async function session(){
+  let s=load();if(!s||!s.refresh_token)return null;
+  if(s.expires_at&&s.expires_at-60>now())return s;
+  const r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}});
+  if(!r.ok){clear();return null;}
+  s={access_token:r.data.access_token,refresh_token:r.data.refresh_token,expires_at:r.data.expires_at||now()+(r.data.expires_in||3600)};
+  save(s);return s;
+}
+
+const VIA={google:'Google로',kakao:'카카오로','custom:naver':'네이버로',email:'이메일로'};
+const day=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' ';};
+function nlNote(on,at){$('nlNote').className='hint';$('nlNote').textContent=(at?day(at):'')+(on?'수신 동의함':'받지 않음');}
+
+let exN=null;
+async function countEx(s){
+  const r=await api('/rest/v1/exhibitions?select=id,deleted',{token:s.access_token});
+  if(!r.ok||!Array.isArray(r.data))return;
+  exN=r.data.filter(x=>!x.deleted).length;
+  $('exCnt').textContent='전시 '+exN+'개';
+  $('delEx').textContent=exN?'클라우드 전시 '+exN+'개와 사진':'클라우드에 저장한 전시와 사진';
+}
+
+let savedT=0;
+$('nl').addEventListener('change',async()=>{
+  const on=$('nl').checked;
+  const s=await session();if(!s){toLogin();return;}
+  $('nl').disabled=true;$('saved').hidden=true;
+  const at=new Date().toISOString();
+  const r=await api('/auth/v1/user',{method:'PUT',token:s.access_token,body:{data:{newsletter:on,newsletter_changed_at:at}}});
+  $('nl').disabled=false;
+  if(r.ok){
+    localStorage.setItem(NLKEY,on?'1':'0');nlNote(on,at);
+    $('saved').hidden=false;clearTimeout(savedT);savedT=setTimeout(()=>{$('saved').hidden=true;},2500);
+  }else{
+    $('nl').checked=!on;$('nlNote').className='hint err';$('nlNote').textContent='저장 안 됨 · 다시 눌러 주세요';
+  }
+});
+
+$('out').addEventListener('click',async()=>{
+  const s=load();
+  if(s)await api('/auth/v1/logout',{method:'POST',token:s.access_token}).catch(()=>{});
+  clear();location.replace('/?logout='+Date.now());
+});
+
+$('delT').addEventListener('click',()=>{
+  const open=$('delBox').hidden;
+  $('delBox').hidden=!open;
+  $('delT').setAttribute('aria-expanded',String(open));
+  $('delAr').style.transform=open?'rotate(-90deg)':'rotate(90deg)';
+  if(!open){$('delOk').checked=false;$('delYes').disabled=true;$('msgDel').textContent='';}
+});
+$('delOk').addEventListener('change',()=>{$('delYes').disabled=!$('delOk').checked;});
+$('delYes').addEventListener('click',async()=>{
+  const s=await session();if(!s){toLogin();return;}
+  $('delYes').disabled=true;$('msgDel').className='msg';$('msgDel').textContent='지우는 중…';
+  let ok=false;try{const r=await fetch(SB+'/functions/v1/delete-account',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token}});ok=r.ok;}catch(e){}
+  if(ok){clear();location.replace('/?deleted='+Date.now());return;}
+  $('delYes').disabled=!$('delOk').checked;$('msgDel').className='msg err';
+  $('msgDel').textContent='탈퇴하지 못했어요. 다시 눌러 주세요. 계속 안 되면 studiomeotofficial@gmail.com으로 알려 주세요.';
+});
+
+(async()=>{
+  const s=await session();if(!s){toLogin();return;}
+  const r=await api('/auth/v1/user',{token:s.access_token});
+  if(!r.ok){if(r.status===401||r.status===403){clear();toLogin();return;}$('load').textContent='불러오지 못했어요. 새로고침해 주세요.';return;}
+  const u=r.data,md=u.user_metadata||{},am=u.app_metadata||{};
+  $('who').textContent=u.email||'';
+  const p=am.provider||'';$('via').textContent=VIA[p]?VIA[p]+' 로그인':'';
+  $('nl').checked=!!md.newsletter;nlNote(!!md.newsletter,md.newsletter_changed_at);
+  localStorage.setItem(NLKEY,md.newsletter?'1':'0');
+  $('load').hidden=true;$('main').hidden=false;
+  countEx(s);
+})();
+})();
+</script>
+</body>
+</html>

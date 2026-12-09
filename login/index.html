@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RkuK2Ut+jMt0hO18RWSo5gPPCD7fZamagqlmFtqb7Tw='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QbGkv/zRYfFIvH8+lNXr1fFscnKxyOlRdt4FJ8PCTeY='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>로그인/가입 · gallery MEOT</title>
@@ -37,7 +37,6 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
 .or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 .msg{margin:14px 0 0;font-size:14px;line-height:1.55}
 .msg.err{color:var(--err)}.msg.ok{color:var(--ok)}
-.who{font-size:16px;font-weight:700;word-break:break-all;margin:0 0 4px}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .note{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6}
 .note a{color:var(--muted)}
@@ -72,13 +71,6 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
     <div class="row"><button class="s" id="again" type="button">다른 이메일로 하기</button></div>
   </section>
 
-  <section class="box" id="vIn" hidden>
-    <h1>로그인했어요</h1>
-    <p class="who" id="who"></p>
-    <label class="chk"><input type="checkbox" id="nlIn"><span>광고성 정보(새 도구·공모 소식) 이메일 받기<small>바꾸면 바로 저장돼요.</small></span></label>
-    <p class="msg" id="msgIn" role="status" aria-live="polite"></p>
-    <div class="row"><a class="s" href="../">도구 보러 가기</a><button class="s" id="out" type="button">로그아웃</button></div>
-  </section>
 
   <p class="note">gallery MEOT는 로그인에 이메일 주소를 써요. 로그인하면 전시 시뮬레이터 작업이 클라우드에 저장돼, 다른 기기에서도 이어서 할 수 있어요. 내 작업은 나만 볼 수 있어요. <a href="../privacy/">개인정보 처리방침</a></p>
 </div>
@@ -88,7 +80,7 @@ const SB='https://kokvgluncbendavrhomq.supabase.co';
 const KEY='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
 const SKEY='meot_session',PKEY='meot_pending_consent',VKEY='meot_pkce',NLKEY='meot_nl';
 const $=id=>document.getElementById(id);
-const show=v=>{['vOut','vSent','vIn'].forEach(k=>$(k).hidden=(k!==v));};
+const show=v=>{['vOut','vSent'].forEach(k=>$(k).hidden=(k!==v));};
 const say=(el,t,kind)=>{el.textContent=t||'';el.className='msg'+(kind?' '+kind:'');};
 const now=()=>Math.floor(Date.now()/1000);
 
@@ -147,10 +139,6 @@ function readReturn(){
   save(s);return {ok:true};
 }
 
-async function setNewsletter(s,on){
-  return api('/auth/v1/user',{method:'PUT',token:s.access_token,body:{data:{newsletter:on,newsletter_changed_at:new Date().toISOString()}}});
-}
-
 /* 사용자 정보를 읽고, 로그인 전에 고른 동의(만 14세·소식 받기)를 저장. 첫 화면용으로 소식 받기 여부를 기기에 적어 둠 */
 async function syncUser(s){
   const r=await api('/auth/v1/user',{token:s.access_token});
@@ -167,14 +155,6 @@ async function syncUser(s){
   localStorage.setItem(NLKEY,md.newsletter?'1':'0');
   return {u,md};
 }
-async function renderIn(s){
-  const x=await syncUser(s);
-  if(!x){clear();show('vOut');return;}
-  $('who').textContent=x.u.email||'';
-  $('nlIn').checked=!!x.md.newsletter;
-  show('vIn');
-}
-
 $('agPv').addEventListener('change',()=>{$('send').disabled=$('gBtn').disabled=$('kBtn').disabled=$('nBtn').disabled=!$('agPv').checked;});
 const social=(btn,provider,label)=>$(btn).addEventListener('click',async()=>{
   if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있어요.','err');return;}
@@ -203,19 +183,6 @@ $('fm').addEventListener('submit',async e=>{
   $('sentTo').textContent=em;say($('msgOut'),'');show('vSent');
 });
 $('again').addEventListener('click',()=>{show('vOut');$('em').focus();});
-$('nlIn').addEventListener('change',async()=>{
-  const s=await session();if(!s){show('vOut');return;}
-  const on=$('nlIn').checked;say($('msgIn'),'저장하는 중…');
-  const r=await setNewsletter(s,on);
-  if(r.ok){localStorage.setItem(NLKEY,on?'1':'0');say($('msgIn'),on?'광고성 정보 수신에 동의했어요.':'광고성 정보 수신을 철회했어요.','ok');}
-  else{$('nlIn').checked=!on;const d=r.data||{};say($('msgIn'),'저장하지 못했어요. 다시 시도해 주세요. ('+r.status+(d.error_code||d.code?' '+(d.error_code||d.code):'')+(d.msg||d.message||d.error_description?': '+(d.msg||d.message||d.error_description):'')+')','err');}
-});
-$('out').addEventListener('click',async()=>{
-  const s=load();
-  if(s)await api('/auth/v1/logout',{method:'POST',token:s.access_token}).catch(()=>{});
-  clear();location.replace('/?logout='+Date.now());
-});
-
 /* 도구에서 넘어온 경우 로그인 뒤 그 도구로 돌아가기. 같은 사이트의 경로만 받음 */
 const NKEY='meot_next';
 const okNext=v=>typeof v==='string'&&/^\/[A-Za-z0-9_\-\/]{0,100}$/.test(v)&&!v.startsWith('//');
@@ -227,7 +194,9 @@ function takeNext(){let n=null;try{n=JSON.parse(localStorage.getItem(NKEY));}cat
   const s=await session();
   /* 방금 로그인했으면 동의를 저장한 뒤, 도구에서 왔으면 그 도구로, 아니면 첫 화면으로 */
   if(s&&ret&&ret.ok){await syncUser(s);location.replace(takeNext()||'/?login='+Date.now());return;}
-  if(s)await renderIn(s);else show('vOut');
+  /* 이미 로그인했으면 내 페이지로 */
+  if(s){location.replace(takeNext()||'/my/');return;}
+  show('vOut');
 })();
 })();
 </script>
