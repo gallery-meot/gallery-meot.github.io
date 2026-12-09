@@ -1,5 +1,5 @@
 // Supabase Edge Function: welcome-mail
-// 로그인한 사람이 처음 한 번만 가입 안내 메일을 받는다.
+// 로그인한 사람이 처음 한 번만 가입 안내 메일을 받는다. 가입한 지 하루 안의 계정에만 보낸다.
 // - 로그인 페이지가 로그인 직후 이 함수를 부른다 (Authorization: Bearer <access_token>).
 // - 보낸 시각은 app_metadata.welcome_sent_at 에 적는다. 이용자가 고칠 수 없는 칸이라 두 번 가지 않는다.
 // - 안내 메일이라 광고 문구를 넣지 않는다. 홍보가 들어가면 수신 동의자에게만, 제목에 (광고)를 붙여야 한다.
@@ -131,6 +131,14 @@ Deno.serve(async (req) => {
   const user = u.user;
   if (!user.email) return Response.json({ skipped: "no_email" }, { headers: h });
   if (user.app_metadata?.welcome_sent_at) return Response.json({ skipped: "already_sent" }, { headers: h });
+  if (user.app_metadata?.welcome_skipped_at) return Response.json({ skipped: "old_account" }, { headers: h });
+
+  // 가입한 지 하루가 넘은 계정(함수를 올리기 전에 가입한 기존 회원 등)에는 보내지 않고, 건너뛴 것으로 적어 둔다.
+  const age = Date.now() - new Date(user.created_at).getTime();
+  if (!(age < 24 * 60 * 60 * 1000)) {
+    await admin.auth.admin.updateUserById(user.id, { app_metadata: { ...user.app_metadata, welcome_skipped_at: new Date().toISOString() } });
+    return Response.json({ skipped: "old_account" }, { headers: h });
+  }
 
   // 먼저 적어 두고 보낸다 (동시에 두 번 불려도 한 번만 가도록). 실패하면 되돌린다.
   const now = new Date().toISOString();
