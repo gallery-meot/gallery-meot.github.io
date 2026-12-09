@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/tF8ccy7G6e0ObUg4Wgnjmpq2IGpZzHNtu89JBf9M7s='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oaVnT0DnmbMbNZe2WWPgVGTCaIPF0LT2nSTxCDE21kQ='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="전시 배치도 만들기와 부스 판매 기록. 누구나 쉽게, 무료.">
 <meta name="google-site-verification" content="Aiz0EnbJ-t_bwIW7QYTTiAnm6Lm2X1xIW0nGNPqvGZo">
@@ -44,6 +44,7 @@ header img{height:40px;display:block}
 .card .links .help{position:relative;z-index:1;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
 .card .links .help:hover{border-color:var(--ink)}
 .card .links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.nl{margin-top:40px;padding:16px;border:1px solid var(--line);border-radius:12px;font-size:15px}.nl p{margin:0}.nl .nl-b{display:flex;gap:8px;margin-top:12px}.nl button{font:inherit;font-size:14px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:inherit;cursor:pointer}.nl button.y{background:#151515;color:#fff;border-color:#151515}.nl .m{margin-top:8px;font-size:13px;color:var(--muted)}
 footer{margin-top:56px;padding-top:12px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--accent);font-weight:600;text-decoration:none}
@@ -94,7 +95,7 @@ header a.home{display:inline-flex}
 </head>
 <body>
 <div class="wrap">
-  <header><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="top"><a class="lang" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">EN</button></nav></header>
+  <header><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="top"><a class="lang" id="acct" href="login/" data-en="Log in">로그인</a><button class="lang" id="langBtn">EN</button></nav></header>
   <section class="intro">
     <h1 data-en="Tools for artists &amp; exhibitions">작가를 위한 도구</h1>
     <p data-en="From planning a show to logging sales. Easy for anyone, free.">전시 준비부터 판매 기록까지. 누구나 쉽게, 무료.</p>
@@ -121,6 +122,11 @@ header a.home{display:inline-flex}
       <div class="pic soon-img"><img src="inroom/rooms/K1-apt-living.jpg" alt="거실 벽 사진 (gallery MEOT가 AI로 만든 예시 공간)" data-en-alt="A living room wall (example room made by gallery MEOT with AI)" loading="lazy"><span class="badge" data-en="Coming soon">곧 나와요</span></div>
       <div class="b"><b data-en="InRoom">인룸</b><span class="hook" data-en="See your artwork on a room wall, at true size.">작품을 방 벽에 실제 크기로 걸어 봐요.</span><div class="links"><a class="help" href="login/" data-en="Log in to get notified">로그인하고 알림 받기</a></div></div>
     </div>
+  </div>
+  <div class="nl" id="nlBox" hidden>
+    <p data-en="Get emails about new tools and open calls?">새 도구·공모 소식을 이메일로 받아 볼래요?</p>
+    <div class="nl-b"><button class="y" id="nlYes" type="button" data-en="Yes, email me">받기</button><button id="nlNo" type="button" data-en="Close">닫기</button></div>
+    <p class="m" id="nlMsg" role="status" aria-live="polite" data-en="You can turn it off anytime in My account.">내 계정에서 언제든 끌 수 있어요.</p>
   </div>
   <footer>
     <!-- 인룸 공개 뒤 "로그인하고 새 도구 소식 받기" 줄을 여기에 다시 넣기 (지금은 인룸 카드와 겹쳐서 뺌) -->
@@ -163,6 +169,38 @@ else{
     document.addEventListener('pointerdown',e=>{if(!qp.hidden&&!qp.contains(e.target)&&!tl.contains(e.target))qp.hidden=true;});
   }
 }
+/* 로그인한 사람: 위쪽 메뉴를 "내 계정"으로. 소식을 안 받는 사람에게만 받기 상자 (닫으면 30일 동안 안 보임) */
+(()=>{
+const SB='https://kokvgluncbendavrhomq.supabase.co',AK='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
+let s=null;try{s=JSON.parse(localStorage.getItem('meot_session'));}catch(e){}
+if(!s||!s.refresh_token)return;
+document.getElementById('acct').textContent=EN?'My account':'내 계정';
+const box=document.getElementById('nlBox'),msg=document.getElementById('nlMsg');
+if(localStorage.getItem('meot_nl')!=='0'||Date.now()<(+localStorage.getItem('meot_nl_hide')||0))return;
+box.hidden=false;
+async function token(){
+  if(s.expires_at&&s.expires_at-60>Date.now()/1000)return s.access_token;
+  const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:AK,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
+  if(!r.ok)return null;
+  const j=await r.json();
+  s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};
+  localStorage.setItem('meot_session',JSON.stringify(s));
+  return s.access_token;
+}
+const yes=document.getElementById('nlYes'),no=document.getElementById('nlNo');
+yes.onclick=async()=>{
+  yes.disabled=true;
+  try{
+    const t=await token();
+    const r=t&&await fetch(SB+'/auth/v1/user',{method:'PUT',headers:{apikey:AK,'Content-Type':'application/json',Authorization:'Bearer '+t},body:JSON.stringify({data:{newsletter:true,newsletter_changed_at:new Date().toISOString()}})});
+    if(!r||!r.ok)throw 0;
+    localStorage.setItem('meot_nl','1');
+    yes.hidden=no.hidden=true;
+    msg.textContent=EN?'Saved':'저장됨';
+  }catch(e){yes.disabled=false;msg.textContent=EN?'Not saved. Try again.':'저장 안 됨 · 다시 눌러 주세요';}
+};
+no.onclick=()=>{localStorage.setItem('meot_nl_hide',String(Date.now()+30*864e5));box.hidden=true;};
+})();
 </script>
 </body>
 </html>

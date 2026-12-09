@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5yW3tmbcyXmL4Wv+Iiq51rU7JErgzy1bnaOCXE0zkT8='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iSOVR2Ec6nUEkrt1LFAF7q739tfmo6QjPEHC84qVR4E='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>로그인 · gallery MEOT</title>
@@ -86,7 +86,7 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
 (()=>{
 const SB='https://kokvgluncbendavrhomq.supabase.co';
 const KEY='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
-const SKEY='meot_session',PKEY='meot_pending_consent',VKEY='meot_pkce';
+const SKEY='meot_session',PKEY='meot_pending_consent',VKEY='meot_pkce',NLKEY='meot_nl';
 const $=id=>document.getElementById(id);
 const show=v=>{['vOut','vSent','vIn'].forEach(k=>$(k).hidden=(k!==v));};
 const say=(el,t,kind)=>{el.textContent=t||'';el.className='msg'+(kind?' '+kind:'');};
@@ -101,7 +101,7 @@ async function api(path,{method='GET',body,token}={}){
 }
 const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY));}catch(e){return null;}};
 const save=s=>localStorage.setItem(SKEY,JSON.stringify(s));
-const clear=()=>localStorage.removeItem(SKEY);
+const clear=()=>{localStorage.removeItem(SKEY);localStorage.removeItem(NLKEY);};
 
 async function session(){
   let s=load();if(!s)return null;
@@ -151,9 +151,10 @@ async function setNewsletter(s,on){
   return api('/auth/v1/user',{method:'PUT',token:s.access_token,body:{data:{newsletter:on,newsletter_changed_at:new Date().toISOString()}}});
 }
 
-async function renderIn(s){
+/* 사용자 정보를 읽고, 로그인 전에 고른 동의(만 14세·소식 받기)를 저장. 첫 화면용으로 소식 받기 여부를 기기에 적어 둠 */
+async function syncUser(s){
   const r=await api('/auth/v1/user',{token:s.access_token});
-  if(!r.ok){clear();show('vOut');return;}
+  if(!r.ok)return null;
   const u=r.data,md=u.user_metadata||{};
   let pend=null;try{pend=JSON.parse(localStorage.getItem(PKEY));}catch(e){}
   localStorage.removeItem(PKEY);
@@ -163,8 +164,14 @@ async function renderIn(s){
     if(typeof pend.nl==='boolean'&&!!md.newsletter!==pend.nl){data.newsletter=pend.nl;data.newsletter_changed_at=pend.age_at||new Date().toISOString();}
     if(Object.keys(data).length){const w=await api('/auth/v1/user',{method:'PUT',token:s.access_token,body:{data}});if(w.ok)Object.assign(md,data);}
   }
-  $('who').textContent=u.email||'';
-  $('nlIn').checked=!!md.newsletter;
+  localStorage.setItem(NLKEY,md.newsletter?'1':'0');
+  return {u,md};
+}
+async function renderIn(s){
+  const x=await syncUser(s);
+  if(!x){clear();show('vOut');return;}
+  $('who').textContent=x.u.email||'';
+  $('nlIn').checked=!!x.md.newsletter;
   show('vIn');
 }
 
@@ -200,7 +207,7 @@ $('nlIn').addEventListener('change',async()=>{
   const s=await session();if(!s){show('vOut');return;}
   const on=$('nlIn').checked;say($('msgIn'),'저장하는 중…');
   const r=await setNewsletter(s,on);
-  if(r.ok)say($('msgIn'),on?'광고성 정보 수신에 동의했어요.':'광고성 정보 수신을 철회했어요.','ok');
+  if(r.ok){localStorage.setItem(NLKEY,on?'1':'0');say($('msgIn'),on?'광고성 정보 수신에 동의했어요.':'광고성 정보 수신을 철회했어요.','ok');}
   else{$('nlIn').checked=!on;const d=r.data||{};say($('msgIn'),'저장하지 못했어요. 다시 시도해 주세요. ('+r.status+(d.error_code||d.code?' '+(d.error_code||d.code):'')+(d.msg||d.message||d.error_description?': '+(d.msg||d.message||d.error_description):'')+')','err');}
 });
 $('out').addEventListener('click',async()=>{
@@ -218,7 +225,8 @@ function takeNext(){let n=null;try{n=JSON.parse(localStorage.getItem(NKEY));}cat
   const ret=(await readCode())||readReturn();
   if(ret&&ret.error){show('vOut');say($('msgOut'),ret.error,'err');return;}
   const s=await session();
-  if(s&&ret&&ret.ok){const n=takeNext();if(n){location.replace(n);return;}}
+  /* 방금 로그인했으면 동의를 저장한 뒤, 도구에서 왔으면 그 도구로, 아니면 첫 화면으로 */
+  if(s&&ret&&ret.ok){await syncUser(s);location.replace(takeNext()||'/');return;}
   if(s)await renderIn(s);else show('vOut');
 })();
 })();
