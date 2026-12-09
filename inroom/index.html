@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zhFD2PMRp1RRReYVXgWGG7dTqZd1/87GyaoOLRr19yU='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>인룸 InRoom — 내 작품 걸어보기 · gallery MEOT</title>
-<meta name="description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-7e/tVKM5ZOQG4EIpsV4G2FMGEVp+phFEmPHRBcj2GzI='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
+<meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장해요. 컬렉터와 관람객에게 보여 주세요. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="gallery MEOT">
-<meta property="og:title" content="인룸 InRoom — 내 작품 걸어보기">
-<meta property="og:description" content="View your art in a room at true scale. 내 작품을 실제 크기로 방 벽에 걸어 보세요.">
+<meta property="og:title" content="인룸 InRoom — 작품이 걸린 모습 보여 주기">
+<meta property="og:description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장해요. 컬렉터와 관람객에게 보여 주세요. Show collectors how your art looks on a real wall.">
 <meta property="og:url" content="https://gallerymeot.com/inroom/">
 <meta property="og:image" content="https://gallerymeot.com/inroom/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -113,11 +113,12 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
 @media(min-width:600px){#sendBtn{display:none}}
 </style>
 <link rel="canonical" href="https://gallerymeot.com/inroom/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "인룸 InRoom", "url": "https://gallerymeot.com/inroom/", "applicationCategory": "DesignApplication", "operatingSystem": "Web browser", "inLanguage": ["ko", "en"], "description": "작가가 자기 작품을 실제 크기로 집·공간 사진 벽에 걸어 이미지로 만들어, 컬렉터와 관람객에게 걸린 모습을 보여 주는 무료 도구.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://gallerymeot.com/#org"}}</script>
 </head>
 <body>
 <header class="top">
   <a class="brand" href="../" title="gallery MEOT"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="InRoom">인룸</span></a>
-  <span class="sub" data-en="View your art in a room, at true scale">내 작품을 실제 크기로 방에 걸어 보기</span>
+  <span class="sub" data-en="Show how your art looks on a wall, at true size">작품이 걸린 모습을 실제 크기로 보여 주기</span>
   <span class="sp"></span>
   <button class="btn primary" id="saveBtn" data-en="Save image">이미지 저장</button>
   <button class="btn" id="sendBtn" hidden data-en="Share image">이미지 공유</button>
@@ -208,7 +209,9 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
       </div>
     </div>
     <div class="sec">
+      <p class="note" data-en="Send the saved image to collectors and visitors.">저장한 이미지를 컬렉터·관람객에게 보내 보세요.</p>
       <p class="note" data-en="Photos stay in your browser. Nothing is uploaded or stored.">사진은 내 기기 밖으로 나가지 않아요.</p>
+      <p class="note"><a class="guide" href="guide/" data-en="How to use">사용법 보기</a></p>
     </div>
   </aside>
 </div>
@@ -226,7 +229,7 @@ const LANG=(()=>{try{const v=localStorage.getItem(KEY);if(v==='ko'||v==='en')ret
 const EN=LANG==='en';
 const TR=(ko,en)=>EN?en:ko;
 document.documentElement.lang=LANG;
-if(EN){$$('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.title='InRoom — View your art in a room · gallery MEOT';}
+if(EN){$$('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.title='InRoom — Show how your art looks on a wall · gallery MEOT';}
 $('#langBtn').textContent=EN?'KO':'EN';$('#langBtn').setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');
 (()=>{const tl=$('#tipLink'),tk=$('#tipKofi'),qp=$('#qrPop');
   if(EN){tl.href='https://ko-fi.com/gallerymeot';tl.textContent='☕ Buy me a coffee';tk.hidden=true;return;}

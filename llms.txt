@@ -9,6 +9,8 @@
 - [판매노트 Sales Note](https://gallerymeot.com/salesnote/): 아트페어·플리마켓 부스에서 판 작품과 받은 돈을 폰에 적는 도구. 재고 관리, 계좌번호 보여 주기, 엑셀 저장. 기록은 이 기기에만 저장돼요.
 - [판매노트 사용법](https://gallerymeot.com/salesnote/guide/)
 - [캔버스 호수 크기표](https://gallerymeot.com/canvas-size/): 한국 캔버스 0호~500호의 F·P·M·S형 크기(cm). 예: 10호 F형 53×45.5cm, 30호 F형 90.9×72.7cm, 100호 F형 162.2×130.3cm.
+- [인룸 InRoom](https://gallerymeot.com/inroom/): 작가가 자기 작품을 실제 크기로 집·공간 사진 벽에 걸어 이미지로 저장해요. 컬렉터와 관람객에게 걸린 모습을 보여 주는 용도. 예시 공간 22곳, 컬렉터 집 사진도 기준을 잡아 쓸 수 있어요. 사진은 내 기기 안에서만 쓰여요.
+- [인룸 사용법](https://gallerymeot.com/inroom/guide/)
 - [작품 포장 파우치 만들기](https://gallerymeot.com/artwork-pouch/): 캔버스 작품 크기를 넣으면 포장용 속봉투·겉봉투를 만들 때 자를 크기가 나와요. 만드는 영상과 3D 보기.
 
 ## 정보
