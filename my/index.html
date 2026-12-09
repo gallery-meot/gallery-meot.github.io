@@ -40,7 +40,7 @@ label.r{cursor:pointer}
 .sw input:checked+span{background:var(--ink)}
 .sw input:checked+span:after{transform:translateX(18px)}
 .sw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
-.sw input:disabled+span{opacity:.5}
+.sw input:disabled+span{background:var(--meot-line,#e2e2dc)}.sw input:disabled+span::after{background:var(--meot-paper,#f4f4f0)}
 .drop{padding:4px 16px 18px;font-size:14px;line-height:1.6;border-top:1px dashed var(--line)}
 .drop p{margin:12px 0 0}
 .drop ul{margin:6px 0 0;padding-left:18px}
@@ -48,7 +48,7 @@ label.r{cursor:pointer}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}
 .chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
 .dx{margin-top:14px;width:100%;min-height:48px;border:1.5px solid var(--err);border-radius:var(--meot-radius,8px);background:#fff;color:var(--err);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
-.dx:disabled{opacity:.4;cursor:default}
+.dx:disabled{background:var(--meot-line,#e2e2dc);border-color:var(--meot-line,#e2e2dc);color:var(--meot-caption,#5d5d5a);cursor:default}
 .dx:not(:disabled){background:var(--err);color:#fff}
 .msg{margin:10px 0 0;font-size:14px;line-height:1.55}
 .msg.err{color:var(--err)}
