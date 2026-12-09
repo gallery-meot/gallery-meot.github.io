@@ -179,7 +179,7 @@ $('delYes').addEventListener('click',async()=>{
   let ok=false;try{const r=await fetch(SB+'/functions/v1/delete-account',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+s.access_token}});ok=r.ok;}catch(e){}
   if(ok){clear();location.replace('/?deleted='+Date.now());return;}
   $('delYes').disabled=!$('delOk').checked;$('msgDel').className='msg err';
-  $('msgDel').textContent='탈퇴하지 못했습니다. 다시 눌러 주십시오. 계속 안 되면 studiomeotofficial@gmail.com으로 알려 주십시오.';
+  $('msgDel').textContent='탈퇴하지 못했습니다. 다시 눌러 주십시오. 계속 안 되면 privacy@gallerymeot.com으로 알려 주십시오.';
 });
 
 (async()=>{
