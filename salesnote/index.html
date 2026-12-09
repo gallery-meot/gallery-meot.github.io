@@ -248,6 +248,8 @@ footer.credit p{margin-top:0}
 .row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .row-between .section-label{margin:0}
 @media print{nav.tabs,#fabBar,header .head-r{display:none}}
+button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{background:var(--meot-line,#e2e2dc);border-color:var(--meot-line,#e2e2dc);color:var(--muted);cursor:default}
+#acctNum.empty{font-size:16px;font-weight:400;letter-spacing:0;color:var(--muted,#5d5d5a);line-height:1.5}
 </style>
 <link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/salesnote/">
@@ -397,7 +399,7 @@ footer.credit p{margin-top:0}
     </div>
     <div class="row">
       <button type="button" class="btn" onclick="closeAcct()">닫기</button>
-      <button type="button" class="btn primary" onclick="copyAcct()">계좌번호 복사</button>
+      <button type="button" id="acctCopyBtn" class="btn primary" onclick="copyAcct()">계좌번호 복사</button>
     </div>
     <div id="copyMsg" role="status"></div>
   </div>
@@ -926,6 +928,8 @@ function saveAcct(){
 function openAcct(){
   document.getElementById('acctBank').textContent   = acct.bank || T('은행 이름 없음');
   document.getElementById('acctNum').textContent    = acct.num || T('재고 탭에서 계좌를 설정해 주십시오');
+  document.getElementById('acctNum').classList.toggle('empty', !acct.num);
+  document.getElementById('acctCopyBtn').disabled = !acct.num;
   document.getElementById('acctHolder').textContent = acct.holder ? T('예금주') + ' · ' + acct.holder : '';
   const qrWrap = document.getElementById('acctQrWrap');
   if(acct.qr){
