@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-QbGkv/zRYfFIvH8+lNXr1fFscnKxyOlRdt4FJ8PCTeY='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0FvYK8rNNXT6jC+4i/R9947FMrBtaLdvIQrk/6kDJNs='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>로그인/가입 · gallery MEOT</title>
@@ -155,7 +155,9 @@ async function syncUser(s){
   localStorage.setItem(NLKEY,md.newsletter?'1':'0');
   return {u,md};
 }
-$('agPv').addEventListener('change',()=>{$('send').disabled=$('gBtn').disabled=$('kBtn').disabled=$('nBtn').disabled=!$('agPv').checked;});
+/* 체크 상태에 맞춰 버튼 켜기. 브라우저가 뒤로 가기 등으로 체크를 되살려 둔 경우도 맞춤 */
+const agUpd=()=>{$('send').disabled=$('gBtn').disabled=$('kBtn').disabled=$('nBtn').disabled=!$('agPv').checked;};
+$('agPv').addEventListener('change',agUpd);agUpd();addEventListener('pageshow',agUpd);
 const social=(btn,provider,label)=>$(btn).addEventListener('click',async()=>{
   if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있어요.','err');return;}
   localStorage.setItem(PKEY,JSON.stringify({nl:$('agNl').checked,age_at:new Date().toISOString()}));
