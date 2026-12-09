@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iSOVR2Ec6nUEkrt1LFAF7q739tfmo6QjPEHC84qVR4E='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-nZ/11FPUvwUcJnw880hZURg4OmlMc/GZeO+8nMynrcs='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>로그인 · gallery MEOT</title>
@@ -226,7 +226,7 @@ function takeNext(){let n=null;try{n=JSON.parse(localStorage.getItem(NKEY));}cat
   if(ret&&ret.error){show('vOut');say($('msgOut'),ret.error,'err');return;}
   const s=await session();
   /* 방금 로그인했으면 동의를 저장한 뒤, 도구에서 왔으면 그 도구로, 아니면 첫 화면으로 */
-  if(s&&ret&&ret.ok){await syncUser(s);location.replace(takeNext()||'/');return;}
+  if(s&&ret&&ret.ok){await syncUser(s);location.replace(takeNext()||'/?login='+Date.now());return;}
   if(s)await renderIn(s);else show('vOut');
 })();
 })();
