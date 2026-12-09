@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-hqvFGmthB0oRdmOjzb6Mf0c7y1X/d1auND4Ut34LeSw='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-oZ/aIcJ55fne5NCY00eT+g6dEutKccmXAbGIvCtcFr8='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
-:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--faint:#8c8c88;--line:#e2e2dc;--line2:#cfcfc8;--accent:#151515;--soft:#ecebe6;--warn:#a04a2a;--guide:#2f6fd0;--ref:#d23a2a}
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--faint:var(--meot-stone,#8c8c88);--line:var(--meot-line,#e2e2dc);--line2:#cfcfc8;--accent:var(--meot-ink,#151515);--soft:#ecebe6;--warn:#a04a2a;--guide:var(--meot-ink,#151515);--ref:#d23a2a}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html,body{margin:0;height:100%}
 body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
@@ -25,7 +25,7 @@ button,input,select{font:inherit;color:inherit}
 .top{min-height:52px;display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
 .brand{font-weight:700;font-size:14px;letter-spacing:-.01em;margin-right:10px;display:flex;align-items:center;gap:8px;white-space:nowrap;color:inherit;text-decoration:none}
 .brand-mark{width:22px;height:22px;display:block;flex:none}
-.top .btn{padding:6px 10px;border-radius:6px;font-size:13px}
+.top .btn{padding:6px 10px;border-radius:var(--meot-radius,8px);font-size:13px}
 .btn.ghost{border-color:transparent;background:transparent}
 .btn.ghost:hover:not(:disabled){background:#ecebe6}
 .top .sub{color:var(--muted);font-size:13px}
@@ -69,10 +69,10 @@ canvas#cv{max-width:100%;max-height:100%;display:block;touch-action:none;border-
 .bgs span{display:block;font-size:11px;padding:4px 6px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0}
 .row label{color:var(--muted);font-size:13px}
-input[type=number]{width:76px;border:1px solid var(--line2);border-radius:6px;padding:5px 7px;background:#fff}
+input[type=number]{width:76px;border:1px solid var(--meot-stone,#8c8c88);border-radius:var(--meot-radius,8px);padding:5px 7px;background:#fff}
 input[type=range]{flex:1;min-width:120px}
-select{border:1px solid var(--line2);border-radius:6px;padding:5px 7px;background:#fff;max-width:100%}
-.note{font-size:12px;color:var(--faint);line-height:1.55;margin:6px 0 0}
+select{border:1px solid var(--meot-stone,#8c8c88);border-radius:var(--meot-radius,8px);padding:5px 7px;background:#fff;max-width:100%}
+.note{font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 0}
 .warn{font-size:12px;color:var(--warn);line-height:1.5;margin:6px 0 0}
 .steps{display:flex;gap:6px;flex-wrap:wrap}
 .calbox{background:#f8f8f5;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
@@ -112,6 +112,7 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
 /* 이미지 공유는 폰 화면에서만: 안드로이드 PC 모드·펼친 폴드에서 공유창이 깨져 보임 */
 @media(min-width:600px){#sendBtn{display:none}}
 </style>
+<link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/inroom/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "인룸 InRoom", "url": "https://gallerymeot.com/inroom/", "applicationCategory": "DesignApplication", "operatingSystem": "Web browser", "inLanguage": ["ko", "en"], "description": "작가가 자기 작품을 실제 크기로 집·공간 사진 벽에 걸어 이미지로 만들어, 컬렉터와 관람객에게 걸린 모습을 보여 주는 무료 도구.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://gallerymeot.com/#org"}}</script>
 </head>
@@ -386,7 +387,7 @@ function render(c,guides,lines){
   c.fillStyle='rgba(210,58,42,.95)';c.fillText(lb,16*k,S.cal.refY-6*k);}
   }
   if(!S.tool){const h=handleR(),x0=pl.cx-pl.w/2,y0=pl.cy-pl.h/2;
-    c.save();c.strokeStyle='rgba(47,111,208,.9)';c.lineWidth=1.5*cssPx();c.strokeRect(x0-3*k,y0-3*k,pl.w+6*k,pl.h+6*k);
+    c.save();const bx=[x0-3*k,y0-3*k,pl.w+6*k,pl.h+6*k];c.strokeStyle='#fff';c.lineWidth=4*cssPx();c.strokeRect(...bx);c.strokeStyle='#151515';c.lineWidth=1.5*cssPx();c.strokeRect(...bx);
     corners(pl).forEach(([hx,hy])=>{c.fillStyle='#fff';c.fillRect(hx-h/2,hy-h/2,h,h);c.strokeRect(hx-h/2,hy-h/2,h,h);});c.restore();}
   const ln=S.cal.line;
   if(ln){c.strokeStyle='#f2c200';c.lineWidth=lw*1.4;c.beginPath();c.moveTo(ln[0],ln[1]);c.lineTo(ln[2],ln[3]);c.stroke();

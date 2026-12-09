@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-822fPeXda6p9zRZFn2Afj8wS3YtpKDM4rn0smqNPqkU=' 'sha256-h5OD6qpox8bPaBs7Gn40VLyOgOm4Km9/WF17fwMDthY=' 'sha256-oej3Pe9n9sOfMlBuS6SjL/AsG2fXZ0G+ks9CIVrhkSk='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-822fPeXda6p9zRZFn2Afj8wS3YtpKDM4rn0smqNPqkU=' 'sha256-h5OD6qpox8bPaBs7Gn40VLyOgOm4Km9/WF17fwMDthY=' 'sha256-oej3Pe9n9sOfMlBuS6SjL/AsG2fXZ0G+ks9CIVrhkSk='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>캔버스 호수 크기표 (cm) | gallery MEOT</title>
 <meta name="description" content="캔버스 10호 크기는 53×45.5cm, 30호는 90.9×72.7cm, 50호는 116.8×91cm, 100호는 162.2×130.3cm. 0호부터 500호까지 F·P·M·S형 크기를 한 표로 보십시오.">
 <link rel="canonical" href="https://gallerymeot.com/canvas-size/">
@@ -18,7 +18,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
-:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--teal:#1f6f6b}
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--teal:var(--meot-ink,#151515)}
 *{box-sizing:border-box}
 body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7;word-break:keep-all}
 .wrap{max-width:760px;margin:0 auto;padding:20px 20px 64px}
@@ -27,7 +27,7 @@ body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);c
 .brand{font-weight:700;letter-spacing:-.01em}
 h1{font-size:30px;margin:40px 0 10px;letter-spacing:-.03em;line-height:1.3}
 h2{font-size:22px;margin:48px 0 6px;letter-spacing:-.02em;line-height:1.35}
-.lead{font-size:17px;color:#333;margin:0 0 8px}.hint{margin-bottom:16px}
+.lead{font-size:17px;color:var(--ink);margin:0 0 8px}.hint{margin-bottom:16px}
 p{margin:0 0 14px}
 .note{font-size:15px;color:var(--muted)}
 table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;font-variant-numeric:tabular-nums;font-size:15.5px;line-height:1.4}
@@ -37,17 +37,17 @@ thead th+th{border-radius:0} thead th:last-child{border-radius:0 14px 0 0} thead
 thead small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
 tbody tr:first-child>*{border-top:0}
 tbody td:nth-child(2){font-weight:600}
-.no{color:#85857f}
+.no{color:var(--muted)}
 td:has(button){padding:0}
-td button{width:100%;min-height:40px;padding:9px 6px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;font-variant-numeric:inherit;white-space:nowrap;cursor:pointer;border-radius:8px}
-td button:hover{background:#eef4f3} td button[aria-pressed=true]{background:var(--teal);color:#fff} td button:focus-visible,#back:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+td button{width:100%;min-height:44px;padding:9px 6px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;font-variant-numeric:inherit;white-space:nowrap;cursor:pointer;border-radius:8px}
+td button:hover{background:#eaeae4} td button[aria-pressed=true]{background:var(--teal);color:#fff} td button:focus-visible,#back:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
 tr{scroll-margin-top:45vh}
 #compare h2{padding-top:0}
 .c{cursor:pointer} .cmp .on rect{fill:var(--teal)}
 #back{display:inline-block;margin-top:6px;padding:10px 0;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none} #back[hidden]{display:none}
-tr:target>*{background:#eef4f3}
+tr:target>*{background:#eaeae4}
 .cmp svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
-.cmp rect,.shapes rect{fill:#eef4f3;stroke:var(--teal);stroke-width:1.2}
+.cmp rect,.shapes rect{fill:#eaeae4;stroke:var(--teal);stroke-width:1.2}
 .cmp text{font-weight:600;text-anchor:middle;fill:var(--ink)}
 .cmp .t{fill:var(--muted)} .fl{stroke:#b9b9b2;stroke-width:1.5}
 .shapes{list-style:none;margin:0 0 14px;padding:18px 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-align:center}
@@ -55,12 +55,13 @@ tr:target>*{background:#eef4f3}
 .shapes strong{display:block;font-size:15px;line-height:1.4} .shapes span{font-size:14px;color:var(--muted)}
 .end{text-align:center;margin:52px 0 0;padding:30px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
 .end p{font-size:17px}
-.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px;font-size:15px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:var(--meot-radius,8px);font-size:15px}
 .btn:hover{background:#000}
 footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} footer a{color:var(--muted)}
 @media (max-width:560px){.wrap{padding:16px 14px 56px}h1{font-size:26px;margin-top:30px}table{font-size:clamp(10.5px,3.2vw,15px);letter-spacing:-.02em}th,td{padding:9px 2px}td button{padding:9px 0}thead th{font-size:13px}thead small{font-size:11.5px}.shapes{gap:6px;padding:14px 8px}.shapes strong,.shapes span{font-size:13px}.cmp svg{padding:10px}}
 #faq .q{font-size:16px;margin:22px 0 4px}#faq .a{margin:0}
 </style>
+<link rel="stylesheet" href="/meot.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "캔버스 호수 크기표", "alternateName": "Korean canvas size chart", "url": "https://gallerymeot.com/canvas-size/", "description": "한국 캔버스 호수(0호~500호)별 F·P·M·S형 가로·세로 크기를 cm로 보여 주는 표.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://gallerymeot.com/#org"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "10호 캔버스는 몇 cm입니까?", "acceptedAnswer": {"@type": "Answer", "text": "F형(인물형)은 53×45.5cm입니다. P형은 53×40.9cm, M형은 53×33.4cm, S형은 45.5×45.5cm입니다."}}, {"@type": "Question", "name": "그냥 \"30호\"라고 하면 어떤 크기입니까?", "acceptedAnswer": {"@type": "Answer", "text": "보통 F형을 말합니다. 30호 F형은 90.9×72.7cm입니다."}}, {"@type": "Question", "name": "F·P·M·S는 무슨 뜻입니까?", "acceptedAnswer": {"@type": "Answer", "text": "F는 인물형, P는 풍경형, M은 해경형, S는 정방형입니다. F·P·M은 긴 변이 같고 뒤로 갈수록 더 길쭉해집니다. S는 정사각형입니다."}}, {"@type": "Question", "name": "100호는 얼마나 큽니까?", "acceptedAnswer": {"@type": "Answer", "text": "F형이 162.2×130.3cm입니다. 표에서 크기를 누르면 사람 옆에 건 모습을 볼 수 있습니다."}}, {"@type": "Question", "name": "표와 내 캔버스 크기가 조금 다릅니다.", "acceptedAnswer": {"@type": "Answer", "text": "만드는 곳마다 조금씩 다릅니다. 특히 S형은 차이가 큽니다. 액자를 맞출 때는 캔버스를 직접 재 보십시오."}}]}</script>
 </head>

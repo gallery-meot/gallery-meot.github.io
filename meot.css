@@ -1,0 +1,37 @@
+/* gallery MEOT 공통 규칙 — 디자인 기준 v1 (12/9)
+   모든 페이지가 이 값을 쓴다. 페이지 안 변수는 var(--meot-*, 기본값)으로 이어 둔다.
+   판매노트는 다시 만들 때 연결한다. */
+:root{
+  /* 색: 무채색만 */
+  --meot-paper:#f4f4f0;    /* 바탕 */
+  --meot-surface:#ffffff;  /* 시트·입력칸 안쪽·검정 버튼 글자 */
+  --meot-ink:#151515;      /* 글자, 주요 버튼 */
+  --meot-ink-hover:#333333;
+  --meot-caption:#5d5d5a;  /* 설명·보조 글자 */
+  --meot-stone:#8c8c88;    /* 선 전용: 입력칸 테두리 (글자 금지) */
+  --meot-line:#e2e2dc;     /* 아주 옅은 구분선 */
+  --meot-soft:#eaeae4;     /* 테두리 버튼 마우스 올림 */
+  --meot-danger:#b3261e;   /* 삭제·오류에만 */
+  /* 모양 */
+  --meot-radius:8px;       /* 버튼·입력칸 */
+  --meot-radius-sheet:14px;/* 아래 시트 위 모서리 */
+  --meot-control:48px;     /* 버튼·입력칸 높이 */
+  --meot-font:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+}
+
+/* 키보드로 이동할 때: 어디서나 검정 2px. 띄움은 기본 2px, 잘리는 자리(목록 줄 등)는 페이지가 정한다 */
+:focus-visible{outline:2px solid var(--meot-ink) !important}
+:where(:focus-visible){outline-offset:2px}
+
+/* 버튼 세 종류 (새로 만드는 화면에서 씀) */
+.meot-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:var(--meot-control);padding:0 20px;border:1px solid var(--meot-ink);border-radius:var(--meot-radius);background:var(--meot-ink);color:var(--meot-surface);font:600 16px/1.2 var(--meot-font);text-decoration:none;cursor:pointer}
+.meot-btn:hover:not(:disabled){background:var(--meot-ink-hover);border-color:var(--meot-ink-hover)}
+.meot-btn--line{background:transparent;color:var(--meot-ink);border-color:var(--meot-stone)}
+.meot-btn--line:hover:not(:disabled){background:var(--meot-soft);border-color:var(--meot-stone)}
+.meot-btn--danger{background:transparent;color:var(--meot-danger);border-color:var(--meot-danger)}
+.meot-btn:disabled{background:var(--meot-line);border-color:var(--meot-line);color:var(--meot-caption);cursor:default}
+.meot-link{color:var(--meot-ink);text-decoration:underline;text-underline-offset:3px}
+
+/* 입력칸 */
+.meot-field{min-height:var(--meot-control);padding:0 12px;border:1px solid var(--meot-stone);border-radius:var(--meot-radius);background:var(--meot-surface);color:var(--meot-ink);font:16px var(--meot-font)}
+.meot-field[aria-invalid="true"]{border-color:var(--meot-danger)}

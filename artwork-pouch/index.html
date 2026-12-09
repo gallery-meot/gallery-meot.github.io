@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-tTlnIMcyFm18moNtCBsS7tqRQwksczzE05K3iCGFzjo='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-tTlnIMcyFm18moNtCBsS7tqRQwksczzE05K3iCGFzjo='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>작품 포장 파우치 만들기 (캔버스 크기별 자르는 크기) | gallery MEOT</title>
 <meta name="description" content="캔버스 크기를 넣으면 작품 포장에 쓸 발포지를 자를 크기가 나옵니다. 만드는 방법은 영상과 3D로 봅니다. 누구나 쉽게, 무료.">
 <link rel="canonical" href="https://gallerymeot.com/artwork-pouch/">
@@ -30,19 +30,19 @@ h1{font-size:32px;line-height:1.3;margin:28px 0 0;letter-spacing:-.03em}
 .brand{font-weight:700;font-size:15px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
 .lead{color:var(--sub);margin:8px 0 0;font-size:16px}
 .sp{flex:1}
-.btn{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:6px 18px;cursor:pointer;white-space:nowrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:var(--meot-radius,8px);min-height:44px;padding:6px 18px;cursor:pointer;white-space:nowrap}
 .btn:hover{border-color:#bdb8ae}
 .btn.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
 .btn.sm{padding:3px 9px;font-size:13px}
 h2{font-size:22px;letter-spacing:-.02em;margin:48px 0 12px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.chips button{border:1px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:5px 15px;cursor:pointer;font-size:15px}
+.chips button{border:1px solid var(--line);background:#fff;border-radius:var(--meot-radius,8px);min-height:44px;padding:5px 15px;cursor:pointer;font-size:15px}
 .chips button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
 .row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
 .f{display:flex;flex-direction:column;gap:3px}
 .f>span{font-size:14px;color:var(--sub)}
-.f input,.f select{border:1px solid #cfcac0;border-radius:10px;min-height:44px;padding:7px 10px;background:#fff;width:96px}
+.f input,.f select{border:1px solid var(--meot-stone,#8c8c88);border-radius:var(--meot-radius,8px);min-height:44px;padding:7px 10px;background:#fff;width:96px}
 .f select{width:190px}
 .f.wide input{width:180px}
 .hint{font-size:14px;color:var(--sub);margin:10px 0 0}
@@ -79,11 +79,11 @@ footer{font-size:14px;color:var(--sub);text-align:center;padding:16px 16px 40px}
 footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
 :is(a,button,input,select,summary):focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .mat{display:flex;gap:16px;align-items:center;margin:0 0 18px}.mat img{width:120px;border-radius:12px;flex:none}.mat b{font-size:16px}.mat ul{list-style:none;margin:2px 0 0;padding:0;font-size:15px;color:var(--sub)}
-.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;margin-top:8px;background:#e5e4de;margin-bottom:12px}
-.tabs button{min-height:44px;min-width:104px;border:0;border-radius:999px;background:none;font-weight:700;color:var(--sub);cursor:pointer}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:var(--meot-radius,8px);margin-top:8px;background:#e5e4de;margin-bottom:12px}
+.tabs button{min-height:44px;min-width:104px;border:0;border-radius:6px;background:none;font-weight:700;color:var(--sub);cursor:pointer}.tabs [aria-pressed=true]{background:var(--ink);color:#fff}
 .film{border-radius:14px;overflow:hidden;background:#b0a89c;aspect-ratio:1;max-height:min(76vh,640px);margin:0 auto}.film video{display:block;width:100%;height:100%;object-fit:contain;cursor:pointer}
 .say{margin:14px 0 8px;min-height:50px}.say b{display:block;font-size:18px}
-.bar{display:flex;align-items:center;gap:14px}.play{flex:none;min-width:88px;min-height:46px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
+.bar{display:flex;align-items:center;gap:14px}.play{flex:none;min-width:88px;min-height:46px;border:0;border-radius:var(--meot-radius,8px);background:var(--ink);color:#fff;font-weight:700;cursor:pointer}
 .rng{flex:1;min-width:0;height:44px;margin:0;accent-color:var(--ink);cursor:pointer}
 .cuts{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}.cuts li{margin:0}
 .cuts button{display:block;width:100%;padding:0;border:0;background:none;font-size:13.5px;font-weight:600;color:var(--sub);cursor:pointer}
@@ -105,6 +105,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
  main{padding:0}h2{border:none;margin-top:10px}
 }
 </style>
+<link rel="stylesheet" href="/meot.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "작품 포장 파우치 만들기", "alternateName": "DIY artwork pouch", "url": "https://gallerymeot.com/artwork-pouch/", "description": "캔버스 작품 크기를 넣으면 포장용 속봉투·겉봉투를 만들 때 자를 크기를 알려 주는 무료 도구. 만드는 영상과 3D 보기.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://gallerymeot.com/#org"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "어떤 재료가 필요합니까?", "acceptedAnswer": {"@type": "Answer", "text": "속봉투는 흰 발포지 2mm, 겉봉투는 은박 발포지 3mm입니다. 덕트 테이프 5cm, 새 칼날 커터, 쇠자, 줄자, 커팅 매트가 있으면 됩니다."}}, {"@type": "Question", "name": "두께를 모르면 어떻게 합니까?", "acceptedAnswer": {"@type": "Answer", "text": "비워 둬도 됩니다. 잴 때는 가장 튀어나온 곳을 잽니다."}}, {"@type": "Question", "name": "만들어 보니 헐렁하거나 빡빡합니다.", "acceptedAnswer": {"@type": "Answer", "text": "헐렁하면 다음 겉봉투는 가로를 2cm 줄이고, 빡빡하면 2cm 늘립니다. 처음에는 하나만 만들어 작품을 넣어 보십시오."}}, {"@type": "Question", "name": "가로로 긴 작품은 어떻게 넣습니까?", "acceptedAnswer": {"@type": "Answer", "text": "긴 쪽을 세워서 넣습니다. 크기도 그렇게 넣으면 됩니다."}}, {"@type": "Question", "name": "물감이 덜 마른 작품도 넣어도 됩니까?", "acceptedAnswer": {"@type": "Answer", "text": "아니요. 발포지가 그림에 바로 닿습니다. 끈적이면 넣지 말고, 더운 차 안에 두지 마십시오."}}, {"@type": "Question", "name": "여러 작품 크기를 한 번에 볼 수 있습니까?", "acceptedAnswer": {"@type": "Answer", "text": "네. \"자를 크기 모아 보기\"에 담아 목록으로 인쇄합니다. 목록은 내 기기에만 저장됩니다."}}]}</script>
 </head>

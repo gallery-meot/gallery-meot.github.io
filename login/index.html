@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sfh+Vy1bvNldUYa6B/7bEHMZnP3t3sQxF5Rh5DE3Jwk='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sfh+Vy1bvNldUYa6B/7bEHMZnP3t3sQxF5Rh5DE3Jwk='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>로그인/가입 · gallery MEOT</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
-:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--err:#b3261e;--ok:#1e6b3a}
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--err:var(--meot-danger,#b3261e);--ok:var(--meot-ink,#151515)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:440px;margin:0 auto;padding:24px 20px 48px}
@@ -18,17 +18,17 @@ header a{display:inline-block}header img{height:36px;display:block}
 h1{font-size:22px;margin:0 0 8px;letter-spacing:-.02em}
 .lead{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.6}
 label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
-input[type=email]{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;background:#fff;color:var(--ink)}
+input[type=email]{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--meot-stone,#8c8c88);border-radius:var(--meot-radius,8px);font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 input[type=email]:focus{outline:2px solid var(--ink);outline-offset:1px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.55;cursor:pointer}
 .chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
 .chk small{display:block;color:var(--muted);font-size:13px}
 .chk a{color:var(--ink);font-weight:600}
-button.p{width:100%;min-height:50px;margin-top:22px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
-button.p:disabled{opacity:.45;cursor:default}
-button.s{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
+button.p{width:100%;min-height:50px;margin-top:22px;border:0;border-radius:var(--meot-radius,8px);background:var(--ink);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+button.p:disabled{background:var(--line);color:var(--muted);cursor:default}
+button.s{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:var(--meot-radius,8px);background:#fff;font:inherit;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
 a.s{display:inline-flex;align-items:center;text-decoration:none;color:var(--ink)}
-button.g{width:100%;min-height:50px;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:10px;background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
+button.g{width:100%;min-height:50px;margin-top:20px;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);border-radius:var(--meot-radius,8px);background:#fff;font:inherit;font-size:16px;font-weight:700;color:var(--ink);cursor:pointer}
 button.g:disabled{opacity:.45;cursor:default}
 button.g svg{width:18px;height:18px}
 button.k{margin-top:10px;background:#FEE500;border-color:#FEE500;color:rgba(0,0,0,.85)}
@@ -41,6 +41,7 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
 .note{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6}
 .note a{color:var(--muted)}
 </style>
+<link rel="stylesheet" href="/meot.css">
 </head>
 <body>
 <div class="wrap">

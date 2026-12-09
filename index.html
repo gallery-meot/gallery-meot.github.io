@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Av/h7ILfcXy32W+sYuGok4OhjjBoLkrxjHYDCzswna0=' 'sha256-R+D4eD0JCZoS51mXo2GppLj3/Rbz3xGijDtpKIX0Des='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Av/h7ILfcXy32W+sYuGok4OhjjBoLkrxjHYDCzswna0=' 'sha256-R+D4eD0JCZoS51mXo2GppLj3/Rbz3xGijDtpKIX0Des='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품 포장 파우치 만들기. 누구나 쉽게, 무료.">
 <meta name="google-site-verification" content="Aiz0EnbJ-t_bwIW7QYTTiAnm6Lm2X1xIW0nGNPqvGZo">
@@ -12,13 +12,13 @@
 <meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT | 작가를 위한 도구"><meta property="og:description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품 포장 파우치 만들기. 누구나 쉽게, 무료."><meta property="og:url" content="https://gallerymeot.com/"><meta property="og:image" content="https://gallerymeot.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
-:root{--bg:#f4f4f0;--panel:#ffffff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--accent:#151515;--navy:#151515}
+:root{--bg:var(--meot-paper,#f4f4f0);--panel:var(--meot-surface,#fff);--ink:var(--meot-ink,#151515);--muted:var(--meot-caption,#5d5d5a);--line:var(--meot-line,#e2e2dc);--accent:var(--meot-ink,#151515);--navy:var(--meot-ink,#151515)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:880px;margin:0 auto;padding:24px 24px 40px}
 header{display:flex;align-items:center;justify-content:space-between}
 header img{height:40px;display:block}
-.lang{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:0 16px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.lang{min-height:44px;min-width:44px;border:1px solid var(--line);background:var(--panel);border-radius:var(--meot-radius,8px);padding:0 16px;font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
 .intro{margin:56px 0 40px}
 .intro h1{font-size:32px;line-height:1.3;margin:0 0 10px;letter-spacing:-.02em;color:var(--navy)}
 .intro p{margin:0;color:var(--ink);font-size:16px;line-height:1.6}
@@ -37,12 +37,12 @@ header img{height:40px;display:block}
 .card .go{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;font-size:14px}
 .card.has-links{position:relative}
 .card .links{display:flex;align-items:center;gap:8px;margin-top:10px}
-.card .links a{text-decoration:none;font-weight:700;font-size:14px;min-height:36px;display:inline-flex;align-items:center}
+.card .links a{text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 .card .links .go{margin-top:0}
-.card .links .go{padding:0 14px;border:1px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff}
+.card .links .go{padding:0 14px;border:1px solid var(--ink);border-radius:var(--meot-radius,8px);background:var(--ink);color:#fff}
 .card .links .go:hover{background:#333}
 .card .links .go::after{content:"";position:absolute;inset:0;border-radius:14px}
-.card .links .help{position:relative;z-index:1;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);background:var(--panel)}
+.card .links .help{position:relative;z-index:1;padding:0 14px;border:1px solid var(--line);border-radius:var(--meot-radius,8px);color:var(--ink);background:var(--panel)}
 .card .links .help:hover{border-color:var(--ink)}
 .card .links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .nl{margin-top:40px;padding:16px;border:1px solid var(--line);border-radius:12px;font-size:15px}.nl p{margin:0}.nl .nl-b{display:flex;gap:8px;margin-top:12px}.nl button{font:inherit;font-size:14px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:inherit;cursor:pointer}.nl button.y{background:#151515;color:#fff;border-color:#151515}.nl .m{margin-top:8px;font-size:13px;color:var(--muted)}
@@ -51,7 +51,7 @@ footer .row{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--accent);font-weight:600;text-decoration:none}
 footer a:first-child{padding-left:0}
 footer a:hover{text-decoration:underline}
-footer .sep{color:#b5b0a6}
+footer .sep{color:var(--muted)}
 footer .kofi{font-size:13px}
 footer .pv{margin:0;font-size:13px;line-height:1.6;color:var(--muted);max-width:640px}
 footer .ft-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px 32px}
@@ -101,6 +101,7 @@ header a.home{display:inline-flex}
   .soon-img .badge{left:6px;padding:3px 7px;font-size:11px}
 }
 </style>
+<link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://gallerymeot.com/#org", "name": "gallery MEOT", "alternateName": "갤러리 멋", "url": "https://gallerymeot.com/", "logo": "https://gallerymeot.com/apple-touch-icon.png", "email": "hello@gallerymeot.com", "sameAs": ["https://www.instagram.com/gallerymeot/", "https://www.threads.com/@gallerymeot", "https://x.com/galleryMEOT", "https://ko-fi.com/gallerymeot"]}, {"@type": "WebSite", "@id": "https://gallerymeot.com/#site", "name": "gallery MEOT", "alternateName": "갤러리 멋", "url": "https://gallerymeot.com/", "inLanguage": "ko", "publisher": {"@id": "https://gallerymeot.com/#org"}}]}</script>
 </head>

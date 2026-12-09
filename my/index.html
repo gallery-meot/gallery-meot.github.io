@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H6LBIzmB1Bz/aejVgz4XVxLlIxAuTo2/H8VLM/G8fpg='; style-src 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H6LBIzmB1Bz/aejVgz4XVxLlIxAuTo2/H8VLM/G8fpg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>내 페이지 · gallery MEOT</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
 <style>
-:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc;--err:#b3261e;--ok:#1e6b3a}
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--err:var(--meot-danger,#b3261e);--ok:var(--meot-ink,#151515)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 .wrap{max-width:440px;margin:0 auto;padding:24px 20px 48px}
@@ -35,7 +35,7 @@ label.r{cursor:pointer}
 .sw{position:relative;flex:none;width:44px;height:26px;margin-left:auto}
 .saved:not([hidden])+.sw{margin-left:0}
 .sw input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-.sw span{position:absolute;inset:0;border-radius:13px;background:#c9c9c3;transition:background .15s}
+.sw span{position:absolute;inset:0;border-radius:13px;background:var(--meot-stone,#8c8c88);transition:background .15s}
 .sw span:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .15s}
 .sw input:checked+span{background:var(--ink)}
 .sw input:checked+span:after{transform:translateX(18px)}
@@ -47,7 +47,7 @@ label.r{cursor:pointer}
 .drop .sub{color:var(--muted);font-size:13px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;cursor:pointer}
 .chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
-.dx{margin-top:14px;width:100%;min-height:48px;border:1.5px solid var(--err);border-radius:10px;background:#fff;color:var(--err);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.dx{margin-top:14px;width:100%;min-height:48px;border:1.5px solid var(--err);border-radius:var(--meot-radius,8px);background:#fff;color:var(--err);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 .dx:disabled{opacity:.4;cursor:default}
 .dx:not(:disabled){background:var(--err);color:#fff}
 .msg{margin:10px 0 0;font-size:14px;line-height:1.55}
@@ -56,6 +56,7 @@ label.r{cursor:pointer}
 .note a{color:var(--muted)}
 .load{margin-top:40px;color:var(--muted);font-size:14px}
 </style>
+<link rel="stylesheet" href="/meot.css">
 </head>
 <body>
 <div class="wrap">
