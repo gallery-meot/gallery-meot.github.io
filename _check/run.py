@@ -60,8 +60,7 @@ def main():
         base = f'http://127.0.0.1:{PORT}/'
     env = dict(os.environ, CHECK_BASE=base, CHECK_ENGINE=engine, PYTHONIOENCODING='utf-8')
     todo = [c for c in CHECKS if not words or any(w in c[0] or w in c[1] for w in words)]
-    print(f'검사 {len(todo)}개 · {base} · {engine}
-')
+    print(f'검사 {len(todo)}개 · {base} · {engine}\n')
     results = []
     for name, f, _ in todo:
         t = time.time()
