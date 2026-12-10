@@ -343,8 +343,8 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
   <label class="f"><span data-en="Qty">수량</span><input id="qty" type="number" min="1" step="1" value="1"></label>
   <button class="btn pri" id="addBtn"></button><span class="small" id="addMsg" role="status"></span>
 </div>
-<table>
- <thead><tr><th data-en="Work">작품</th><th class="n" data-en="Size (H×W)">크기 (세로×가로)</th><th class="n" data-en="Depth">두께</th><th class="n" data-en="Qty">수량</th><th class="n" data-en="Inner">속봉투</th><th class="n" data-en="Outer">겉봉투</th><th class="noprint"></th></tr></thead>
+<table tabindex="0" aria-label="작품 목록">
+ <thead><tr><th data-en="Work">작품</th><th class="n" data-en="Size (H×W)">크기 (세로×가로)</th><th class="n" data-en="Depth">두께</th><th class="n" data-en="Qty">수량</th><th class="n" data-en="Inner">속봉투</th><th class="n" data-en="Outer">겉봉투</th><th class="noprint"><span class="meot-sr" data-en="Remove">지우기</span></th></tr></thead>
  <tbody id="list"></tbody>
 </table>
 <p class="tot" id="tot"></p>
@@ -354,7 +354,6 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 </div>
 <p class="small noprint" data-en="The list is saved only on this device.">목록은 내 기기에만 저장됩니다.</p>
 </section>
-</main>
 <section id="faqSec">
 <h2 data-en="Questions">자주 묻는 질문</h2>
 <details><summary data-en="What materials do I need?">어떤 재료가 필요합니까?</summary><p data-en="White foam 2 mm for the inner sleeve and foil-faced foam 3 mm for the outer pouch. Plus 5 cm duct tape, a sharp cutter, a steel ruler, a tape measure and a cutting mat.">속봉투는 흰 발포지 2mm, 겉봉투는 은박 발포지 3mm입니다. 덕트 테이프 5cm, 새 칼날 커터, 쇠자, 줄자, 커팅 매트가 있으면 됩니다.</p></details>
@@ -365,6 +364,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <details><summary data-en="Can I see sizes for several works at once?">여러 작품 크기를 한 번에 볼 수 있습니까?</summary><p data-en="Yes. Add them to &quot;My cutting list&quot; and print it. The list is saved only on this device.">네. &quot;자를 크기 모아 보기&quot;에 담아 목록으로 인쇄합니다. 목록은 내 기기에만 저장됩니다.</p></details>
 </section>
 
+</main>
 <footer><a href="/" data-en="All tools">도구 모두 보기</a>·<a href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer" data-en="☕ Buy me a coffee">☕ 커피 한 잔으로 응원하기</a><br>made by gallery MEOT</footer>
 
 <script>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g2+EMweaBsrJAoiGm2Mrwnq0PnohZnv/bG5/uRqbMEg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ddOvsioAq1yce+ID6QfLVosek/tlhOi8UXnpgJe3oDU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -297,6 +297,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 </nav>
 
 <main>
+<h1 class="meot-sr" id="snH1">판매노트</h1>
 
 <!-- ============ 판매 ============ -->
 <section id="tab-pos" class="tab on">
@@ -687,6 +688,7 @@ const PAGE_TEXT = [];
 })();
 function applyLang(){
   document.documentElement.lang = EN ? 'en' : 'ko';
+  document.getElementById('snH1').textContent = EN ? 'Sales Note' : '판매노트';
   document.title = EN ? 'Art Fair Booth Sales Log — Sales Note | gallery MEOT' : '아트페어 부스 판매 기록 — 판매노트 | gallery MEOT';
   PAGE_TEXT.forEach(f=>f());
   document.getElementById('pmPrice').step = EN ? '1' : '1000';

@@ -75,3 +75,5 @@ input[type="range"].meot-range::-moz-range-thumb{width:16px;height:16px;border-r
 
 /* 크기 숫자: 자릿수 폭 같게, 사이 × 와 이름표는 작게 */
 .meot-size{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글자 */
+.meot-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
