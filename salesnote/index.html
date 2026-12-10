@@ -50,19 +50,8 @@ header{position:sticky;top:0;z-index:50;justify-content:space-between}
 @media (max-width:400px){#todayTotal{margin-right:2px}.head-r .meot-hbtn{padding:0 6px}}
 
 /* ---------- 탭: 폰은 아래, 넓은 화면은 위 ---------- */
-nav.tabs{
-  position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;
-  height:calc(var(--tabh) + var(--safe));padding-bottom:var(--safe);
-  background:var(--panel);border-top:1px solid var(--line);
-}
-nav.tabs button{
-  flex:1;border:0;background:none;cursor:pointer;position:relative;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-  font-size:12px;color:var(--muted);
-}
-nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-nav.tabs button.on{color:var(--ink);font-weight:700}
-nav.tabs button.on::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;background:var(--ink)}
+/* 아래 탭 모양은 공통 .meot-btabs. 여기선 자리·높이와 PC 모양만 */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;height:calc(var(--tabh) + var(--safe));padding-bottom:var(--safe)}
 @media (min-width:768px){
   body{padding-bottom:110px}
   nav.tabs{position:static;height:auto;padding:0 16px;max-width:760px;margin:0 auto;background:none;border:0;border-bottom:1px solid var(--line);justify-content:flex-start;gap:8px}
@@ -214,18 +203,16 @@ body.nofab{padding-bottom:calc(var(--tabh) + 16px + var(--safe))}
 @media (min-width:768px){body.nofab{padding-bottom:40px}}
 
 /* ---------- 띄우는 창 ---------- */
-.overlay{
-  position:fixed;inset:0;background:rgba(21,21,21,.45);z-index:100;
-  display:none;align-items:flex-end;justify-content:center;
-}
+/* 뒤 어둡게·창 모서리는 공통 .meot-scrim·.meot-sheet */
+.overlay{z-index:100;display:none;align-items:flex-end;justify-content:center}
 .overlay.on{display:flex}
 .info-card,.modal{
-  background:var(--panel);width:100%;max-width:480px;border-radius:14px 14px 0 0;
+  width:100%;max-width:480px;
   padding:24px 20px calc(20px + var(--safe));max-height:92vh;max-height:calc(100dvh - 24px);overflow-y:auto;position:relative;
 }
 @media (min-width:768px){
   .overlay{align-items:center;padding:24px}
-  .info-card,.modal{border-radius:14px;padding:28px 24px 24px}
+  .info-card,.modal{padding:28px 24px 24px}
 }
 .info-card{text-align:center}
 .info-card .tag{font-size:14px;color:var(--muted);margin-bottom:12px}
@@ -283,7 +270,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
   <div class="head-r"><div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div><button type="button" class="meot-hbtn" data-click="openSet">설정</button><a class="meot-hbtn" href="guide/">사용법</a><button type="button" class="meot-hbtn" id="langBtn" data-click="toggleLang">EN</button></div>
 </header>
 
-<nav class="tabs" aria-label="화면 고르기">
+<nav class="tabs meot-btabs" aria-label="화면 고르기">
   <button type="button" id="tabBtn-pos" class="on" data-click="showTab|pos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.6a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20.3 7H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span>판매</span></button>
   <button type="button" id="tabBtn-inv" data-click="showTab|inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>재고</span></button>
   <button type="button" id="tabBtn-log" data-click="showTab|log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>기록</span></button>
@@ -367,8 +354,8 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 </div>
 
 <!-- 계좌 보여 주기 -->
-<div class="overlay" id="acctOverlay" data-backdrop="closeAcct">
-  <div id="acctCard" class="info-card" role="dialog" aria-modal="true" aria-label="계좌 정보">
+<div class="overlay meot-scrim" id="acctOverlay" data-backdrop="closeAcct">
+  <div id="acctCard" class="info-card meot-sheet" role="dialog" aria-modal="true" aria-label="계좌 정보">
     <div class="tag">계좌이체</div>
     <div class="payamt" id="acctPayAmt"><small>결제 금액</small><span id="acctPayAmtV"></span></div>
     <div class="bank" id="acctBank">-</div>
@@ -397,8 +384,8 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 </div>
 
 <!-- 선주문 받기 QR -->
-<div class="overlay" id="surveyOverlay" data-backdrop="closeSurvey">
-  <div id="surveyCard" class="info-card" role="dialog" aria-modal="true" aria-label="선주문 받기 QR">
+<div class="overlay meot-scrim" id="surveyOverlay" data-backdrop="closeSurvey">
+  <div id="surveyCard" class="info-card meot-sheet" role="dialog" aria-modal="true" aria-label="선주문 받기 QR">
     <div class="tag">선주문 받기 QR</div>
     <div class="holder mt8" id="surveyEmptyMsg" style="display:none">설정에서 QR 이미지를 넣어 주십시오</div>
     <div class="qr-wrap" id="surveyQrWrap" style="display:none">
@@ -411,8 +398,8 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 </div>
 
 <!-- 설정: 계좌·QR·백업 -->
-<div class="overlay" id="setOverlay" data-backdrop="closeSet">
-  <div class="modal set-sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+<div class="overlay meot-scrim" id="setOverlay" data-backdrop="closeSet">
+  <div class="modal set-sheet meot-sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <div class="set-h"><h3 id="setTitle">설정</h3><button type="button" class="btn btn-sm" data-click="closeSet">닫기</button></div>
   <div class="set-sec">
     <h3 class="set-t">계좌</h3>
@@ -467,8 +454,8 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 </div>
 
 <!-- 상품 추가/수정 -->
-<div class="overlay" id="prodOverlay" data-backdrop="closeProductModal">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle">
+<div class="overlay meot-scrim" id="prodOverlay" data-backdrop="closeProductModal">
+  <div class="modal meot-sheet" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle">
     <h3 id="prodModalTitle">상품 추가</h3>
     <label class="f" for="pmName">상품명</label>
     <input id="pmName" placeholder="예: 아크릴 키링">
@@ -497,8 +484,8 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 </div>
 
 <!-- 한 번 더 확인 -->
-<div class="overlay" id="confirmOverlay">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+<div class="overlay meot-scrim" id="confirmOverlay">
+  <div class="modal meot-sheet" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
     <h3 id="confirmTitle"></h3>
     <p id="confirmBody"></p>
     <div class="m-actions">
