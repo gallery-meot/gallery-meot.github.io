@@ -17,7 +17,15 @@
   --meot-radius-sheet:14px;/* 아래 시트 위 모서리 */
   --meot-control:48px;     /* 버튼·입력칸 높이 */
   --meot-font:'Pretendard','Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;
+  /* 글자 크기 (기준 v1.1 §3). 새 화면은 이 값을 쓴다. 가장 작은 글자 12px */
+  --meot-fs-display:28px;  /* 큰 제목 (폰 24) · 1.3 · 700 */
+  --meot-fs-title:20px;    /* 제목 · 1.4 · 700 */
+  --meot-fs-sub:17px;      /* 소제목 · 1.4 · 700 */
+  --meot-fs-body:16px;     /* 본문 · 1.6 · 400 */
+  --meot-fs-aux:14px;      /* 보조 · 1.5 · caption */
+  --meot-fs-small:12px;    /* 작은 (탭 이름·바닥글) · 1.4 */
 }
+@media (max-width:767px){:root{--meot-fs-display:24px}}
 
 /* 키보드로 이동할 때: 어디서나 검정 2px. 띄움은 기본 2px, 잘리는 자리(목록 줄 등)는 페이지가 정한다 */
 :focus-visible{outline:2px solid var(--meot-ink) !important}
@@ -77,3 +85,13 @@ input[type="range"].meot-range::-moz-range-thumb{width:16px;height:16px;border-r
 .meot-size{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 화면에는 안 보이고 화면 읽기 프로그램만 읽는 글자 */
 .meot-sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* 알림 띠: 검정 한 줄, 짧게. 자리(위·아래)와 나타나기는 페이지가 정한다. 되돌리기 같은 단추는 밑줄 글자 */
+.meot-toast{width:max-content;background:var(--meot-ink);color:var(--meot-surface);font:600 14px/1.45 var(--meot-font);border-radius:var(--meot-radius);padding:12px 18px;max-width:calc(100vw - 32px);text-align:center;word-break:keep-all}
+.meot-toast button{min-height:44px;padding:0 12px;border:0;background:none;color:var(--meot-surface);font:700 14px/1 var(--meot-font);text-decoration:underline;text-underline-offset:3px;cursor:pointer;white-space:nowrap}
+/* 고르기: 붙은 버튼 묶음(.meot-seg)과 낱개 칩(.meot-chip). 고른 것 = 흰 바탕 + 안쪽 2px 검정 + 굵게(채움 금지).
+   크기(높이·여백·글자)는 페이지가 정한다 — 빽빽한 편집 화면은 작게 */
+.meot-seg{display:inline-flex;border:1px solid var(--meot-stone);border-radius:var(--meot-radius);overflow:hidden;background:var(--meot-surface)}
+.meot-seg>button{border:0;border-right:1px solid var(--meot-line);background:transparent;color:var(--meot-ink);cursor:pointer}
+.meot-seg>button:last-child{border-right:0}
+.meot-chip{min-height:44px;padding:0 14px;border:1px solid var(--meot-stone);border-radius:var(--meot-radius);background:var(--meot-surface);color:var(--meot-ink);font:400 15px/1 var(--meot-font);cursor:pointer}
+:is(.meot-seg>button,.meot-chip):is([aria-pressed="true"],.on,.active){background:var(--meot-surface);color:var(--meot-ink);box-shadow:inset 0 0 0 2px var(--meot-ink);font-weight:700}

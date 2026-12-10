@@ -263,14 +263,12 @@ body.nofab{padding-bottom:calc(var(--tabh) + 16px + var(--safe))}
 #toast{
   position:fixed;left:50%;transform:translateX(-50%);z-index:200;
   bottom:calc(var(--tabh) + var(--safe) + 80px);
-  background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:var(--r);
-  padding:12px 18px;display:none;max-width:calc(100vw - 32px);text-align:center;
+  display:none;
 }
 @media (min-width:768px){#toast{bottom:84px}body.nofab #toast{bottom:24px}}
 body.nofab #toast{bottom:calc(var(--tabh) + var(--safe) + 12px)}
 #toast.act{display:none;align-items:center;gap:12px;padding:4px 6px 4px 18px;width:max-content}
 #toast.act.show{display:flex}
-#toast .tb{min-height:44px;padding:0 12px;border:0;border-radius:6px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
 #toast.show{display:block}
 .mt8{margin-top:8px}.mt14{margin-top:14px}
 .row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -515,7 +513,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
   </div>
 </div>
 
-<div id="toast" role="status"></div>
+<div id="toast" class="meot-toast" role="status"></div>
 
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
