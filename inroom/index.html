@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-c9ifpKszuwlOTbhsJ+ZgFtkx1JzwjTth4fzMZre+zmg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-SC9FSbdxSspzLOrM52XzjWBi5FiHU+vVkjdlf6oDlxQ='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -322,7 +322,7 @@ async function useRoom(r){
   S.pl.dx=0;S.tool=null;$('#calSec').hidden=true;syncUI();draw();
 }
 function usePhoto(img){
-  S.room=null;S.bg=img;S.bw=img.naturalWidth;S.bh=img.naturalHeight;
+  ++roomReq;S.room=null;S.bg=img;S.bw=img.naturalWidth;S.bh=img.naturalHeight;
   const w=S.bw,h=S.bh;
   S.cal={ppc:w/400,refY:h*.82,refH:0,wall:[w*.1,h*.08,w*.8,h*.62],cx:null,line:null,ok:false,refSet:false,scaleSet:false};
   S.pl.mode='center';S.pl.ctr=145;S.pl.dx=0;
@@ -500,15 +500,21 @@ $$('.sec[data-sec]').forEach(el=>el.querySelector('.sh').onclick=()=>setSec(el.d
   fillHosu();
 })();
 
-function loadImage(file){return new Promise((res,rej)=>{if(!file||!/^image\//.test(file.type))return rej(new Error('type'));const u=URL.createObjectURL(file);const im=new Image();im.onload=()=>res(im);im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('load'));};im.src=u;});}
+/* 사진 열기: 다 읽으면 임시 주소를 바로 풀고, 긴 변이 max보다 크면 줄인 사본을 씀(화면이 버벅이지 않게) */
+function loadImage(file,max){return new Promise((res,rej)=>{if(!file||!/^image\//.test(file.type))return rej(new Error('type'));const u=URL.createObjectURL(file);const im=new Image();
+  im.onload=()=>{URL.revokeObjectURL(u);const w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,max/Math.max(w,h));
+    if(k>=1)return res(im);
+    const c=document.createElement('canvas');c.width=Math.round(w*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    c.naturalWidth=c.width;c.naturalHeight=c.height;res(c);};
+  im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('load'));};im.src=u;});}
 async function setArt(file){
-  try{const im=await loadImage(file);S.art.img=im;
+  try{const im=await loadImage(file,3000);S.art.img=im;
     if($('#lock').checked){const r=im.naturalWidth/im.naturalHeight;
       // 긴 변 길이는 그대로 두고 사진 비율에 맞춤
       const L=Math.max(S.art.w,S.art.h);if(r>=1){S.art.w=L;S.art.h=L/r;}else{S.art.h=L;S.art.w=L*r;}}
     syncUI();draw();}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}
 }
-async function setRoom(file){try{usePhoto(await loadImage(file));}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}}
+async function setRoom(file){try{usePhoto(await loadImage(file,4000));}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}}
 $('#artBtn').onclick=()=>$('#artFile').click();
 $('#artFile').onchange=e=>{setArt(e.target.files[0]);e.target.value='';setSec('art',true);};
 $('#artClear').onclick=()=>{S.art.img=null;syncUI();draw();};
@@ -582,7 +588,8 @@ function endDrag(){
 cv.addEventListener('pointerup',endDrag);cv.addEventListener('pointercancel',endDrag);
 // 키보드로 작품 옮기기
 document.addEventListener('keydown',e=>{
-  if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+  const ae=document.activeElement;
+  if(ae&&ae!==cv&&ae!==document.body&&ae!==document.documentElement)return;
   const step=e.shiftKey?5:1;let used=true;
   if(e.key==='ArrowLeft')S.pl.dx-=step;else if(e.key==='ArrowRight')S.pl.dx+=step;
   else if(e.key==='ArrowUp'){if(S.pl.mode==='above')S.pl.gap+=step;else S.pl.ctr+=step;}
