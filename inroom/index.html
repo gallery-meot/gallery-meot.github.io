@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-oZ/aIcJ55fne5NCY00eT+g6dEutKccmXAbGIvCtcFr8='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-c9ifpKszuwlOTbhsJ+ZgFtkx1JzwjTth4fzMZre+zmg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -255,11 +255,11 @@ const CREDIT='gallery MEOT',CREDIT_TXT='made by '+CREDIT;
 const WOOD='#b08a5a';
 const FRAMES={none:{w:0,c:null},black:{w:2,c:'#1d1d1d'},wood:{w:2.5,c:WOOD},white:{w:2.5,c:'#f1f0ec'}};
 // 한국 호수 (F형, 긴 변 × 짧은 변, cm)
-/* 캔버스 호수: [호, 긴 변, F, P, M] cm. S(정사각형)는 긴 변 × 긴 변 */
+/* 캔버스 호수: [호, 긴 변, F, P, M] cm. S(정사각형)는 F형 짧은 변 × 짧은 변(한국 규격표) */
 const HOSU=[[0,18,14,12,10],[1,22.7,15.8,14,12],[2,25.8,17.9,16,14],[3,27.3,22,19,16],[4,33.4,24.2,21.2,19],[5,34.8,27.3,24.2,21.2],[6,40.9,31.8,27.3,24.2],[8,45.5,37.9,33.4,27.3],[10,53,45.5,40.9,33.4],[12,60.6,50,45.5,40.9],[15,65.1,53,50,45.5],[20,72.7,60.6,53,50],[25,80.3,65.1,60.6,53],[30,90.9,72.7,65.1,60.6],[40,100,80.3,72.7,65.1],[50,116.8,91,80.3,72.7],[60,130.3,97,89.4,80.3],[80,145.5,112.1,97,89.4],[100,162.2,130.3,112.1,97],[120,193.9,130.3,112.1,97],[150,227.3,181.8,162.1,145.5],[200,259.1,193.9,181.8,162.1]];
 const CTYPES=[['F','인물형','Figure'],['P','풍경형','Landscape'],['M','해경형','Marine'],['S','정사각형','Square']];
 let ctype='F';
-function hosuDims(i,t){const r=HOSU[i],L=r[1];return t==='S'?[L,L]:[L,r[{F:2,P:3,M:4}[t]]];}
+function hosuDims(i,t){const r=HOSU[i],L=r[1];return t==='S'?[r[2],r[2]]:[L,r[{F:2,P:3,M:4}[t]]];}
 function fillHosu(){const hs=$('#hosu');hs.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent=TR('직접 입력','Custom');hs.append(o0);
   HOSU.forEach((r,i)=>{const[L,sh]=hosuDims(i,ctype);const o=document.createElement('option');o.value=String(i);o.textContent=`${r[0]}${ctype} · ${L} × ${sh} cm`;hs.append(o);});}
 function matchHosu(a){const L=Math.max(a.w,a.h),sh=Math.min(a.w,a.h);
