@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-cGvhAYQt/qUjkm4ZEFmpuKlWXUxYmY2rMk2TmJZO/JQ='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-tM1Mjffkfmx9pQiDj/UWpPDxcCaDiEndVf5jllqo0NU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -685,6 +685,19 @@ addEventListener('pagehide',()=>{if(saveT)saveNow();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT)saveNow();});
 $('#lock').addEventListener('change',saveSoon);
 function blobImg(b){return loadImage(b instanceof File?b:new File([b],'p.jpg',{type:b.type||'image/jpeg'}),4000);}
+/* 크기표에서 온 경우(?ho=F10): 그 호수를 세로로 세운 크기로 넣는다. 주소의 ho는 지운다 */
+function fromChart(){
+  let u;try{u=new URL(location.href);}catch(e){return;}
+  if(!u.searchParams.has('ho'))return;
+  const m=/^([FPMS])(\d{1,3})$/.exec(u.searchParams.get('ho')||'');
+  u.searchParams.delete('ho');history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+  if(!m||!CTYPES.some(c=>c[0]===m[1]))return;
+  const i=HOSU.findIndex(r=>String(r[0])===m[2]);if(i<0)return;
+  ctype=m[1];$('#ctype').value=ctype;fillHosu();
+  const[L,sh]=hosuDims(i,ctype);if(!(L>0&&sh>0))return;
+  delete S.art.guess;S.art.h=L;S.art.w=sh;$('#hosu').value=String(i);
+  setSec('art',true);syncUI();draw();saveSoon();
+}
 (async function restore(){
   let st=null;try{st=JSON.parse(localStorage.getItem(SKEY));}catch(e){}
   const done=()=>{restoring=false;if(st&&typeof st==='object'&&!$('#irSt').textContent)irSt(EN?'Saved in this browser':'이 기기에 저장됨');};
@@ -707,7 +720,7 @@ function blobImg(b){return loadImage(b instanceof File?b:new File([b],'p.jpg',{t
   if(typeof st.lock==='boolean')$('#lock').checked=st.lock;
   if(artIm)setSec('art',true);
   done();syncUI();draw();
-})();
+})().then(fromChart,fromChart);
 </script>
 </body>
 </html>

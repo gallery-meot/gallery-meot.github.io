@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-Vq6NvkGw9Q75B3OzqfpfoIjLgc5gacgcjqyR69cJVSs='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-h1aGYtw8ppv3suYxIRNAPjO8Yhx1vbsCdUQG/QkntG8='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>작품 포장 파우치 만들기 (캔버스 크기별 자르는 크기) | gallery MEOT</title>
 <meta name="description" content="캔버스 크기를 넣으면 작품 포장에 쓸 발포지를 자를 크기가 나옵니다. 만드는 방법은 영상과 3D로 봅니다. 누구나 쉽게, 무료.">
 <link rel="canonical" href="https://gallerymeot.com/artwork-pouch/">
@@ -540,6 +540,10 @@ $('ho').onchange=fillHo;
 $('langBtn').onclick=()=>{LANG=LANG==='en'?'ko':'en';try{localStorage.setItem('exhibit-sim-lang',LANG);}catch(e){}applyLang();buildTypes();buildHo(false);renderList();};
 
 applyLang();buildTypes();buildHo(true);renderList();
+/* 크기표에서 온 경우(?ho=F10): 그 형·호수를 골라 세로·가로를 채운다. 주소의 ho는 지운다 */
+(()=>{let u;try{u=new URL(location.href);}catch(e){return;}if(!u.searchParams.has('ho'))return;
+ const m=/^([FPMS])(\d{1,3})$/.exec(u.searchParams.get('ho')||'');u.searchParams.delete('ho');history.replaceState(history.state,'',u.pathname+u.search+u.hash);
+ if(!m||!SIZES[m[1]]||!SIZES[m[1]][m[2]])return;type=m[1];buildTypes();buildHo(false);$('ho').value=m[2];fillHo();})();
 
 /* ── 만드는 영상: [시작 초, 그림 초, 이름, 설명, 영어 이름, 영어 설명] ── */
 {const v=$('v'),C={in:[[0,.2,'펼치기','크기대로 잘라 접을 선을 긋습니다.','Lay flat','Cut to size and draw the fold lines.'],[.9,1.8,'바닥 접기','앞판을 뒤판 위로 접습니다. 바닥은 2cm 남깁니다.','Fold the base','Fold the front over the back. Leave 2 cm for the base.'],[3,4.9,'테이프 붙이기','양옆을 감싸 붙이고, 입구와 날개 끝도 감쌉니다.','Tape','Wrap both sides, then the opening and the flap edges.'],[5.35,6.1,'모서리 덧대기','바닥 양쪽 모서리에 발포지를 한 겹 더 댑니다.','Patch corners','Add one more layer of foam to both bottom corners.'],[6.4,8.3,'작품 넣기','세워서 작품을 위에서 넣습니다.','Put the work in','Stand it up and slide the work in from the top.'],[9.4,12.2,'날개 덮기','날개를 앞으로 덮습니다. 테이프는 안 붙입니다.','Close the flap','Fold the flap over the front. No tape.']],

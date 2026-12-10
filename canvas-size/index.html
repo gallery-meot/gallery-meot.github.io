@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-822fPeXda6p9zRZFn2Afj8wS3YtpKDM4rn0smqNPqkU=' 'sha256-h5OD6qpox8bPaBs7Gn40VLyOgOm4Km9/WF17fwMDthY=' 'sha256-oej3Pe9n9sOfMlBuS6SjL/AsG2fXZ0G+ks9CIVrhkSk='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-822fPeXda6p9zRZFn2Afj8wS3YtpKDM4rn0smqNPqkU=' 'sha256-h5OD6qpox8bPaBs7Gn40VLyOgOm4Km9/WF17fwMDthY=' 'sha256-soeFUMvy/VrHlWtYv54L/JlQ08wtJwd6DmCu4VVtF/M='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>캔버스 호수 크기표 (cm) | gallery MEOT</title>
 <meta name="description" content="캔버스 10호 크기는 53×45.5cm, 30호는 90.9×72.7cm, 50호는 116.8×91cm, 100호는 162.2×130.3cm. 0호부터 500호까지 F·P·M·S형 크기를 한 표로 보십시오.">
 <link rel="canonical" href="https://gallerymeot.com/canvas-size/">
@@ -41,10 +41,14 @@ tbody td:nth-child(2){font-weight:600}
 .no{color:var(--muted)}
 td:has(button){padding:0}
 td button{width:100%;min-height:44px;padding:9px 6px;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;font-variant-numeric:inherit;white-space:nowrap;cursor:pointer;border-radius:8px}
-td button:hover{background:#eaeae4} td button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700} td button:focus-visible,#back:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
+td button{text-decoration:underline dotted #9a9a94;text-underline-offset:4px;text-decoration-thickness:1px}
+td button:hover{background:#eaeae4;text-decoration-color:var(--ink)} td button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700} td button:focus-visible,#back:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
 tr{scroll-margin-top:45vh}
 #compare h2{padding-top:0}
 .c{cursor:pointer} .cmp .on rect{fill:var(--teal)}
+#to{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}#to[hidden]{display:none}
+#to a{flex:1 1 200px;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 14px;background:var(--panel);border:1px solid #8c8c88;border-radius:var(--meot-radius,8px);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.35}
+#to a small{font-weight:400;font-size:13px;color:var(--muted)}#to a:hover{border-color:var(--ink)}
 #back{display:inline-block;margin-top:6px;padding:10px 0;font-size:15px;font-weight:600;color:var(--ink);text-decoration:none} #back[hidden]{display:none}
 tr:target>*{background:#eaeae4}
 .cmp svg{width:100%;height:auto;display:block;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}
@@ -72,7 +76,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
 
   <h1>캔버스 호수 크기표</h1>
   <p class="lead">10호는 53×45.5cm, 30호는 90.9×72.7cm, 100호는 162.2×130.3cm입니다. 그냥 “10호”라고 하면 보통 F형을 말합니다.</p>
-  <p class="note hint">크기는 세로 × 가로(cm)입니다. 누르면 사람 옆에 건 모습을 볼 수 있습니다.</p>
+  <p class="note hint">크기는 세로 × 가로(cm)입니다. 크기를 누르면 사람 옆에 건 모습이 나오고, 그 크기 그대로 시뮬레이터·인룸·파우치에서 이어 쓸 수 있습니다.</p>
 
   <table>
     <thead><tr><th scope="col">호수</th><th scope="col">F<small>인물형</small></th><th scope="col">P<small>풍경형</small></th><th scope="col">M<small>해경형</small></th><th scope="col">S<small>정방형</small></th></tr></thead>
@@ -109,6 +113,11 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
   <h2>사람 옆에 걸면 이만합니다</h2>
   <p class="note" id="cmpNote" aria-live="polite">세로로 건 F형 캔버스입니다.</p>
   <div class="cmp"><svg viewBox="0 0 461.9 268.3" role="img" aria-label="키 170cm인 사람 옆에 F형 10호, 30호, 50호, 100호 캔버스를 건 크기 비교"><image class="p" href="person.webp" x="0.2" y="96.3" width="45.6" height="170"></image><text class="t" x="23.0" y="88.4" font-size="15.0">170cm</text><g class="c" data-k="F" data-n="10"><rect x="65.1" y="89.8" width="45.5" height="53"></rect><text x="87.8" y="81.9" font-size="17.6">10호</text></g><g class="c" data-k="F" data-n="30"><rect x="129.6" y="70.9" width="72.7" height="90.9"></rect><text x="166.0" y="63.0" font-size="17.6">30호</text></g><g class="c" data-k="F" data-n="50"><rect x="219.4" y="57.9" width="91" height="116.8"></rect><text x="264.9" y="50.0" font-size="17.6">50호</text></g><g class="c" data-k="F" data-n="100"><rect x="327.6" y="35.2" width="130.3" height="162.2"></rect><text x="392.7" y="27.3" font-size="17.6">100호</text></g><path class="fl" d="M0 267.3H461.9"></path></svg></div>
+  <div id="to" hidden>
+    <a id="toSim" href="/exhibition-simulator/">전시 시뮬레이터에 걸기<small>이 크기 빈 캔버스를 벽에 겁니다</small></a>
+    <a id="toRoom" href="/inroom/">내 방에 걸어 보기<small>인룸에서 이 크기로 봅니다</small></a>
+    <a id="toPouch" href="/artwork-pouch/">포장 봉투 크기 보기<small>작품 파우치에 이 크기를 넣습니다</small></a>
+  </div>
   <a id="back" href="#h10" hidden>↑ 다른 크기 고르기</a>
   </section>
 
@@ -138,7 +147,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
 </div>
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
-(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={};
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#toSim": "크기표: 시뮬레이터로", "#toRoom": "크기표: 인룸으로", "#toPouch": "크기표: 파우치로"};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 (()=>{
@@ -156,6 +165,7 @@ function pick(k,n){
   draw(k,A.slice(s,s+3),a);
   document.querySelectorAll('td button').forEach(b=>b.setAttribute('aria-pressed',b===a.b));
   $('#cmpNote').textContent=`${k} ${NAME[k]} ${n}호 · ${a.t}cm`;$('#back').hidden=false;$('#back').href='#h'+n;
+  const q='?ho='+k+n;$('#toSim').href='/exhibition-simulator/'+q;$('#toRoom').href='/inroom/'+q;$('#toPouch').href='/artwork-pouch/'+q;$('#to').hidden=false;
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;pick(b.dataset.k,b.dataset.n);
   if(b.tagName==='BUTTON')$('#compare').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});});
