@@ -1,11 +1,11 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lib import ok, errs, B, OUT, done
+from lib import ok, errs, B, OUT, done, launch
 from playwright.sync_api import sync_playwright
 
 # 글꼴은 쓰는 글자만 받는 판. 그림으로 받을 때 드문 글자도 Pretendard로 그려지는지
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome'); pg = b.new_page(viewport={'width': 1280, 'height': 800})
+    b = launch(p); pg = b.new_page(viewport={'width': 1280, 'height': 800})
     pg.on('pageerror', lambda e: errs.append(str(e)))
     pg.goto(B + 'exhibition-simulator/'); pg.evaluate('localStorage.clear()'); pg.goto(B + 'exhibition-simulator/?ho=F10'); pg.wait_for_timeout(2000)
     pg.locator('#sizeModal .btn.primary').last.click(); pg.wait_for_timeout(500)

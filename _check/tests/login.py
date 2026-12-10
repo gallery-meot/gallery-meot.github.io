@@ -1,14 +1,14 @@
 """로그인 토큰 갱신(/auth.js)과 이메일 링크 확인 화면. Supabase는 가짜 응답으로 대신한다(실제 계정 안 씀)."""
 import sys, os, json, time, base64
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lib import ok, errs, B, OUT, done
+from lib import ok, errs, B, OUT, done, launch
 from playwright.sync_api import sync_playwright
 
 SB = 'https://kokvgluncbendavrhomq.supabase.co'
 JWT = 'e30.' + base64.urlsafe_b64encode(b'{"sub":"11111111-2222-4333-8444-555555555555"}').decode().rstrip('=') + '.x'
 OLD = json.dumps({'access_token': 'A1', 'refresh_token': 'R1', 'expires_at': 1})
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome'); c = b.new_context(viewport={'width': 375, 'height': 812})
+    b = launch(p); c = b.new_context(viewport={'width': 375, 'height': 812})
     pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
     calls = {'refresh': 0}; mode = {'r': 'ok'}
 

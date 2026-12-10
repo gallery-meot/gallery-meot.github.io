@@ -4,6 +4,7 @@
     python _check/run.py live         실제 사이트(gallerymeot.com)로 검사
     python _check/run.py 판매노트      이름에 '판매노트'가 들어간 검사만
     python _check/run.py live 로그인   섞어 써도 됨
+    python _check/run.py webkit       아이폰 사파리 엔진(WebKit)으로 검사
 
 결과 그림은 _check/out/ 에 남는다. 이 폴더(_check)는 _로 시작해서 사이트에 올라가지 않는다."""
 import os, sys, time, subprocess, threading, functools, http.server
@@ -47,7 +48,8 @@ class Both(http.server.SimpleHTTPRequestHandler):
 def main():
     args = sys.argv[1:]
     live = 'live' in args
-    words = [a for a in args if a != 'live']
+    engine = 'webkit' if 'webkit' in args else 'chrome'
+    words = [a for a in args if a not in ('live', 'webkit')]
     if live:
         base = 'https://gallerymeot.com/'
     else:
@@ -56,9 +58,10 @@ def main():
         srv = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), functools.partial(Both, directory=ROOT))
         threading.Thread(target=srv.serve_forever, daemon=True).start()
         base = f'http://127.0.0.1:{PORT}/'
-    env = dict(os.environ, CHECK_BASE=base, PYTHONIOENCODING='utf-8')
+    env = dict(os.environ, CHECK_BASE=base, CHECK_ENGINE=engine, PYTHONIOENCODING='utf-8')
     todo = [c for c in CHECKS if not words or any(w in c[0] or w in c[1] for w in words)]
-    print(f'검사 {len(todo)}개 · {base}\n')
+    print(f'검사 {len(todo)}개 · {base} · {engine}
+')
     results = []
     for name, f, _ in todo:
         t = time.time()

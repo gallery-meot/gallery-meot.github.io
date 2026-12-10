@@ -1,11 +1,11 @@
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lib import ok,errs,B,OUT,ROOT,done,PHONE,PC
+from lib import ok,errs,B,OUT,ROOT,done,PHONE,PC, launch
 from playwright.sync_api import sync_playwright
 B=B+'exhibition-simulator/'
 IMG=ROOT+'/inroom/guide/img/result.jpg'
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='chrome')
+    b=launch(p)
     c=b.new_context(viewport={'width':375,'height':812},is_mobile=True,has_touch=True,device_scale_factor=2,locale='ko-KR'); pg=c.new_page()
     pg.on('pageerror',lambda e: errs.append(str(e))); pg.on('console',lambda m: m.type=='error' and 'Failed to load' not in m.text and errs.append(m.text))
     pg.goto(B); pg.evaluate('localStorage.clear()'); pg.reload(); pg.wait_for_timeout(1200)

@@ -6,6 +6,14 @@ SIM = os.path.join(os.path.dirname(ROOT), 'exhibition-simulator')   # 시뮬레�
 B = os.environ.get('CHECK_BASE', 'http://127.0.0.1:8790/')
 OUT = os.environ.get('CHECK_OUT', os.path.join(HERE, 'out'))
 os.makedirs(OUT, exist_ok=True)
+ENGINE = os.environ.get('CHECK_ENGINE', 'chrome')   # chrome 또는 webkit(아이폰 사파리 엔진)
+
+
+def launch(p):
+    """검사용 브라우저. CHECK_ENGINE=webkit 이면 사파리 엔진."""
+    return p.webkit.launch() if ENGINE == 'webkit' else p.chromium.launch(channel='chrome')
+
+
 PHONE = dict(viewport={'width': 375, 'height': 812}, is_mobile=True, has_touch=True, device_scale_factor=2)
 PC = dict(viewport={'width': 1280, 'height': 800})
 errs = []        # 화면 오류(콘솔 error, 스크립트 오류)

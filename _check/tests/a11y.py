@@ -1,7 +1,7 @@
 """접근성 자동 검사(axe-core). 기본 화면 13쪽 × 폰·PC, 그리고 창을 연 상태."""
 import sys, os, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lib import ok, errs, B, HERE, PHONE, PC, done
+from lib import ok, errs, B, HERE, PHONE, PC, done, launch
 from playwright.sync_api import sync_playwright
 
 VER = '4.10.3'
@@ -24,7 +24,7 @@ def chk(pg, label):
 
 
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome')
+    b = launch(p)
     for vn, vo in (('폰', PHONE), ('PC', PC)):
         c = b.new_context(bypass_csp=True, **vo)     # 검사 스크립트를 넣으려고 CSP만 끔
         for path in PAGES:

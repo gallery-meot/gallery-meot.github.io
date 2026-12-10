@@ -1,13 +1,13 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lib import ok, errs, B, OUT, done
+from lib import ok, errs, B, OUT, done, launch
 from playwright.sync_api import sync_playwright
 from PIL import Image
 
 big = os.path.join(OUT, 'big.jpg')
 Image.new('RGB', (6000, 4000), '#c9b').save(big)
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome'); ctx = b.new_context(locale='ko-KR')
+    b = launch(p); ctx = b.new_context(locale='ko-KR')
     # 예시 방 사진을 2초 늦게 보내 느린 인터넷 흉내
     def slow(route):
         import time; time.sleep(2); route.continue_()

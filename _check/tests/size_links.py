@@ -1,10 +1,10 @@
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lib import ok,errs,B,OUT,ROOT,done,PHONE,PC
+from lib import ok,errs,B,OUT,ROOT,done,PHONE,PC, launch
 from playwright.sync_api import sync_playwright
 B=B+''
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='chrome')
+    b=launch(p)
     for name,kw in [('phone',dict(viewport={'width':375,'height':812},is_mobile=True,has_touch=True,device_scale_factor=2)),('pc',dict(viewport={'width':1280,'height':800}))]:
         c=b.new_context(**kw,locale='ko-KR'); pg=c.new_page()
         pg.on('pageerror',lambda e: errs.append(name+' '+pg.url+' '+str(e))); pg.on('console',lambda m: m.type=='error' and 'Failed to load' not in m.text and errs.append(name+' '+pg.url+' '+m.text))

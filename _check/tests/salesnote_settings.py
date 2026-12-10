@@ -1,10 +1,10 @@
 import sys,os
 sys.path.insert(0,os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from lib import ok,errs,B,OUT,ROOT,done,PHONE,PC
+from lib import ok,errs,B,OUT,ROOT,done,PHONE,PC, launch
 from playwright.sync_api import sync_playwright
 B=B+'salesnote/'
 with sync_playwright() as p:
-    b=p.chromium.launch(channel='chrome')
+    b=launch(p)
     for name,kw in [('phone',dict(viewport={'width':375,'height':812},is_mobile=True,has_touch=True,device_scale_factor=2)),('pc',dict(viewport={'width':1280,'height':800}))]:
         c=b.new_context(**kw,accept_downloads=True); pg=c.new_page()
         pg.on('console',lambda m: m.type=='error' and errs.append(m.text)); pg.on('pageerror',lambda e: errs.append(str(e)))
