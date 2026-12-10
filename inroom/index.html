@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-tM1Mjffkfmx9pQiDj/UWpPDxcCaDiEndVf5jllqo0NU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-Tsk/86hUiWf2Bg/ArEEymuxhqs7iEWW2U2x5IcVmhS4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -15,7 +15,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" integrity="sha384-ei/b2Mz3F5J8nqTvpKS89CkzDCuD7Cc+/F+OsaPUKItzHgLNKnGq3rjtYq/B7RnO" crossorigin="anonymous">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
 <style>
 :root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--faint:var(--meot-stone,#8c8c88);--line:var(--meot-line,#e2e2dc);--line2:#cfcfc8;--accent:var(--meot-ink,#151515);--soft:#ecebe6;--warn:#a04a2a;--guide:var(--meot-ink,#151515);--ref:#d23a2a}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -141,7 +141,7 @@ footer.credit,footer.credit{font-size:12px}
 <div class="meot-savebar" id="saveBar"><span class="meot-st" id="irSt" role="status" aria-live="polite"></span><button class="meot-savebtn" id="irSave" title="자동으로도 저장됩니다. 누르면 지금 바로 저장합니다" data-en="Save">저장</button></div>
 <div class="main">
   <div class="stage">
-    <div class="cwrap" id="cwrap"><canvas id="cv" tabindex="0" aria-label="인룸 미리보기"></canvas><div class="drop" id="drop" hidden data-en="Drop a photo">사진을 놓으십시오</div></div>
+    <div class="cwrap" id="cwrap"><canvas id="cv" width="1536" height="1024" tabindex="0" aria-label="인룸 미리보기"></canvas><div class="drop" id="drop" hidden data-en="Drop a photo">사진을 놓으십시오</div></div>
     <div class="outrow" id="outRow"></div>
     <div class="hint" id="hint"></div>
     <div class="readout" id="readout"></div>
@@ -698,6 +698,11 @@ function fromChart(){
   delete S.art.guess;S.art.h=L;S.art.w=sh;$('#hosu').value=String(i);
   setSec('art',true);syncUI();draw();saveSoon();
 }
+/* 글꼴은 쓰는 글자만 받는다(Pretendard dynamic subset). 캔버스에 쓸 글자는 그리기 전에 미리 받아 둔다 */
+const CANVAS_GLYPHS='·가구기내넣눌닥러면바사서에윗작진품＋'+'0123456789.,:/()-+\'" abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+function canvasFonts(){if(!document.fonts||!document.fonts.load)return Promise.resolve();const t=CANVAS_GLYPHS+[].filter(x=>typeof x==='string').join('');
+  return Promise.all(['400','600','700'].map(w=>document.fonts.load(w+' 16px Pretendard',t))).catch(()=>{});}
+canvasFonts().then(()=>{if(typeof draw==='function')draw();});
 (async function restore(){
   let st=null;try{st=JSON.parse(localStorage.getItem(SKEY));}catch(e){}
   const done=()=>{restoring=false;if(st&&typeof st==='object'&&!$('#irSt').textContent)irSt(EN?'Saved in this browser':'이 기기에 저장됨');};
