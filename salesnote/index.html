@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z58/yrMp0zRneltTJeXf+/5MIkQ+wx4HORiSelnrBK4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -259,13 +260,13 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 
 <header>
   <a class="brand" href="../" aria-label="gallery MEOT 첫 화면"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span class="title">판매노트</span></a>
-  <div class="head-r"><div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div><a class="hlink" href="guide/">사용법</a><button type="button" id="langBtn" onclick="toggleLang()">EN</button></div>
+  <div class="head-r"><div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div><a class="hlink" href="guide/">사용법</a><button type="button" id="langBtn" data-click="toggleLang">EN</button></div>
 </header>
 
 <nav class="tabs" aria-label="화면 고르기">
-  <button type="button" id="tabBtn-pos" class="on" onclick="showTab('pos')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.6a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20.3 7H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span>판매</span></button>
-  <button type="button" id="tabBtn-inv" onclick="showTab('inv')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>재고</span></button>
-  <button type="button" id="tabBtn-log" onclick="showTab('log')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>기록</span></button>
+  <button type="button" id="tabBtn-pos" class="on" data-click="showTab|pos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.1 10.6a1 1 0 0 0 1 .8h9.4a1 1 0 0 0 1-.8L20.3 7H6"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span>판매</span></button>
+  <button type="button" id="tabBtn-inv" data-click="showTab|inv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5 12 3l8.5 4.5v9L12 21l-8.5-4.5z"/><path d="M3.5 7.5 12 12l8.5-4.5M12 12v9"/></svg><span>재고</span></button>
+  <button type="button" id="tabBtn-log" data-click="showTab|log"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg><span>기록</span></button>
 </nav>
 
 <main>
@@ -277,7 +278,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
     <div id="productGrid"></div>
     <div id="noProducts" class="empty" style="display:none">
       <p>아직 상품이 없습니다.</p>
-      <button type="button" class="btn primary" onclick="openProductModal()">+ 첫 상품 넣기</button>
+      <button type="button" class="btn primary" data-click="openProductModal">+ 첫 상품 넣기</button>
     </div>
   </div>
 
@@ -288,12 +289,12 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
       <div class="sumline total"><span>합계</span><span class="amt" id="grandT">0</span></div>
 
       <div class="paygrid">
-        <button type="button" class="btn" id="pay-현금" onclick="setPay('현금')">현금</button>
-        <button type="button" class="btn" id="pay-계좌이체" onclick="setPay('계좌이체')">계좌이체</button>
-        <button type="button" class="btn" id="pay-카드" onclick="setPay('카드')">카드</button>
+        <button type="button" class="btn" id="pay-현금" data-click="setPay|현금">현금</button>
+        <button type="button" class="btn" id="pay-계좌이체" data-click="setPay|계좌이체">계좌이체</button>
+        <button type="button" class="btn" id="pay-카드" data-click="setPay|카드">카드</button>
       </div>
-      <button type="button" class="btn primary" id="checkoutBtn" onclick="checkout()">판매 기록하기</button>
-      <button type="button" class="btn link" onclick="clearCart()">장바구니 비우기</button>
+      <button type="button" class="btn primary" id="checkoutBtn" data-click="checkout">판매 기록하기</button>
+      <button type="button" class="btn link" data-click="clearCart">장바구니 비우기</button>
     </div>
   </div>
 </section>
@@ -303,7 +304,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
   <div class="card">
     <div class="row-between">
       <h2 class="section-label">상품과 재고</h2>
-      <button type="button" class="btn primary btn-sm" onclick="openProductModal()">+ 상품 추가</button>
+      <button type="button" class="btn primary btn-sm" data-click="openProductModal">+ 상품 추가</button>
     </div>
     <div id="invRows" class="mt14"></div>
   </div>
@@ -322,13 +323,13 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
       <img id="qrPreview" alt="QR 미리보기" style="display:none">
       <div id="qrPlaceholder" class="qr-empty">아직 QR 이미지가 없습니다</div>
     </div>
-    <input type="file" id="qrFile" accept="image/*" style="display:none" onchange="handleQrUpload(event)">
+    <input type="file" id="qrFile" accept="image/*" style="display:none" data-change="handleQrUpload">
     <div class="btnrow">
-      <button type="button" class="btn btn-sm" onclick="document.getElementById('qrFile').click()">QR 이미지 선택</button>
-      <button type="button" class="btn btn-sm danger" id="qrRemoveBtn" onclick="removeQr()" style="display:none">삭제</button>
+      <button type="button" class="btn btn-sm" data-pick="qrFile">QR 이미지 선택</button>
+      <button type="button" class="btn btn-sm danger" id="qrRemoveBtn" data-click="removeQr" style="display:none">삭제</button>
     </div>
 
-    <button type="button" class="btn mt14" style="width:100%" onclick="saveAcct()">계좌 정보 저장</button>
+    <button type="button" class="btn mt14" style="width:100%" data-click="saveAcct">계좌 정보 저장</button>
   </div>
 
   <div class="card">
@@ -338,21 +339,21 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
       <img id="surveyQrImgPreview" alt="선주문 QR 미리보기" style="display:none">
       <div id="surveyQrImgPlaceholder" class="qr-empty">아직 QR 이미지가 없습니다</div>
     </div>
-    <input type="file" id="surveyQrFile" accept="image/*" style="display:none" onchange="handleSurveyQrUpload(event)">
+    <input type="file" id="surveyQrFile" accept="image/*" style="display:none" data-change="handleSurveyQrUpload">
     <div class="btnrow">
-      <button type="button" class="btn btn-sm" onclick="document.getElementById('surveyQrFile').click()">QR 이미지 선택</button>
-      <button type="button" class="btn btn-sm danger" id="surveyQrRemoveBtn" onclick="removeSurveyQr()" style="display:none">삭제</button>
+      <button type="button" class="btn btn-sm" data-pick="surveyQrFile">QR 이미지 선택</button>
+      <button type="button" class="btn btn-sm danger" id="surveyQrRemoveBtn" data-click="removeSurveyQr" style="display:none">삭제</button>
     </div>
   </div>
 
   <div class="card">
     <h2 class="section-label">기록 받기·지우기</h2>
     <div class="data-btns">
-      <button type="button" class="btn" onclick="exportCSV()">판매 기록 엑셀로 받기</button>
-      <button type="button" class="btn" onclick="backupJSON()">전체 백업 받기</button>
-      <button type="button" class="btn" onclick="document.getElementById('restoreFile').click()">백업 불러오기</button>
-      <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" onchange="restoreJSON(event)">
-      <button type="button" class="btn danger" onclick="confirmReset()">판매 기록 모두 지우기</button>
+      <button type="button" class="btn" data-click="exportCSV">판매 기록 엑셀로 받기</button>
+      <button type="button" class="btn" data-click="backupJSON">전체 백업 받기</button>
+      <button type="button" class="btn" data-pick="restoreFile">백업 불러오기</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" data-change="restoreJSON">
+      <button type="button" class="btn danger" data-click="confirmReset">판매 기록 모두 지우기</button>
     </div>
     <p class="note">판매 기록은 이 기기에만 저장됩니다. 행사가 끝나면 엑셀로 꼭 받아 두십시오.</p>
   </div>
@@ -377,16 +378,16 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 
 <footer class="credit">
   <div class="ft"><span><span>판매노트</span> · made by <a href="../">gallery MEOT</a></span><a id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer">☕ 커피 한 잔으로 응원하기</a><a href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer">Ko-fi</a></div>
-  <p>기록은 이 기기의 브라우저에만 저장됩니다. gallery MEOT는 아무것도 수집하지 않습니다.</p>
+  <p>기록은 이 기기의 브라우저에만 저장되고 gallery MEOT로 보내지 않습니다. 방문 수만 개인을 알 수 없게 셉니다.</p>
 </footer>
 
 <div id="fabBar">
-  <button type="button" class="btn" id="acctFab" onclick="openAcct()">계좌번호 보기</button>
-  <button type="button" class="btn" id="surveyFab" onclick="openSurvey()">선주문 받기 QR</button>
+  <button type="button" class="btn" id="acctFab" data-click="openAcct">계좌번호 보기</button>
+  <button type="button" class="btn" id="surveyFab" data-click="openSurvey">선주문 받기 QR</button>
 </div>
 
 <!-- 계좌 보여 주기 -->
-<div class="overlay" id="acctOverlay" onclick="if(event.target===this)closeAcct()">
+<div class="overlay" id="acctOverlay" data-backdrop="closeAcct">
   <div id="acctCard" class="info-card" role="dialog" aria-modal="true" aria-label="계좌 정보">
     <div class="tag">계좌이체</div>
     <div class="payamt" id="acctPayAmt"><small>결제 금액</small><span id="acctPayAmtV"></span></div>
@@ -398,15 +399,15 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
       <div class="qr-hint">QR로 바로 송금하기</div>
     </div>
     <div class="row">
-      <button type="button" class="btn" onclick="closeAcct()">닫기</button>
-      <button type="button" id="acctCopyBtn" class="btn primary" onclick="copyAcct()">계좌번호 복사</button>
+      <button type="button" class="btn" data-click="closeAcct">닫기</button>
+      <button type="button" id="acctCopyBtn" class="btn primary" data-click="copyAcct">계좌번호 복사</button>
     </div>
     <div id="copyMsg" role="status"></div>
   </div>
 </div>
 
 <!-- 선주문 받기 QR -->
-<div class="overlay" id="surveyOverlay" onclick="if(event.target===this)closeSurvey()">
+<div class="overlay" id="surveyOverlay" data-backdrop="closeSurvey">
   <div id="surveyCard" class="info-card" role="dialog" aria-modal="true" aria-label="선주문 받기 QR">
     <div class="tag">선주문 받기 QR</div>
     <div class="holder mt8" id="surveyEmptyMsg" style="display:none">재고 탭에서 QR 이미지를 등록해 주십시오</div>
@@ -414,13 +415,13 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
       <img id="surveyQrPopup" alt="선주문 받기 QR 코드">
     </div>
     <div class="row">
-      <button type="button" class="btn" onclick="closeSurvey()">닫기</button>
+      <button type="button" class="btn" data-click="closeSurvey">닫기</button>
     </div>
   </div>
 </div>
 
 <!-- 상품 추가·수정 -->
-<div class="overlay" id="prodOverlay" onclick="if(event.target===this)closeProductModal()">
+<div class="overlay" id="prodOverlay" data-backdrop="closeProductModal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle">
     <h3 id="prodModalTitle">상품 추가</h3>
     <label class="f" for="pmName">상품명</label>
@@ -435,16 +436,16 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
       <img id="pmImgPreview" alt="상품 이미지 미리보기" style="display:none">
       <div id="pmImgPlaceholder" class="img-empty">이미지 없음</div>
     </div>
-    <input type="file" id="pmImgFile" accept="image/*" style="display:none" onchange="handleProductImageUpload(event)">
+    <input type="file" id="pmImgFile" accept="image/*" style="display:none" data-change="handleProductImageUpload">
     <div class="btnrow">
-      <button class="btn btn-sm" type="button" onclick="document.getElementById('pmImgFile').click()">이미지 선택</button>
-      <button class="btn btn-sm danger" id="pmImgRemoveBtn" type="button" onclick="removeProductImage()" style="display:none">삭제</button>
+      <button class="btn btn-sm" type="button" data-pick="pmImgFile">이미지 선택</button>
+      <button class="btn btn-sm danger" id="pmImgRemoveBtn" type="button" data-click="removeProductImage" style="display:none">삭제</button>
     </div>
 
     <div class="m-actions">
-      <button type="button" class="btn danger" id="pmDelete" style="display:none" onclick="deleteProduct()">삭제</button>
-      <button type="button" class="btn" onclick="closeProductModal()">취소</button>
-      <button type="button" class="btn primary" onclick="saveProduct()">저장</button>
+      <button type="button" class="btn danger" id="pmDelete" style="display:none" data-click="deleteProduct">삭제</button>
+      <button type="button" class="btn" data-click="closeProductModal">취소</button>
+      <button type="button" class="btn primary" data-click="saveProduct">저장</button>
     </div>
   </div>
 </div>
@@ -455,7 +456,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
     <h3 id="confirmTitle"></h3>
     <p id="confirmBody"></p>
     <div class="m-actions">
-      <button type="button" class="btn" onclick="closeConfirm()">그대로 두기</button>
+      <button type="button" class="btn" data-click="closeConfirm">그대로 두기</button>
       <button type="button" class="btn danger" id="confirmYes">확인</button>
     </div>
   </div>
@@ -510,7 +511,7 @@ const EN_TEXT = {
   "판매 건수":"Number of sales",
   "아직 판매 기록이 없습니다":"No sales yet",
   "판매노트 · made by gallery MEOT":"Sales Note · made by gallery MEOT",
-  "기록은 이 기기의 브라우저에만 저장됩니다. gallery MEOT는 아무것도 수집하지 않습니다.":"Your records stay in this browser. gallery MEOT collects nothing.",
+  "기록은 이 기기의 브라우저에만 저장되고 gallery MEOT로 보내지 않습니다. 방문 수만 개인을 알 수 없게 셉니다.":"Your records stay in this browser and are never sent to gallery MEOT. We only count visits, without identifying you.",
   "계좌번호 보기":"Bank account",
   "선주문 받기 QR":"Pre-order QR",
   "계좌 정보":"Bank account",
@@ -637,10 +638,38 @@ function toggleLang(){
 const LS = {
   products:'ub_products', sales:'ub_sales', acct:'ub_acct', survey:'ub_survey'
 };
-let products = load(LS.products, []);
-let sales    = load(LS.sales, []);
-let acct     = load(LS.acct, {bank:'', num:'', holder:''});
-let survey   = load(LS.survey, {});
+/* ---- 저장된 값 검사: 모양이 맞는 것만 씀 ---- */
+const ID_RE = /^[a-z0-9]{1,40}$/i;
+const IMG_RE = /^data:image\/(jpeg|png|webp|gif);base64,[A-Za-z0-9+\/=]+$/;
+const num = v => { const n = (typeof v==='string' && v.trim()!=='') ? Number(v) : v; return (typeof n==='number' && isFinite(n)) ? n : NaN; };
+const str = (v, n=200) => typeof v==='string' ? v.slice(0, n) : '';
+const okId = v => ID_RE.test(v) ? String(v) : Date.now().toString(36) + Math.random().toString(36).slice(2,7);   // 모양이 이상한 번호는 새로 붙임
+function cleanProduct(p){
+  if(!p || typeof p!=='object') return null;
+  const price = num(p.price), stock = num(p.stock);
+  if(!str(p.name) || isNaN(price) || price<0 || isNaN(stock)) return null;
+  return {id:okId(p.id), name:str(p.name), price, stock:Math.trunc(stock), image:(typeof p.image==='string' && IMG_RE.test(p.image)) ? p.image : null};
+}
+function cleanSale(s){
+  if(!s || typeof s!=='object' || !Array.isArray(s.items)) return null;
+  const ts = num(s.ts), total = num(s.total);
+  if(isNaN(ts) || isNaN(total)) return null;
+  const items = s.items.map(i=>{
+    if(!i || typeof i!=='object') return null;
+    const price = num(i.price), qty = num(i.qty);
+    if(isNaN(price) || isNaN(qty)) return null;
+    return {pid:ID_RE.test(i.pid) ? String(i.pid) : '', name:str(i.name), price, qty:Math.trunc(qty)};
+  });
+  if(items.some(x=>!x)) return null;
+  return {id:okId(s.id), ts, items, total, method:['현금','카드','계좌이체'].includes(s.method) ? s.method : '현금'};
+}
+function cleanAcct(a){ a = (a && typeof a==='object') ? a : {}; const o = {bank:str(a.bank,60), num:str(a.num,60), holder:str(a.holder,60)}; if(typeof a.qr==='string' && IMG_RE.test(a.qr)) o.qr = a.qr; return o; }
+function cleanSurvey(v){ return (v && typeof v.qr==='string' && IMG_RE.test(v.qr)) ? {qr:v.qr} : {}; }
+
+let products = load(LS.products, []).map(cleanProduct).filter(Boolean);
+let sales    = load(LS.sales, []).map(cleanSale).filter(Boolean);
+let acct     = cleanAcct(load(LS.acct, null));
+let survey   = cleanSurvey(load(LS.survey, null));
 let cart     = {};            // productId -> qty
 let payMethod = null;
 let editingId = null;
@@ -659,7 +688,7 @@ function load(k, fallback){
 }
 function save(k, v){
   try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
-  catch(e){ toast('저장 공간이 부족합니다'); return false; }
+  catch(e){ toast(EN ? 'Not saved: storage is full. Remove some product photos and try again.' : '저장하지 못했습니다. 저장 공간이 가득 찼습니다. 상품 사진을 몇 개 지우고 다시 해 주십시오.'); return false; }
 }
 const won = n => n.toLocaleString('ko-KR') + (EN ? '' : '원');   // 영어 화면은 나라마다 돈이 달라 단위를 붙이지 않음
 const cents = n => Math.round(n*100)/100;
@@ -723,9 +752,9 @@ function renderCart(){
     r.className = 'c-row';
     r.innerHTML = `<div class="cn">${esc(p.name)}</div>
       <div class="cq">
-        <button type="button" aria-label="${T('빼기')}" onclick="chQty('${id}',-1)">−</button>
+        <button type="button" aria-label="${T('빼기')}" data-click="chQty|${id}|-1">−</button>
         <span>${q}</span>
-        <button type="button" aria-label="${T('더하기')}" onclick="chQty('${id}',1)">+</button>
+        <button type="button" aria-label="${T('더하기')}" data-click="chQty|${id}|1">+</button>
       </div>
       <div class="cp">${won(p.price*q)}</div>`;
     rows.appendChild(r);
@@ -774,14 +803,19 @@ function checkout(){
   const total = sub;
   if(!items.length){ toast('담은 상품이 없습니다'); clearCart(); return; }
 
+  const sale = { id:uid(), ts:Date.now(), items, total, method:payMethod };
+  sales.push(sale);
+  if(!save(LS.sales, sales)){ sales.pop(); return; }          // 기록을 못 남기면 재고도 그대로, 담은 상품도 그대로
+  const before = products.map(p=>p.stock);
   ids.forEach(id=>{
     const p = products.find(x=>x.id===id);
     if(p) p.stock -= cart[id];
   });
-  save(LS.products, products);
-
-  sales.push({ id:uid(), ts:Date.now(), items, total, method:payMethod });
-  save(LS.sales, sales);
+  if(!save(LS.products, products)){                             // 재고 저장 실패 → 판매 기록도 되돌림
+    products.forEach((p,i)=>{ p.stock = before[i]; });
+    sales = sales.filter(x=>x.id!==sale.id); save(LS.sales, sales);
+    return;
+  }
 
   clearCart();
   renderTodayTotal();
@@ -801,13 +835,13 @@ function renderInv(){
     r.className = 'inv-row';
     r.innerHTML = `
       <div class="inv-thumb">${p.image ? `<img src="${p.image}" alt="${esc(p.name)}">` : ''}</div>
-      <div class="in" onclick="openProductModal('${p.id}')"><b>${esc(p.name)}</b><small>${won(p.price)}</small></div>
+      <div class="in" data-click="openProductModal|${p.id}"><b>${esc(p.name)}</b><small>${won(p.price)}</small></div>
       <div class="stk">
-        <button type="button" aria-label="${T('재고 빼기')}" onclick="chStock('${p.id}',-1)">−</button>
+        <button type="button" aria-label="${T('재고 빼기')}" data-click="chStock|${p.id}|-1">−</button>
         <span class="n ${p.stock<=0?'zero':''}">${p.stock}</span>
-        <button type="button" aria-label="${T('재고 더하기')}" onclick="chStock('${p.id}',1)">+</button>
+        <button type="button" aria-label="${T('재고 더하기')}" data-click="chStock|${p.id}|1">+</button>
       </div>
-      <button class="btn btn-sm" onclick="openProductModal('${p.id}')">${T('수정')}</button>`;
+      <button class="btn btn-sm" data-click="openProductModal|${p.id}">${T('수정')}</button>`;
     box.appendChild(r);
   });
 }
@@ -844,13 +878,14 @@ function saveProduct(){
   if(isNaN(price) || price<0){ toast('가격을 확인해 주십시오'); return; }
   if(isNaN(stock) || stock<0){ toast('재고 수량을 확인해 주십시오'); return; }
   const image = pendingProductImage || null;
+  const backup = JSON.stringify(products);
   if(editingId){
     const p = products.find(x=>x.id===editingId);
     if(p){ p.name=name; p.price=price; p.stock=stock; p.image=image; }
   }else{
     products.push({id:uid(), name, price, stock, image});
   }
-  if(!save(LS.products, products)) return;
+  if(!save(LS.products, products)){ products = JSON.parse(backup); return; }
   closeProductModal();
   renderInv(); renderGrid(); renderCart();
   toast('저장됨');
@@ -1143,7 +1178,7 @@ function renderLog(){
         <span class="la">${s.total.toLocaleString('ko-KR')}</span>
       </div>
       <div class="li">${itemsTxt}</div>
-      <div class="lr-bottom"><button class="btn btn-sm" onclick="undoSale('${s.id}')">${T('판매 취소 (재고 되돌리기)')}</button></div>`;
+      <div class="lr-bottom"><button class="btn btn-sm" data-click="undoSale|${s.id}">${T('판매 취소 (재고 되돌리기)')}</button></div>`;
     box.appendChild(r);
   });
 }
@@ -1157,7 +1192,7 @@ function undoSale(id){
       if(p) p.stock += it.qty; else missing++;
     });
     sales = sales.filter(x=>x.id!==id);
-    save(LS.sales, sales); save(LS.products, products);
+    if(!(save(LS.sales, sales) && save(LS.products, products))){ products = load(LS.products, []).map(cleanProduct).filter(Boolean); sales = load(LS.sales, []).map(cleanSale).filter(Boolean); renderLog(); renderInv(); renderGrid(); renderTodayTotal(); return; }
     renderLog(); renderInv(); renderGrid(); renderTodayTotal();
     toast(missing ? '판매 취소됨 (지운 상품의 재고는 그대로)' : '판매 취소됨');
   }, '판매 취소하기');
@@ -1171,10 +1206,11 @@ function exportCSV(){
     const d = new Date(s.ts);
     const dt = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
     const items = s.items.map(i=>`${i.name} x${i.qty}(${i.price})`).join(' / ');
-    csv += `${dt},${T(s.method)},"${items.replace(/"/g,'""')}",${s.total}\n`;
+    csv += `${dt},${T(s.method)},"${csvSafe(items).replace(/"/g,'""')}",${s.total}\n`;
   });
   downloadFile(csv, `${T('판매노트_판매기록_')}${dateStamp()}.csv`, 'text/csv');
 }
+function csvSafe(v){ v = String(v); return /^[=+\-@\t\r]/.test(v) ? "'" + v : v; }   // 엑셀이 수식으로 실행하지 않게
 function backupJSON(){
   const data = JSON.stringify({app:'salesnote', products, sales, acct, survey, exported:new Date().toISOString()}, null, 2);
   downloadFile(data, `판매노트_백업_${dateStamp()}.json`, 'application/json');
@@ -1186,13 +1222,15 @@ function restoreJSON(ev){
   r.onload = ()=>{
     let d; try{ d = JSON.parse(r.result); }catch(e){ d = null; }
     if(!d || !Array.isArray(d.products) || !Array.isArray(d.sales)){ toast('판매노트 백업 파일이 아닙니다'); return; }
+    const np = d.products.map(cleanProduct).filter(Boolean), ns = d.sales.map(cleanSale).filter(Boolean);
+    if(np.length !== d.products.length || ns.length !== d.sales.length){ toast('백업 파일이 손상되었거나 판매노트 파일이 아닙니다'); return; }
     openConfirm('백업 불러오기', '지금 이 기기에 있는 상품·재고·판매 기록·계좌가 백업 파일 내용으로 바뀝니다.', ()=>{
-      products = d.products; sales = d.sales;
-      acct = (d.acct && typeof d.acct==='object') ? d.acct : {bank:'', num:'', holder:''};
-      survey = (d.survey && typeof d.survey==='object') ? d.survey : {};
+      const old = {products, sales, acct, survey};
+      products = np; sales = ns; acct = cleanAcct(d.acct); survey = cleanSurvey(d.survey);
       cart = {};
+      if(save(LS.products, products) && save(LS.sales, sales) && save(LS.acct, acct) && save(LS.survey, survey)){ location.reload(); return; }
+      ({products, sales, acct, survey} = old);                  // 하나라도 실패하면 원래대로
       save(LS.products, products); save(LS.sales, sales); save(LS.acct, acct); save(LS.survey, survey);
-      location.reload();
     }, '불러오기');
   };
   r.readAsText(f);
@@ -1260,6 +1298,20 @@ document.addEventListener('keydown', e=>{
   renderGrid(); renderCart(); renderInv(); renderTodayTotal();
 })();
 
+
+/* ================= 버튼 연결 (HTML 안 onclick 대신, 보안 설정 때문에) ================= */
+document.addEventListener('click', e=>{
+  const bd = e.target.closest('[data-backdrop]');
+  if(bd && e.target===bd){ window[bd.dataset.backdrop](); return; }
+  const el = e.target.closest('[data-click]');
+  if(el){ const [f, ...a] = el.dataset.click.split('|'); window[f](...a.map(x=>/^-?\d+$/.test(x) ? +x : x)); return; }
+  const pk = e.target.closest('[data-pick]');
+  if(pk) document.getElementById(pk.dataset.pick).click();
+});
+document.addEventListener('change', e=>{
+  const f = e.target.dataset && e.target.dataset.change;
+  if(f) window[f](e);
+});
 </script>
 </body>
 </html>
