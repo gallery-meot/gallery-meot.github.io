@@ -1,7 +1,7 @@
 // Supabase Edge Function: welcome-mail
 // 로그인한 사람이 처음 한 번만 가입 안내 메일을 받는다. 가입한 지 하루 안의 계정에만 보낸다.
 // - 로그인 페이지가 로그인 직후 이 함수를 부른다 (Authorization: Bearer <access_token>).
-// - 보낸 시각은 app_metadata.welcome_sent_at 에 적는다. 이용자가 고칠 수 없는 칸이라 두 번 가지 않는다.
+// - 두 번 가지 않게 DB 표 mail_log(사용자+메일 종류 고유)에 먼저 자리를 잡고 보낸다. 보낸 시각은 app_metadata.welcome_sent_at 에도 적는다.
 // - 안내 메일이라 광고 문구를 넣지 않는다. 홍보가 들어가면 수신 동의자에게만, 제목에 (광고)를 붙여야 한다.
 // 필요한 비밀 값 (Supabase 대시보드 > Edge Functions > Secrets 에서 사용자가 직접 넣음):
 //   RESEND_API_KEY  — Resend 에서 만든 키
@@ -140,18 +140,45 @@ Deno.serve(async (req) => {
     return Response.json({ skipped: "old_account" }, { headers: h });
   }
 
-  // 먼저 적어 두고 보낸다 (동시에 두 번 불려도 한 번만 가도록). 실패하면 되돌린다.
-  const now = new Date().toISOString();
-  await admin.auth.admin.updateUserById(user.id, { app_metadata: { ...user.app_metadata, welcome_sent_at: now } });
+  // 발송 기록 표(mail_log)에 자리를 먼저 잡은 요청만 보낸다. 사용자+메일 종류가 고유라 동시에 두 번 불려도 한 번만 잡힌다.
+  // 실패했던 것, 또는 10분 넘게 '보내는 중'으로 멈춘 것(응답을 못 받은 경우)만 다시 잡을 수 있다.
+  // 다시 보낼 때도 Resend 멱등 키가 같아 24시간 안에는 메일이 한 통만 나간다.
+  const KIND = "welcome";
+  const claim = await admin.from("mail_log").insert({ user_id: user.id, kind: KIND }).select("kind");
+  if (claim.error) {
+    if (claim.error.code !== "23505") return Response.json({ error: "log_failed" }, { status: 500, headers: h });
+    const stale = new Date(Date.now() - 10 * 60 * 1000).toISOString();
+    const again = await admin.from("mail_log")
+      .update({ status: "sending", created_at: new Date().toISOString() })
+      .eq("user_id", user.id).eq("kind", KIND)
+      .or(`status.eq.failed,and(status.eq.sending,created_at.lt."${stale}")`)
+      .select("kind");
+    if (again.error) return Response.json({ error: "log_failed" }, { status: 500, headers: h });
+    if (!again.data?.length) return Response.json({ skipped: "already_sent" }, { headers: h });
+  }
 
-  const r = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { "Authorization": `Bearer ${Deno.env.get("RESEND_API_KEY")}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: FROM, to: [user.email], reply_to: REPLY_TO, subject: SUBJECT, html: HTML, text: TEXT }),
-  });
+  let r: Response;
+  try {
+    r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${Deno.env.get("RESEND_API_KEY")}`,
+        "Content-Type": "application/json",
+        "Idempotency-Key": `${KIND}/${user.id}`,
+      },
+      body: JSON.stringify({ from: FROM, to: [user.email], reply_to: REPLY_TO, subject: SUBJECT, html: HTML, text: TEXT }),
+    });
+  } catch (_e) {
+    // 보냈는지 알 수 없음: '보내는 중'으로 둔다. 10분 뒤 다시 불리면 같은 멱등 키로 다시 시도한다.
+    return Response.json({ error: "send_unknown" }, { status: 502, headers: h });
+  }
   if (!r.ok) {
-    await admin.auth.admin.updateUserById(user.id, { app_metadata: { ...user.app_metadata, welcome_sent_at: null } });
+    await admin.from("mail_log").update({ status: "failed" }).eq("user_id", user.id).eq("kind", KIND);
     return Response.json({ error: "send_failed", status: r.status }, { status: 502, headers: h });
   }
+  const now = new Date().toISOString();
+  await admin.from("mail_log").update({ status: "sent", sent_at: now }).eq("user_id", user.id).eq("kind", KIND);
+  // 예전 방식 표시도 남긴다(이 함수를 되돌려도 두 번 가지 않게).
+  await admin.auth.admin.updateUserById(user.id, { app_metadata: { ...user.app_metadata, welcome_sent_at: now } });
   return Response.json({ sent: true }, { headers: h });
 });
