@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5mJeTN8Kg4YdIpnswXbJgbXcGlQ1IxVjsHofJ4neok='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AJxTskskGdsqGJZ9YIpJMwMSs9mXradSeEXC74N6vxY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -165,6 +165,18 @@ label.f small,.opt{font-weight:400;color:var(--muted)}
 .inv-row .stk .n.zero::after{content:" 품절";font-size:12px;font-weight:600}
 html[lang=en] .inv-row .stk .n.zero::after{content:" out"}
 .data-btns{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.set-hint{font-size:14px;color:var(--muted);text-align:center;margin:4px 0 8px}
+.set-hint .btn.link{min-height:44px;padding:0 0 0 4px;color:var(--ink);font-weight:700;font-size:14px;vertical-align:middle}
+.set-sheet{padding-top:16px}
+.set-h{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}
+.set-h h3{margin:0}
+.set-sec{border-top:1px solid var(--line);padding:16px 0}
+.set-h + .set-sec{border-top:0;padding-top:8px}
+.set-sec:last-child{padding-bottom:0}
+.set-t{font-size:16px;font-weight:700}
+.set-d{font-size:14px;color:var(--muted);line-height:1.5;margin-top:2px}
+.set-st{text-align:right;margin-top:8px;min-height:18px}
+.data-btns .btn.danger{margin-top:8px}
 
 /* ---------- 기록 ---------- */
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
@@ -262,7 +274,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 
 <header>
   <a class="brand" href="../" aria-label="gallery MEOT 첫 화면"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span class="title">판매노트</span></a>
-  <div class="head-r"><div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div><a class="meot-hbtn" href="guide/">사용법</a><button type="button" class="meot-hbtn" id="langBtn" data-click="toggleLang">EN</button></div>
+  <div class="head-r"><div id="todayTotal"><small>오늘 매출</small><span id="todayTotalV">0</span></div><button type="button" class="meot-hbtn" data-click="openSet">설정</button><a class="meot-hbtn" href="guide/">사용법</a><button type="button" class="meot-hbtn" id="langBtn" data-click="toggleLang">EN</button></div>
 </header>
 
 <nav class="tabs" aria-label="화면 고르기">
@@ -311,54 +323,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
     <div id="invRows" class="mt14"></div>
   </div>
 
-  <div class="card">
-    <h2 class="section-label">계좌 정보</h2>
-    <label class="f" for="setBank">은행명</label>
-    <input id="setBank" placeholder="예: 카카오뱅크">
-    <label class="f" for="setAcct">계좌번호</label>
-    <input id="setAcct" placeholder="예: 3333-01-1234567" inputmode="numeric">
-    <label class="f" for="setHolder">예금주</label>
-    <input id="setHolder" placeholder="예: 홍길동">
-
-    <label class="f">QR 코드 이미지 <small>(선택 · 토스, 카카오페이 등)</small></label>
-    <div class="qr-slot">
-      <img id="qrPreview" alt="QR 미리보기" style="display:none">
-      <div id="qrPlaceholder" class="qr-empty">아직 QR 이미지가 없습니다</div>
-    </div>
-    <input type="file" id="qrFile" accept="image/*" style="display:none" data-change="handleQrUpload">
-    <div class="btnrow">
-      <button type="button" class="btn btn-sm" data-pick="qrFile">QR 이미지 선택</button>
-      <button type="button" class="btn btn-sm danger" id="qrRemoveBtn" data-click="removeQr" style="display:none">삭제</button>
-    </div>
-
-    <button type="button" class="btn mt14" style="width:100%" data-click="saveAcct">계좌 정보 저장</button>
-  </div>
-
-  <div class="card">
-    <h2 class="section-label">선주문 받기 QR</h2>
-    <label class="f">선주문 받기 QR 이미지</label>
-    <div class="qr-slot">
-      <img id="surveyQrImgPreview" alt="선주문 QR 미리보기" style="display:none">
-      <div id="surveyQrImgPlaceholder" class="qr-empty">아직 QR 이미지가 없습니다</div>
-    </div>
-    <input type="file" id="surveyQrFile" accept="image/*" style="display:none" data-change="handleSurveyQrUpload">
-    <div class="btnrow">
-      <button type="button" class="btn btn-sm" data-pick="surveyQrFile">QR 이미지 선택</button>
-      <button type="button" class="btn btn-sm danger" id="surveyQrRemoveBtn" data-click="removeSurveyQr" style="display:none">삭제</button>
-    </div>
-  </div>
-
-  <div class="card">
-    <h2 class="section-label">기록 받기·지우기</h2>
-    <div class="data-btns">
-      <button type="button" class="btn" data-click="exportCSV">판매 기록 엑셀로 받기</button>
-      <button type="button" class="btn" data-click="backupJSON">전체 백업 받기</button>
-      <button type="button" class="btn" data-pick="restoreFile">백업 불러오기</button>
-      <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" data-change="restoreJSON">
-      <button type="button" class="btn danger" data-click="confirmReset">판매 기록 모두 지우기</button>
-    </div>
-    <p class="note">판매 기록은 이 기기에만 저장됩니다. 행사가 끝나면 엑셀로 꼭 받아 두십시오.</p>
-  </div>
+  <p class="set-hint">계좌·QR·백업은 위쪽 <button type="button" class="btn link" data-click="openSet">설정</button>에 있습니다.</p>
 </section>
 
 <!-- ============ 기록 ============ -->
@@ -371,8 +336,11 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
     <div class="stat"><small>카드</small><div class="v" id="stCard">0</div></div>
   </div>
   <div class="card">
-    <h2 class="section-label">판매 기록</h2>
-    <div id="logRows"><div class="empty">아직 판매 기록이 없습니다</div></div>
+    <div class="row-between">
+      <h2 class="section-label">판매 기록</h2>
+      <button type="button" class="btn btn-sm" data-click="exportCSV">엑셀로 받기</button>
+    </div>
+    <div id="logRows" class="mt14"><div class="empty">아직 판매 기록이 없습니다</div></div>
   </div>
 </section>
 
@@ -422,7 +390,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 <div class="overlay" id="surveyOverlay" data-backdrop="closeSurvey">
   <div id="surveyCard" class="info-card" role="dialog" aria-modal="true" aria-label="선주문 받기 QR">
     <div class="tag">선주문 받기 QR</div>
-    <div class="holder mt8" id="surveyEmptyMsg" style="display:none">재고 탭에서 QR 이미지를 등록해 주십시오</div>
+    <div class="holder mt8" id="surveyEmptyMsg" style="display:none">설정에서 QR 이미지를 넣어 주십시오</div>
     <div class="qr-wrap" id="surveyQrWrap" style="display:none">
       <img id="surveyQrPopup" alt="선주문 받기 QR 코드">
     </div>
@@ -432,7 +400,63 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
   </div>
 </div>
 
-<!-- 상품 추가·수정 -->
+<!-- 설정: 계좌·QR·백업 -->
+<div class="overlay" id="setOverlay" data-backdrop="closeSet">
+  <div class="modal set-sheet" role="dialog" aria-modal="true" aria-labelledby="setTitle">
+    <div class="set-h"><h3 id="setTitle">설정</h3><button type="button" class="btn btn-sm" data-click="closeSet">닫기</button></div>
+  <div class="set-sec">
+    <h3 class="set-t">계좌</h3>
+    <p class="set-d">‘계좌번호 보기’를 누르면 손님에게 이 계좌가 크게 뜹니다. 적으면 바로 저장됩니다.</p>
+    <label class="f" for="setBank">은행명</label>
+    <input id="setBank" placeholder="예: 카카오뱅크">
+    <label class="f" for="setAcct">계좌번호</label>
+    <input id="setAcct" placeholder="예: 3333-01-1234567" inputmode="numeric">
+    <label class="f" for="setHolder">예금주</label>
+    <input id="setHolder" placeholder="예: 홍길동">
+
+    <label class="f">QR 코드 이미지 <small>(선택 · 토스, 카카오페이 등)</small></label>
+    <div class="qr-slot">
+      <img id="qrPreview" alt="QR 미리보기" style="display:none">
+      <div id="qrPlaceholder" class="qr-empty">아직 QR 이미지가 없습니다</div>
+    </div>
+    <input type="file" id="qrFile" accept="image/*" style="display:none" data-change="handleQrUpload">
+    <div class="btnrow">
+      <button type="button" class="btn btn-sm" data-pick="qrFile">QR 이미지 선택</button>
+      <button type="button" class="btn btn-sm danger" id="qrRemoveBtn" data-click="removeQr" style="display:none">삭제</button>
+    </div>
+
+    <p class="set-st"><span class="meot-st" id="acctSt" role="status"></span></p>
+  </div>
+
+  <div class="set-sec">
+    <h3 class="set-t">선주문 받기 QR</h3>
+    <label class="f">선주문 받기 QR 이미지</label>
+    <div class="qr-slot">
+      <img id="surveyQrImgPreview" alt="선주문 QR 미리보기" style="display:none">
+      <div id="surveyQrImgPlaceholder" class="qr-empty">아직 QR 이미지가 없습니다</div>
+    </div>
+    <input type="file" id="surveyQrFile" accept="image/*" style="display:none" data-change="handleSurveyQrUpload">
+    <div class="btnrow">
+      <button type="button" class="btn btn-sm" data-pick="surveyQrFile">QR 이미지 선택</button>
+      <button type="button" class="btn btn-sm danger" id="surveyQrRemoveBtn" data-click="removeSurveyQr" style="display:none">삭제</button>
+    </div>
+  </div>
+
+  <div class="set-sec">
+    <h3 class="set-t">기록 받기·지우기</h3>
+    <div class="data-btns">
+      <button type="button" class="btn" data-click="exportCSV">판매 기록 엑셀로 받기</button>
+      <button type="button" class="btn" data-click="backupJSON">전체 백업 받기</button>
+      <button type="button" class="btn" data-pick="restoreFile">백업 불러오기</button>
+      <input type="file" id="restoreFile" accept="application/json,.json" style="display:none" data-change="restoreJSON">
+      <button type="button" class="btn danger" data-click="confirmReset">판매 기록 모두 지우기</button>
+    </div>
+    <p class="note">판매 기록은 이 기기에만 저장됩니다. 행사가 끝나면 엑셀로 꼭 받아 두십시오.</p>
+  </div>
+  </div>
+</div>
+
+<!-- 상품 추가/수정 -->
 <div class="overlay" id="prodOverlay" data-backdrop="closeProductModal">
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="prodModalTitle">
     <h3 id="prodModalTitle">상품 추가</h3>
@@ -536,7 +560,7 @@ const EN_TEXT = {
   "QR로 바로 송금하기":"Scan to pay",
   "계좌번호 복사":"Copy number",
   "닫기":"Close",
-  "재고 탭에서 QR 이미지를 등록해 주십시오":"Add a QR image in the Stock tab",
+  "설정에서 QR 이미지를 넣어 주십시오":"Add a QR image in Settings",
   "선주문 받기 QR 코드":"Pre-order QR code",
   "상품 추가":"Add product",
   "상품 수정":"Edit product",
@@ -580,7 +604,15 @@ const EN_TEXT = {
   "삭제됨":"Deleted",
   "계좌 정보 저장됨":"Account saved",
   "은행 이름 없음":"No bank name",
-  "재고 탭에서 계좌를 설정해 주십시오":"Add your account in the Stock tab",
+  "설정에서 계좌를 넣어 주십시오":"Add your account in Settings",
+  "설정":"Settings",
+  "계좌":"Bank account",
+  "‘계좌번호 보기’를 누르면 손님에게 이 계좌가 크게 뜹니다. 적으면 바로 저장됩니다.":"Tap ‘Bank account’ below to show this to the buyer. Changes save as you type.",
+  "계좌·QR·백업은 위쪽":"Account, QR and backup are in",
+  "에 있습니다.":"at the top.",
+  "엑셀로 받기":"Download for Excel",
+  "이 기기에 저장됨":"Saved on this device",
+  "저장하지 못함":"Not saved",
   "계좌번호가 없습니다":"No account number",
   "복사됨":"Copied",
   "복사가 안 됩니다. 번호를 길게 눌러 복사해 주십시오":"Couldn't copy. Press and hold the number to copy it",
@@ -648,6 +680,7 @@ function toggleLang(){
   try{ localStorage.setItem(LANG_KEY, EN ? 'en' : 'ko'); }catch(e){}
   applyLang();
   renderGrid(); renderCart(); renderInv(); renderLog();
+  const st = document.getElementById('acctSt'); if(st.textContent) acctSaved(st.dataset.s!=='err');
 }
 /* ================= state ================= */
 const LS = {
@@ -985,11 +1018,12 @@ function readAcctFields(){
 function saveAcct(){
   readAcctFields();
   clearTimeout(acctTimer); acctTimer = null;
-  if(save(LS.acct, acct)) toast('계좌 정보 저장됨');
+  const ok = save(LS.acct, acct); acctSaved(ok); if(ok) toast('계좌 정보 저장됨');
 }
 /* 계좌 칸은 적는 대로 자동 저장(버튼은 그대로 둠) */
 let acctTimer = null;
-function autoSaveAcct(){ readAcctFields(); acctTimer = null; save(LS.acct, acct); }
+function acctSaved(ok){ const st = document.getElementById('acctSt'); st.dataset.s = ok ? '' : 'err'; st.textContent = T(ok ? '이 기기에 저장됨' : '저장하지 못함'); }
+function autoSaveAcct(){ readAcctFields(); acctTimer = null; acctSaved(save(LS.acct, acct)); }
 ['setBank','setAcct','setHolder'].forEach(id=>{
   const el = document.getElementById(id);
   el.addEventListener('input', ()=>{ clearTimeout(acctTimer); acctTimer = setTimeout(autoSaveAcct, 500); });
@@ -1010,7 +1044,7 @@ function openAcct(){
     document.getElementById('qHolder').value = acct.holder || '';
   }
   document.getElementById('acctBank').textContent   = acct.bank || T('은행 이름 없음');
-  document.getElementById('acctNum').textContent    = acct.num || T('재고 탭에서 계좌를 설정해 주십시오');
+  document.getElementById('acctNum').textContent    = acct.num || T('설정에서 계좌를 넣어 주십시오');
   document.getElementById('acctNum').classList.toggle('empty', !acct.num);
   document.getElementById('acctCopyBtn').disabled = !acct.num;
   document.getElementById('acctHolder').textContent = acct.holder ? T('예금주') + ' · ' + acct.holder : '';
@@ -1041,6 +1075,13 @@ function quickAcct(){
   document.getElementById('setHolder').value = document.getElementById('qHolder').value.trim();
   saveAcct();
   openAcct();
+}
+function openSet(){
+  document.getElementById('setOverlay').classList.add('on');
+}
+function closeSet(){
+  flushAcct();
+  document.getElementById('setOverlay').classList.remove('on');
 }
 function closeAcct(){
   document.getElementById('acctOverlay').classList.remove('on');
@@ -1340,7 +1381,8 @@ function toast(msg){
 }
 document.addEventListener('keydown', e=>{
   if(e.key==='Escape'){
-    closeAcct(); closeSurvey(); closeProductModal(); closeConfirm();
+    if(document.getElementById('confirmOverlay').classList.contains('on')||document.getElementById('prodOverlay').classList.contains('on')){ closeProductModal(); closeConfirm(); return; }
+    closeAcct(); closeSurvey(); closeSet();
   }
 });
 
@@ -1350,6 +1392,7 @@ document.addEventListener('keydown', e=>{
   document.getElementById('setBank').value   = acct.bank || '';
   document.getElementById('setAcct').value   = acct.num || '';
   document.getElementById('setHolder').value = acct.holder || '';
+  if(acct.num || acct.bank) acctSaved(true);
   document.getElementById('todayTotal').style.display = 'none';
   renderQrPreview();
   renderSurveyQrPreview();
@@ -1360,7 +1403,7 @@ document.addEventListener('keydown', e=>{
 /* ================= 폰 뒤로가기: 열린 창만 닫기 ================= */
 /* 창이 열리면 방문 기록을 한 칸 쌓고, 뒤로가기를 누르면 맨 위 창만 닫는다. 버튼으로 닫으면 쌓은 칸을 되돌린다. */
 (function(){
-  const CLOSE = {acctOverlay:closeAcct, surveyOverlay:closeSurvey, prodOverlay:()=>closeProductModal(), confirmOverlay:closeConfirm};
+  const CLOSE = {setOverlay:closeSet, acctOverlay:closeAcct, surveyOverlay:closeSurvey, prodOverlay:()=>closeProductModal(), confirmOverlay:closeConfirm};
   const open = ()=>[...document.querySelectorAll('.overlay.on')];
   let depth = 0, skip = 0, raf = 0;
   function sync(){
