@@ -100,28 +100,6 @@ header a.home{display:inline-flex}
   header img{height:26px}.card .pic{flex-basis:88px}.card .links{gap:6px}.card .links .go,.card .links .help{padding:0 11px;font-size:13px}
   .soon-img .badge{left:6px;padding:3px 7px;font-size:11px}
 }
-
-/* 홈 카드: 상자 없이 그림 → 이름 → 설명 → 캡션 → 사용법 (디자인 기준 v1) */
-.card{position:relative;display:flex;flex-direction:column;background:none;border:0;border-radius:0;overflow:visible;color:inherit}
-.card .pic img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:0;background:var(--panel)}
-.card .b{padding:12px 0 0;display:flex;flex-direction:column;align-items:flex-start}
-.card a.go{font-size:18px;font-weight:700;color:var(--ink);text-decoration:none;line-height:1.4;margin:0;padding:0;background:none;border:0;min-height:0}
-.card a.go::after{content:"";position:absolute;inset:0}
-.card:hover a.go{text-decoration:underline;text-underline-offset:4px}
-.card .hook{display:block;font-size:15px;font-weight:400;color:var(--ink);line-height:1.5;margin:2px 0 0;word-break:keep-all}
-.card .cap{display:block;font-size:14px;color:var(--muted);line-height:1.5;margin-top:4px;word-break:keep-all}
-.card a.help{position:relative;z-index:1;display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-size:14px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
-.card a.help:hover{color:var(--ink)}
-.grid{gap:40px 24px}
-@media(max-width:560px){
-  .grid{gap:24px}
-  .card{flex-direction:row;align-items:flex-start}
-  .card .pic{flex:0 0 120px}
-  .card .pic img{aspect-ratio:4/3;height:auto}
-  .card .b{padding:0 0 0 14px;min-width:0}
-  .card a.go{font-size:17px}
-  .card a.help{min-height:40px}
-}
 </style>
 <link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/">
@@ -135,25 +113,25 @@ header a.home{display:inline-flex}
     <p data-en="From planning a show to logging sales. Easy for anyone, free.">전시 준비부터 판매 기록까지. 누구나 쉽게, 무료.</p>
   </section>
   <div class="grid">
-    <div class="card">
-      <div class="pic"><img src="img/home/simulator.jpg" width="800" height="600" alt="작품 네 점을 실제 크기로 건 전시장 벽" data-en-alt="Four artworks hung at true size on a gallery wall"></div>
-      <div class="b"><a class="go" href="exhibition-simulator/" target="_blank" rel="noopener" data-en="Exhibition Simulator">전시 시뮬레이터</a><span class="hook" data-en="Hang your works on a wall and print the plan.">작품을 벽에 걸어 보고 배치도로 인쇄합니다.</span><span class="cap" data-en="True-size layout · Plan PDF · 3D view">실제 크기 배치 · 배치도 PDF · 3D 보기</span><a class="help" href="exhibition-simulator/guide/" data-en="How to use">사용법</a></div>
+    <div class="card has-links">
+      <div class="pic"><img src="sim.png" alt="3D로 본 전시장 벽에 작품이 걸린 모형" data-en-alt="Artworks hung on gallery walls, seen in 3D"></div>
+      <div class="b"><b data-en="Exhibition Simulator">전시 시뮬레이터</b><span class="hook" data-en="Hang your works on a wall and print the plan.">작품을 벽에 걸어 보고 배치도로 인쇄합니다.</span><ul class="feat"><li data-en="True-to-size layout">실제 크기 배치</li><li data-en="3D view">3D 전시장</li><li data-en="Install plan PDF">배치도 PDF</li><li data-en="Artwork list (Excel)">작품 목록 엑셀</li></ul><div class="links"><a class="go" href="exhibition-simulator/" target="_blank" rel="noopener" data-en="Open">열기</a><a class="help" href="exhibition-simulator/guide/" data-en="How to use">사용법</a></div></div>
     </div>
-    <div class="card">
-      <div class="pic"><img src="img/home/salesnote.jpg" width="800" height="600" alt="상품 세 개와 담은 상품이 보이는 판매노트 판매 화면" data-en-alt="The Sales Note sell screen with three products and a cart"></div>
-      <div class="b"><a class="go" href="salesnote/" target="_blank" rel="noopener" data-en="Sales Note">판매노트</a><span class="hook" data-en="Log what you sold and what you were paid at your booth.">부스에서 판 작품과 받은 돈을 폰에 적어 둡니다.</span><span class="cap" data-en="Sales log · Stock · Saved on this device">판매 기록 · 재고 · 내 기기에만 저장</span><a class="help" href="salesnote/guide/" data-en="How to use">사용법</a></div>
+    <div class="card has-links">
+      <div class="pic"><img src="salesnote.svg" alt="판매 화면이 켜진 포스기와 영수증" data-en-alt="A point-of-sale terminal with a receipt"></div>
+      <div class="b"><b data-en="Sales Note">판매노트</b><span class="hook" data-en="Log what you sold and what you were paid at your booth.">부스에서 판 작품과 받은 돈을 폰에 적어 둡니다.</span><ul class="feat"><li data-en="Sales log">판매 기록</li><li data-en="Stock">재고 관리</li><li data-en="Show account number">계좌번호 보여 주기</li><li data-en="Excel export">엑셀 저장</li></ul><span class="calm" data-en="Records stay on this device.">기록은 이 기기에만 저장됩니다.</span><div class="links"><a class="go" href="salesnote/" target="_blank" rel="noopener" data-en="Open">열기</a><a class="help" href="salesnote/guide/" data-en="How to use">사용법</a></div></div>
     </div>
-    <div class="card">
-      <div class="pic"><img src="img/home/canvas-size.jpg" width="800" height="600" alt="170cm 사람 옆에 15호, 20호, 25호 캔버스를 나란히 그린 크기 비교" data-en-alt="15, 20 and 25 canvases drawn next to a 170cm person"></div>
-      <div class="b"><a class="go" href="canvas-size/" data-en="Canvas Size Chart">캔버스 호수 크기표</a><span class="hook" data-en="Look up Korean canvas sizes in cm.">10호, 30호, 100호가 몇 cm인지 바로 봅니다.</span><span class="cap" data-en="No. 0–500 · F·P·M·S · Next to a person">0~500호 · F·P·M·S형 · 사람과 크기 비교</span></div>
+    <div class="card has-links">
+      <div class="pic"><img src="canvas-size.svg" alt="10호부터 100호까지 겹쳐 그린 캔버스 크기 비교" data-en-alt="Canvas sizes from No. 10 to No. 100 compared"></div>
+      <div class="b"><b data-en="Canvas Size Chart">캔버스 호수 크기표</b><span class="hook" data-en="Look up Korean canvas sizes in cm.">10호, 30호, 100호가 몇 cm인지 바로 봅니다.</span><ul class="feat"><li data-en="No. 0 to 500">0~500호</li><li data-en="F · P · M · S">F·P·M·S형</li><li data-en="Next to a person">사람과 크기 비교</li></ul><div class="links"><a class="go" href="canvas-size/" data-en="Open (Korean)">열기</a></div></div>
     </div>
-    <div class="card">
-      <div class="pic"><img src="img/home/artwork-pouch.jpg" width="800" height="600" alt="속봉투와 겉봉투를 자를 곳과 접을 곳을 cm로 그린 전개도" data-en-alt="Cut and fold plans for the inner sleeve and outer pouch in cm" loading="lazy"></div>
-      <div class="b"><a class="go" href="artwork-pouch/" data-en="DIY Artwork Pouch">작품 포장 파우치 만들기</a><span class="hook" data-en="Enter your artwork size and see what size to cut.">작품 크기를 넣으면 자를 크기가 나옵니다.</span><span class="cap" data-en="Cutting sizes · How-to video · 3D view">자르는 크기 · 만드는 영상 · 3D 보기</span></div>
+    <div class="card has-links">
+      <div class="pic"><img src="artwork-pouch/og.jpg" style="object-position:94% 50%" alt="흰 속봉투에 들어가는 캔버스 작품과 완성된 은박 파우치" data-en-alt="A canvas going into a white sleeve, next to a finished foil pouch" loading="lazy"></div>
+      <div class="b"><b data-en="DIY Artwork Pouch">작품 포장 파우치 만들기</b><span class="hook" data-en="Enter your artwork size and see what size to cut.">작품 크기를 넣으면 자를 크기가 나옵니다.</span><ul class="feat"><li data-en="Cutting sizes">자르는 크기</li><li data-en="How-to video">만드는 영상</li><li data-en="3D view">3D로 보기</li></ul><div class="links"><a class="go" href="artwork-pouch/" data-en="Open">열기</a></div></div>
     </div>
-    <div class="card">
-      <div class="pic"><img src="img/home/inroom.jpg" width="800" height="600" alt="소파 위 벽에 작품이 실제 크기로 걸린 거실" data-en-alt="An artwork hung at true size above a sofa" loading="lazy"></div>
-      <div class="b"><a class="go" href="inroom/" target="_blank" rel="noopener" data-en="InRoom">인룸</a><span class="hook" data-en="Show collectors how your art looks on a real wall.">내 작품이 걸린 모습을 실제 크기로 만들어 보여 줍니다.</span><span class="cap" data-en="True size · 22 example rooms · Save image">실제 크기 · 예시 공간 22곳 · 이미지 저장</span><a class="help" href="inroom/guide/" data-en="How to use">사용법</a></div>
+    <div class="card has-links">
+      <div class="pic"><img src="inroom/guide/img/result.jpg" alt="소파 위 벽에 예시 작품이 실제 크기로 걸린 거실 이미지" data-en-alt="An example artwork hung at true size above a sofa" loading="lazy"></div>
+      <div class="b"><b data-en="InRoom">인룸</b><span class="hook" data-en="Show collectors how your art looks on a real wall.">내 작품이 걸린 모습을 실제 크기로 만들어 보여 줍니다.</span><ul class="feat"><li data-en="True size">실제 크기</li><li data-en="22 example rooms">예시 공간 22곳</li><li data-en="Your own room photo">내 공간 사진</li><li data-en="Save image">이미지 저장</li></ul><div class="links"><a class="go" href="inroom/" target="_blank" rel="noopener" data-en="Open">열기</a><a class="help" href="inroom/guide/" data-en="How to use">사용법</a></div></div>
     </div>
   </div>
   <div class="nl" id="nlBox" hidden>
