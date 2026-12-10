@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-ejBRvKBeyNr+p+bj4jvcxEQLEcG9jYIxbsolNVv/MG8='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-cGvhAYQt/qUjkm4ZEFmpuKlWXUxYmY2rMk2TmJZO/JQ='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -73,6 +73,9 @@ input[type=number]{width:76px;border:1px solid var(--meot-stone,#8c8c88);border-
 input[type=range]{flex:1;min-width:120px}
 select{border:1px solid var(--meot-stone,#8c8c88);border-radius:var(--meot-radius,8px);padding:5px 7px;background:#fff;max-width:100%}
 .note{font-size:12px;color:var(--muted);line-height:1.55;margin:6px 0 0}
+.temp-note{font-size:13px;line-height:1.5;color:#8a5a1c;background:#fbf3e6;border-radius:var(--meot-radius,8px);padding:8px 10px;margin:4px 0 8px}
+input.temp{border-style:dashed;border-color:#b98a4e}
+.tmp{font-weight:600;color:#8a5a1c}
 .warn{font-size:12px;color:var(--warn);line-height:1.5;margin:6px 0 0}
 .steps{display:flex;gap:6px;flex-wrap:wrap}
 .calbox{background:#f8f8f5;border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-top:8px}
@@ -129,6 +132,7 @@ footer.credit,footer.credit{font-size:12px}
   <a class="brand" href="../" title="gallery MEOT"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="InRoom">인룸</span></a>
   <span class="sub" data-en="Show how your art looks on a wall, at true size">작품이 걸린 모습을 실제 크기로 보여 주기</span>
   <span class="sp"></span>
+  <button class="btn primary" id="addTop" data-en="+ Add your artwork photo">＋ 내 작품 사진 넣기</button>
   <button class="btn primary" id="saveBtn" data-en="Download image">이미지 받기</button>
   <button class="btn" id="sendBtn" hidden data-en="Share image">이미지 공유</button>
   <a class="meot-hbtn" id="guideLink" href="guide/" data-en="Guide">사용법</a>
@@ -190,6 +194,7 @@ footer.credit,footer.credit{font-size:12px}
         <label data-en="H" for="hCm">세로</label><input type="number" id="hCm" min="5" max="600" step="0.1"><span>×</span>
         <label data-en="W" for="wCm">가로</label><input type="number" id="wCm" min="5" max="600" step="0.1"><span>cm</span>
       </div>
+      <p class="temp-note" id="sizeTemp" hidden data-en="This size is a guess from the photo shape. Enter the real height and width, or pick a canvas size.">사진 비율로 잡은 임시 크기입니다. 실제 세로·가로를 적거나 호수를 골라 주십시오.</p>
       <div class="row">
         <label><input type="checkbox" class="meot-chk" id="lock" checked> <span data-en="Keep photo ratio">사진 비율 유지</span></label>
         <button class="btn sm" id="rotBtn" data-en="Swap H/W">세로·가로 바꾸기</button>
@@ -419,13 +424,14 @@ async function drawCredit(c){
   c.drawImage(im,x,y,lw,lh);c.restore();
 }
 function draw(){
+  outState();
   if(!S.bg)return;
   saveSoon();
   if(cv.width!==S.bw||cv.height!==S.bh){cv.width=S.bw;cv.height=S.bh;}
   render(ctx,true,showGuides());
   const hgt=heights(),o=frameOuter();
   $('#readout').innerHTML=[
-    [TR('액자까지 크기','Size with frame'),`${HW(o.w,o.h)} cm`],
+    [TR('액자까지 크기','Size with frame'),`${HW(o.w,o.h)} cm`+(S.art.guess&&S.art.img?` <span class="tmp">${TR('(임시)','(guess)')}</span>`:'')],
     [TR('바닥에서 가운데까지','Floor to middle'),`${fmt(hgt.ctr)} cm`],
     [TR('바닥에서 아래 끝','Floor to bottom'),`${fmt(hgt.bottom)} cm`],
     [TR('바닥에서 위 끝','Floor to top'),`${fmt(hgt.top)} cm`],
@@ -469,7 +475,8 @@ function syncUI(){
   const mh=matchHosu(a);if(mh&&mh[0]!==ctype){ctype=mh[0];fillHosu();}
   $('#ctype').value=ctype;$('#hosu').value=mh?String(mh[1]):'';
   $('#sum-room').textContent=S.room?TR(S.room.ko,S.room.en):TR('내 공간 사진','My room photo');
-  $('#sum-art').textContent=(mh?`${HOSU[mh[1]][0]}${mh[0]} · `:'')+`${HW(a.w,a.h)} cm`;
+  const tmp=!!(a.guess&&a.img);$('#sizeTemp').hidden=!tmp;$('#wCm').classList.toggle('temp',tmp);$('#hCm').classList.toggle('temp',tmp);
+  $('#sum-art').textContent=(tmp?TR('임시 · ','Guess · '):'')+(mh?`${HOSU[mh[1]][0]}${mh[0]} · `:'')+`${HW(a.w,a.h)} cm`;
   $('#sum-hang').textContent=S.pl.mode==='above'?TR(`가구 위 ${fmt(S.pl.gap)} cm`,`${fmt(S.pl.gap)} cm above furniture`):TR(`가운데 ${fmt(S.pl.ctr)} cm`,`Middle at ${fmt(S.pl.ctr)} cm`);
   calWarn();
 }
@@ -515,22 +522,22 @@ async function setArt(file){
   try{const im=await loadImage(file,3000);S.art.img=im;keepImg('art',im,file);
     if($('#lock').checked){const r=im.naturalWidth/im.naturalHeight;
       // 긴 변 길이는 그대로 두고 사진 비율에 맞춤
-      const L=Math.max(S.art.w,S.art.h);if(r>=1){S.art.w=L;S.art.h=L/r;}else{S.art.h=L;S.art.w=L*r;}}
+      const L=Math.max(S.art.w,S.art.h);if(r>=1){S.art.w=L;S.art.h=L/r;}else{S.art.h=L;S.art.w=L*r;}S.art.guess=true;}
     syncUI();draw();}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}
 }
 async function setRoom(file){try{const im=await loadImage(file,4000);usePhoto(im);keepImg('room',im,file);}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}}
 $('#artBtn').onclick=()=>$('#artFile').click();
 $('#artFile').onchange=e=>{setArt(e.target.files[0]);e.target.value='';setSec('art',true);};
-$('#artClear').onclick=()=>{S.art.img=null;keepImg('art',null);syncUI();draw();};
+$('#artClear').onclick=()=>{S.art.img=null;delete S.art.guess;keepImg('art',null);syncUI();draw();};
 $('#roomBtn').onclick=()=>$('#roomFile').click();
 $('#roomFile').onchange=e=>{setRoom(e.target.files[0]);e.target.value='';};
-function applyHosu(i){const[L,sh]=hosuDims(i,ctype);const port=S.art.h>S.art.w;S.art.w=port?sh:L;S.art.h=port?L:sh;syncUI();draw();}
+function applyHosu(i){delete S.art.guess;const[L,sh]=hosuDims(i,ctype);const port=S.art.h>S.art.w;S.art.w=port?sh:L;S.art.h=port?L:sh;syncUI();draw();}
 $('#hosu').onchange=e=>{const i=e.target.value;if(i!=='')applyHosu(+i);};
 $('#ctype').onchange=e=>{const cur=$('#hosu').value;ctype=e.target.value;fillHosu();
   if(cur!=='')applyHosu(+cur);else{const i=HOSU.findIndex(r=>r[0]===20);$('#hosu').value=String(i);applyHosu(i);}};
 function sizeIn(which){
   const v=parseFloat($(which==='w'?'#wCm':'#hCm').value);if(!(v>=5&&v<=600))return;
-  const a=S.art;
+  const a=S.art;delete a.guess;
   if($('#lock').checked&&a.img){const r=a.img.naturalWidth/a.img.naturalHeight;if(which==='w'){a.w=v;a.h=v/r;}else{a.h=v;a.w=v*r;}}
   else a[which]=v;
   syncUI();draw();
@@ -642,7 +649,11 @@ const sendBtn=$('#sendBtn'),SEND_TXT=sendBtn.textContent;
 sendBtn.hidden=!CAN_SEND;
 /* 폰 화면에서는 저장·공유를 그림 바로 아래로 */
 const OUTMQ=matchMedia('(max-width:860px)'),saveBtn=$('#saveBtn');
-function placeOut(){if(OUTMQ.matches)$('#outRow').append(saveBtn,sendBtn);else $('#guideLink').before(saveBtn,sendBtn);}
+const addTop=$('#addTop');addTop.onclick=()=>$('#artFile').click();
+function placeOut(){if(OUTMQ.matches)$('#outRow').append(addTop,saveBtn,sendBtn);else $('#guideLink').before(addTop,saveBtn,sendBtn);}
+/* 작품 사진을 넣기 전에는 '내 작품 사진 넣기'가 첫 검정 버튼, 받기는 흰 버튼 */
+function outState(){const has=!!S.art.img;$('#addTop').hidden=has;$('#saveBtn').classList.toggle('primary',has);}
+outState();
 OUTMQ.addEventListener('change',placeOut);placeOut();
 sendBtn.onclick=()=>{sendBtn.textContent=SEND_TXT;sendImage(makeImage,()=>{sendBtn.textContent=TR('한 번 더 누릅니다','Tap again');},saveFile);};
 document.addEventListener('pointerdown',e=>{if(sendReady&&!sendBtn.contains(e.target)){sendReady=null;sendBtn.textContent=SEND_TXT;}},true);
@@ -666,7 +677,7 @@ async function keepImg(k,im,file){imgBusy++;irSt(EN?'Saving…':'저장 중…',
 function saveNow(){clearTimeout(saveT);saveT=0;if(restoring)return;
   const a=S.art;
   try{localStorage.setItem(SKEY,JSON.stringify({room:S.room?S.room.id:'photo',cal:S.room?null:S.cal,
-    art:{w:a.w,h:a.h,frame:a.frame,mat:a.mat,has:!!a.img},pl:S.pl,ctype,lock:$('#lock').checked}));irStDone();}
+    art:{w:a.w,h:a.h,frame:a.frame,mat:a.mat,has:!!a.img,guess:!!a.guess},pl:S.pl,ctype,lock:$('#lock').checked}));irStDone();}
   catch(e){irSt(EN?'Not saved — press Save again':'저장 안 됨 · 다시 눌러 주십시오','err');}}
 function saveSoon(){if(restoring)return;clearTimeout(saveT);irSt(EN?'Saving…':'저장 중…','ing');saveT=setTimeout(saveNow,400);}
 $('#irSave').addEventListener('click',()=>{if(imgFail){imgFail=false;keepImg('art',S.art.img||null);if(S.room===null&&S.bg)keepImg('room',S.bg);}saveNow();});
@@ -687,7 +698,7 @@ function blobImg(b){return loadImage(b instanceof File?b:new File([b],'p.jpg',{t
   else await useRoom(ROOMS.find(r=>r.id===st.room)||ROOMS[0]);
   if(userActed)return done();
   const a=st.art||{},num=(v,lo,hi,d)=>typeof v==='number'&&v>=lo&&v<=hi?v:d;
-  S.art.w=num(a.w,5,600,S.art.w);S.art.h=num(a.h,5,600,S.art.h);S.art.mat=num(a.mat,0,30,0);
+  S.art.w=num(a.w,5,600,S.art.w);S.art.h=num(a.h,5,600,S.art.h);if(a.guess===true)S.art.guess=true;S.art.mat=num(a.mat,0,30,0);
   if(FRAMES[a.frame])S.art.frame=a.frame;
   S.art.img=artIm;
   if(st.pl&&typeof st.pl==='object'){const p=st.pl;if(p.mode==='above'||p.mode==='center')S.pl.mode=p.mode;

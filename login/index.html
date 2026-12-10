@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Sfh+Vy1bvNldUYa6B/7bEHMZnP3t3sQxF5Rh5DE3Jwk='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0h95OcBC+GLRsKL7rLM62CPMTbDTADKWfm9AAkYM35g='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>로그인/가입 · gallery MEOT</title>
@@ -21,7 +21,11 @@ label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-b
 input[type=email]{width:100%;min-height:48px;padding:0 14px;border:1px solid var(--meot-stone,#8c8c88);border-radius:var(--meot-radius,8px);font:inherit;font-size:16px;background:#fff;color:var(--ink)}
 input[type=email]:focus{outline:2px solid var(--ink);outline-offset:1px}
 .chk{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:14px;line-height:1.55;cursor:pointer}
-.chk input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--ink)}
+.chk{min-height:44px;padding:4px 0}.chk input{margin:2px 0 0;flex:none}
+.chk.need{background:#fbf3e6;border-radius:var(--meot-radius,8px);margin-left:-8px;padding:8px;margin-right:-8px}
+#agMsg{margin:4px 0 0}
+button.p.off{background:var(--line);color:var(--muted)}
+button.g.off{background:var(--meot-line,#e2e2dc)!important;border-color:var(--meot-line,#e2e2dc)!important;color:var(--meot-caption,#5d5d5a)!important}button.g.off svg,button.g.off img{filter:grayscale(1);opacity:.6}
 .chk small{display:block;color:var(--muted);font-size:13px}
 .chk a{color:var(--ink);font-weight:600}
 button.p{width:100%;min-height:50px;margin-top:22px;border:0;border-radius:var(--meot-radius,8px);background:var(--ink);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
@@ -51,15 +55,16 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
     <h1>로그인/가입</h1>
     <p class="lead">비밀번호는 필요 없습니다. 처음이면 자동으로 가입됩니다.</p>
     <form id="fm" novalidate>
-      <label class="chk"><input type="checkbox" class="meot-chk" id="agPv"><span>(필수) 만 14세 이상입니다.</span></label>
+      <label class="chk" id="agPvRow"><input type="checkbox" class="meot-chk" id="agPv"><span>(필수) 만 14세 이상입니다.</span></label>
+      <p class="msg err" id="agMsg" role="alert" hidden>먼저 ‘만 14세 이상입니다’에 체크해 주십시오.</p>
       <label class="chk"><input type="checkbox" class="meot-chk" id="agNl"><span>(선택) 새 도구·공모 소식 등 광고성 정보를 이메일로 받겠습니다.<small>안 골라도 로그인할 수 있습니다. 언제든 끌 수 있습니다.</small></span></label>
-      <button class="g" id="gBtn" type="button" disabled><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.8-6.8C35.9 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Google로 계속하기</button>
-      <button class="g k" id="kBtn" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.8-.8 3.2-.1.5.2.5.4.4.2-.1 2.9-2 4-2.7.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오로 계속하기</button>
-      <button class="g n" id="nBtn" type="button" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.27 3v9.07L7.73 3H3v18h4.73v-9.07L16.27 21H21V3z"/></svg>네이버 로그인</button>
+      <button class="g" id="gBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.8-6.8C35.9 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>Google로 계속하기</button>
+      <button class="g k" id="kBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.8-.8 3.2-.1.5.2.5.4.4.2-.1 2.9-2 4-2.7.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg>카카오로 계속하기</button>
+      <button class="g n" id="nBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M16.27 3v9.07L7.73 3H3v18h4.73v-9.07L16.27 21H21V3z"/></svg>네이버 로그인</button>
       <div class="or">또는 이메일로</div>
       <label class="f" for="em">이메일</label>
       <input type="email" id="em" autocomplete="email" inputmode="email" placeholder="name@example.com" required>
-      <button class="p" id="send" type="submit" disabled>로그인 링크 받기</button>
+      <button class="p" id="send" type="submit">로그인 링크 받기</button>
       <p class="msg" id="msgOut" role="status" aria-live="polite"></p>
       <p class="note">로그인하면 <a href="../terms/" target="_blank" rel="noopener">이용약관</a>이 적용되고, 이메일은 로그인과 저장 기능을 위해 <a href="../privacy/" target="_blank" rel="noopener">개인정보 처리방침</a>에 따라 처리됩니다.</p>
     </form>
@@ -157,10 +162,13 @@ async function syncUser(s){
   return {u,md};
 }
 /* 체크 상태에 맞춰 버튼 켜기. 브라우저가 뒤로 가기 등으로 체크를 되살려 둔 경우도 맞춤 */
-const agUpd=()=>{$('send').disabled=$('gBtn').disabled=$('kBtn').disabled=$('nBtn').disabled=!$('agPv').checked;};
+/* 체크 전 버튼은 흐리게만 두고 누를 수 있게 함 → 누르면 왜 안 되는지 체크 칸 옆에서 알려 줌 */
+const agUpd=()=>{const ok=$('agPv').checked;['send','gBtn','kBtn','nBtn'].forEach(i=>{$(i).classList.toggle('off',!ok);$(i).setAttribute('aria-disabled',String(!ok));});
+  if(ok){$('agMsg').hidden=true;$('agPvRow').classList.remove('need');}};
+const agNeed=()=>{$('agMsg').hidden=false;$('agPvRow').classList.add('need');$('agPv').focus();$('agPvRow').scrollIntoView({block:'center'});};
 $('agPv').addEventListener('change',agUpd);agUpd();addEventListener('pageshow',agUpd);
 const social=(btn,provider,label)=>$(btn).addEventListener('click',async()=>{
-  if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있습니다.','err');return;}
+  if(!$('agPv').checked){agNeed();return;}
   localStorage.setItem(PKEY,JSON.stringify({nl:$('agNl').checked,age_at:new Date().toISOString()}));
   $(btn).disabled=true;say($('msgOut'),label+'(으)로 이동하는 중…');
   try{await startOAuth(provider);}catch(e){$(btn).disabled=false;say($('msgOut'),'이 브라우저에서는 시작할 수 없습니다.','err');}
@@ -171,8 +179,8 @@ social('nBtn','custom:naver','네이버');
 $('fm').addEventListener('submit',async e=>{
   e.preventDefault();
   const em=$('em').value.trim();
+  if(!$('agPv').checked){agNeed();return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say($('msgOut'),'이메일 주소를 확인해 주십시오.','err');$('em').focus();return;}
-  if(!$('agPv').checked){say($('msgOut'),'만 14세 이상만 가입할 수 있습니다.','err');return;}
   const nl=$('agNl').checked,t=new Date().toISOString();
   $('send').disabled=true;say($('msgOut'),'보내는 중…');
   const redirect=location.origin+location.pathname;

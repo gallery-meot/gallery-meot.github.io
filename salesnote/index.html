@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dGN5QvWETnf4OE7kdNzut9Ok5y1ErmRdG+6YVHB+VoI='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-u5mJeTN8Kg4YdIpnswXbJgbXcGlQ1IxVjsHofJ4neok='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -226,6 +226,11 @@ footer.credit p{margin-top:0}
 .qr-wrap img{width:100%;max-width:240px;height:auto;display:block;margin:0 auto}
 .qr-wrap .qr-hint{font-size:14px;color:var(--muted);margin-top:8px}
 .info-card .row{display:flex;gap:8px;justify-content:center}
+.acct-setup{text-align:left;margin:0 0 18px}
+.acct-setup-t{margin:0 0 4px;font-size:15px;color:var(--ink);text-align:center}
+.acct-setup input{width:100%}
+#acctCard [hidden]{display:none!important}
+#acctCard.setup .bank,#acctCard.setup .num,#acctCard.setup .holder{display:none}
 .info-card .row .btn{flex:1}
 #copyMsg{font-size:14px;color:var(--ink);margin-top:10px;min-height:1.2em;font-weight:600}
 .modal h3{font-size:18px;font-weight:700;margin-bottom:4px}
@@ -395,9 +400,19 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
       <img id="acctQr" alt="송금 QR 코드">
       <div class="qr-hint">QR로 바로 송금하기</div>
     </div>
+    <div id="acctSetup" class="acct-setup" hidden>
+      <p class="acct-setup-t">아직 계좌가 없습니다. 여기서 바로 넣으십시오.</p>
+      <label class="f" for="qBank">은행명</label>
+      <input id="qBank" placeholder="예: 카카오뱅크" autocomplete="off">
+      <label class="f" for="qAcct">계좌번호</label>
+      <input id="qAcct" placeholder="예: 3333-01-1234567" inputmode="numeric" autocomplete="off">
+      <label class="f" for="qHolder">예금주</label>
+      <input id="qHolder" placeholder="예: 홍길동" autocomplete="off">
+    </div>
     <div class="row">
       <button type="button" class="btn" data-click="closeAcct">닫기</button>
       <button type="button" id="acctCopyBtn" class="btn primary" data-click="copyAcct">계좌번호 복사</button>
+      <button type="button" id="acctSetBtn" class="btn primary" data-click="quickAcct" hidden>저장하고 보기</button>
     </div>
     <div id="copyMsg" role="status"></div>
   </div>
@@ -514,6 +529,9 @@ const EN_TEXT = {
   "계좌 정보":"Bank account",
   "결제 금액":"Amount due",
   "계좌를 설정해 주십시오":"Add your account",
+  "아직 계좌가 없습니다. 여기서 바로 넣으십시오.":"No account yet. Add it here.",
+  "저장하고 보기":"Save and show",
+  "계좌번호를 넣어 주십시오":"Enter the account number",
   "송금 QR 코드":"Payment QR code",
   "QR로 바로 송금하기":"Scan to pay",
   "계좌번호 복사":"Copy number",
@@ -981,6 +999,16 @@ function flushAcct(){ if(acctTimer){ clearTimeout(acctTimer); autoSaveAcct(); } 
 addEventListener('pagehide', flushAcct);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') flushAcct(); });
 function openAcct(){
+  const empty = !acct.num, card = document.getElementById('acctCard');
+  card.classList.toggle('setup', empty);
+  document.getElementById('acctSetup').hidden = !empty;
+  document.getElementById('acctCopyBtn').hidden = empty;
+  document.getElementById('acctSetBtn').hidden = !empty;
+  if(empty){
+    document.getElementById('qBank').value = acct.bank || '';
+    document.getElementById('qAcct').value = '';
+    document.getElementById('qHolder').value = acct.holder || '';
+  }
   document.getElementById('acctBank').textContent   = acct.bank || T('은행 이름 없음');
   document.getElementById('acctNum').textContent    = acct.num || T('재고 탭에서 계좌를 설정해 주십시오');
   document.getElementById('acctNum').classList.toggle('empty', !acct.num);
@@ -1003,6 +1031,16 @@ function openAcct(){
   }
   document.getElementById('copyMsg').textContent = '';
   document.getElementById('acctOverlay').classList.add('on');
+}
+/* 계좌가 없을 때 '계좌번호 보기' 안에서 바로 넣기 → 재고 탭 칸과 같은 곳에 저장 */
+function quickAcct(){
+  const n = document.getElementById('qAcct');
+  if(!n.value.trim()){ n.focus(); toast('계좌번호를 넣어 주십시오'); return; }
+  document.getElementById('setBank').value   = document.getElementById('qBank').value.trim();
+  document.getElementById('setAcct').value   = n.value.trim();
+  document.getElementById('setHolder').value = document.getElementById('qHolder').value.trim();
+  saveAcct();
+  openAcct();
 }
 function closeAcct(){
   document.getElementById('acctOverlay').classList.remove('on');
