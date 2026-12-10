@@ -22,10 +22,10 @@
 html,body{margin:0;height:100%}
 body{font-family:Pretendard,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased;display:flex;flex-direction:column}
 button,input,select{font:inherit;color:inherit}
-.top{min-height:52px;display:flex;align-items:center;gap:6px;padding:8px 14px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
-.brand{font-weight:700;font-size:14px;letter-spacing:-.01em;margin-right:10px;display:flex;align-items:center;gap:8px;white-space:nowrap;color:inherit;text-decoration:none}
-.brand-mark{width:22px;height:22px;display:block;flex:none}
-.top .btn{padding:6px 10px;border-radius:var(--meot-radius,8px);font-size:13px}
+/* 머리줄 모양은 공통 .meot-head·.meot-brand */
+.top{flex:none}
+.brand{margin-right:10px}
+.top .btn{min-height:40px;padding:6px 12px;border-radius:var(--meot-radius,8px);font-size:13px}
 .btn.ghost{border-color:transparent;background:transparent}
 .btn.ghost:hover:not(:disabled){background:#ecebe6}
 .top .sub{color:var(--muted);font-size:13px}
@@ -105,8 +105,8 @@ footer.credit{flex:none;font-size:11px;color:var(--muted);text-align:center;padd
   .top .sub{display:none}
   .outrow{display:flex;gap:8px;margin-top:10px}
   .outrow .btn{flex:1;min-height:44px;font-size:15px}
-  .top{gap:4px;padding:6px 10px;min-height:46px}
-  .brand{margin-right:auto;font-size:13.5px;gap:6px}
+  .top{gap:4px}
+  .brand{margin-right:auto}
   footer.credit{font-size:10px;padding:4px 8px}
   .credit .tip{margin-left:8px}.credit .tip2{margin-left:6px}
 }
@@ -126,8 +126,8 @@ footer.credit,footer.credit{font-size:12px}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "인룸 InRoom", "url": "https://gallerymeot.com/inroom/", "applicationCategory": "DesignApplication", "operatingSystem": "Web browser", "inLanguage": ["ko", "en"], "description": "작가가 자기 작품을 실제 크기로 집·공간 사진 벽에 걸어 이미지로 만들어, 컬렉터와 관람객에게 걸린 모습을 보여 주는 무료 도구.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://gallerymeot.com/#org"}}</script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="../" title="gallery MEOT"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="InRoom">인룸</span></a>
+<header class="top meot-head">
+  <a class="brand meot-brand" href="../" title="gallery MEOT"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="InRoom">인룸</span></a>
   <span class="sub" data-en="Show how your art looks on a wall, at true size">작품이 걸린 모습을 실제 크기로 보여 주기</span>
   <span class="sp"></span>
   <button class="btn primary" id="addTop" data-en="+ Add your artwork photo">＋ 내 작품 사진 넣기</button>

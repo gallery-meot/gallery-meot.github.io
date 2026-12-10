@@ -120,7 +120,7 @@ hr.s{border:0;border-top:1px solid var(--meot-line);margin:20px 0}
   <p class="lead">모든 도구가 같이 쓰는 모양을 한 화면에 모았습니다. 공통 파일(<code>meot.css</code>)을 고치면 이 화면도 바로 바뀝니다. 사이트에는 올라가지 않는 내부용 페이지입니다.</p>
   <div class="legend"><span><span class="tag c">공통</span> meot.css에 있음 · 모든 페이지가 같이 씀</span><span><span class="tag p">따로</span> 페이지마다 따로 만들어 둠 · 공통으로 옮길 후보</span></div>
 
-  <section class="sec" id="head"><h2>머리줄 <span class="tag p">따로</span></h2>
+  <section class="sec" id="head"><h2>머리줄 <span class="tag c">공통</span></h2>
     <p class="d">한 가지 모양: 바탕 paper + 아래 1px 선. 왼쪽 로고 마크 + 도구 이름(누르면 첫 화면), 오른쪽 글자 버튼 '설정 · 사용법 · EN'(순서 고정). 폰에서 버튼이 많으면 테두리 '메뉴' 하나로 묶습니다. 저장이 있는 도구는 바로 아래 저장 줄.</p>
     <div class="cell" style="width:100%;gap:16px">
       <span class="lab">도구 · PC</span>
@@ -130,7 +130,7 @@ hr.s{border:0;border-top:1px solid var(--meot-line);margin:20px 0}
       <span class="lab">폰 · 버튼이 많을 때</span>
       <div class="frame" style="max-width:375px"><div class="hd"><a class="brand" href="#head"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span class="title">전시 시뮬레이터</span></a><button class="menu">메뉴</button></div><div class="body-ph">작업 화면</div></div>
     </div>
-    <p class="note"><b>지금 상태:</b> 12/10에 모든 도구의 머리줄 모양을 맞췄습니다. 다만 CSS는 페이지마다 따로 들고 있어서 공통 파일로 옮길 후보입니다. 첫 화면만 로고 전체를 씁니다.</p>
+    <p class="note"><b>지금 상태:</b> 12/10 공통 파일로 옮겼습니다. 도구는 <code>.meot-head</code>, 사용법·크기표·파우치는 <code>.meot-head meot-head--doc</code>, 이름 링크는 <code>.meot-brand</code>. 테두리 버튼은 높이 40. 판매노트는 같은 값으로 따로 들고 있습니다.</p>
   </section>
 
   <section class="sec" id="tabbar"><h2>아래 탭 <span class="tag p">따로</span></h2>
