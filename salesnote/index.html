@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-AJxTskskGdsqGJZ9YIpJMwMSs9mXradSeEXC74N6vxY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-g2+EMweaBsrJAoiGm2Mrwnq0PnohZnv/bG5/uRqbMEg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -115,6 +115,7 @@ label.f small,.opt{font-weight:400;color:var(--muted)}
 .p-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .p-btn .nm{font-weight:700;font-size:15px;line-height:1.35;margin-bottom:4px;word-break:keep-all}
 .p-btn .pr{font-size:15px;color:var(--ink)}
+.p-btn .sk{font-size:13px;color:var(--muted);margin-top:2px}
 .p-btn .st{position:absolute;top:8px;right:8px;background:var(--ink);color:#fff;font-size:12px;font-weight:700;padding:3px 8px;border-radius:4px}
 .p-btn.out{background:var(--bg)}
 .p-btn.out .nm,.p-btn.out .pr{color:var(--muted)}
@@ -138,6 +139,8 @@ label.f small,.opt{font-weight:400;color:var(--muted)}
 .paygrid button{padding:0 4px}
 .paygrid button.sel{border:2px solid var(--ink);font-weight:700;background:var(--panel)}
 #checkoutBtn{width:100%;min-height:52px;font-size:17px}
+#payTag{font-weight:600}
+button[hidden]{display:none!important}
 #cartSummary .link{width:100%;margin-top:4px}
 .empty{text-align:center;color:var(--muted);padding:24px 0;font-size:15px;line-height:1.6}
 .empty .btn{margin-top:14px}
@@ -150,6 +153,8 @@ label.f small,.opt{font-weight:400;color:var(--muted)}
 .qr-slot img{max-width:160px;max-height:160px;display:block;background:#fff;padding:6px;border:1px solid var(--line)}
 .img-slot img{max-width:140px;max-height:140px;display:block;background:#fff;border:1px solid var(--line);object-fit:cover}
 .qr-empty,.img-empty{color:var(--muted);font-size:14px}
+.img-slot[data-pick]{cursor:pointer}.img-slot[data-pick]:hover{border-color:var(--ink)}
+.img-slot[data-pick]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 
 /* ---------- 재고 ---------- */
@@ -159,7 +164,8 @@ label.f small,.opt{font-weight:400;color:var(--muted)}
 .inv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .inv-row .in{flex:1;min-width:0;cursor:pointer}
 .inv-row .in b{display:block;font-size:15px;word-break:keep-all}
-.inv-row .in small{color:var(--muted);font-size:14px}
+.inv-row .in small{display:block;color:var(--muted);font-size:14px;white-space:nowrap}
+.inv-row .in .ed{display:inline-block;margin-top:2px;font-size:14px;font-weight:600;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .inv-row .stk{display:flex;align-items:center;gap:4px}
 .inv-row .stk .n{min-width:36px;text-align:center;font-weight:700}
 .inv-row .stk .n.zero::after{content:" 품절";font-size:12px;font-weight:600}
@@ -208,6 +214,9 @@ footer.credit p{margin-top:0}
 }
 #fabBar button{flex:1;min-width:0;min-height:52px;font-size:16px;font-weight:700}
 @media (min-width:768px){#fabBar{bottom:0;padding-bottom:12px}}
+#fabBar[hidden]{display:none}
+body.nofab{padding-bottom:calc(var(--tabh) + 16px + var(--safe))}
+@media (min-width:768px){body.nofab{padding-bottom:40px}}
 
 /* ---------- 띄우는 창 ---------- */
 .overlay{
@@ -253,11 +262,15 @@ footer.credit p{margin-top:0}
 /* ---------- 알림 ---------- */
 #toast{
   position:fixed;left:50%;transform:translateX(-50%);z-index:200;
-  bottom:calc(var(--tabh) + var(--safe) + 74px);
+  bottom:calc(var(--tabh) + var(--safe) + 80px);
   background:var(--ink);color:#fff;font-weight:600;font-size:15px;border-radius:var(--r);
   padding:12px 18px;display:none;max-width:calc(100vw - 32px);text-align:center;
 }
-@media (min-width:768px){#toast{bottom:84px}}
+@media (min-width:768px){#toast{bottom:84px}body.nofab #toast{bottom:24px}}
+body.nofab #toast{bottom:calc(var(--tabh) + var(--safe) + 12px)}
+#toast.act{display:none;align-items:center;gap:12px;padding:4px 6px 4px 18px;width:max-content}
+#toast.act.show{display:flex}
+#toast .tb{min-height:44px;padding:0 12px;border:0;border-radius:6px;background:#fff;color:var(--ink);font-weight:700;font-size:15px;cursor:pointer;white-space:nowrap}
 #toast.show{display:block}
 .mt8{margin-top:8px}.mt14{margin-top:14px}
 .row-between{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -288,8 +301,11 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 <!-- ============ 판매 ============ -->
 <section id="tab-pos" class="tab on">
   <div class="card">
-    <h2 class="section-label">상품 고르기</h2>
-    <div id="productGrid"></div>
+    <div class="row-between" id="posHead">
+      <h2 class="section-label">상품 고르기</h2>
+      <button type="button" class="btn btn-sm" id="posAddBtn" data-click="openProductModal">+ 상품 추가</button>
+    </div>
+    <div id="productGrid" class="mt14"></div>
     <div id="noProducts" class="empty" style="display:none">
       <p>아직 상품이 없습니다.</p>
       <button type="button" class="btn primary" data-click="openProductModal">+ 첫 상품 넣기</button>
@@ -307,7 +323,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
         <button type="button" class="btn" id="pay-계좌이체" data-click="setPay|계좌이체">계좌이체</button>
         <button type="button" class="btn" id="pay-카드" data-click="setPay|카드">카드</button>
       </div>
-      <button type="button" class="btn primary" id="checkoutBtn" data-click="checkout">판매 기록하기</button>
+      <button type="button" class="btn primary" id="checkoutBtn" data-click="checkout">판매 기록하기<span id="payTag"></span></button>
       <button type="button" class="btn link" data-click="clearCart">장바구니 비우기</button>
     </div>
   </div>
@@ -468,9 +484,9 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
     <input id="pmStock" type="number" min="0" step="1" inputmode="numeric" placeholder="예: 20">
 
     <label class="f">상품 이미지 <small>(선택)</small></label>
-    <div class="img-slot">
+    <div class="img-slot" data-pick="pmImgFile" role="button" tabindex="0" aria-label="사진 고르기">
       <img id="pmImgPreview" alt="상품 이미지 미리보기" style="display:none">
-      <div id="pmImgPlaceholder" class="img-empty">이미지 없음</div>
+      <div id="pmImgPlaceholder" class="img-empty">눌러서 사진 고르기</div>
     </div>
     <input type="file" id="pmImgFile" accept="image/*" style="display:none" data-change="handleProductImageUpload">
     <div class="btnrow">
@@ -574,6 +590,10 @@ const EN_TEXT = {
   "(선택)":"(optional)",
   "상품 이미지 미리보기":"Product image preview",
   "이미지 없음":"No image",
+  "눌러서 사진 고르기":"Tap to choose a photo",
+  "사진 고르기":"Choose a photo",
+  "되돌리기":"Undo",
+  "되돌림 · 담은 상품은 그대로입니다":"Undone · items are back in the cart",
   "이미지 선택":"Choose image",
   "취소":"Cancel",
   "저장":"Save",
@@ -680,6 +700,7 @@ function toggleLang(){
   try{ localStorage.setItem(LANG_KEY, EN ? 'en' : 'ko'); }catch(e){}
   applyLang();
   renderGrid(); renderCart(); renderInv(); renderLog();
+  updatePayBtns();
   const st = document.getElementById('acctSt'); if(st.textContent) acctSaved(st.dataset.s!=='err');
 }
 /* ================= state ================= */
@@ -719,7 +740,11 @@ let sales    = load(LS.sales, []).map(cleanSale).filter(Boolean);
 let acct     = cleanAcct(load(LS.acct, null));
 let survey   = cleanSurvey(load(LS.survey, null));
 let cart     = {};            // productId -> qty
-let payMethod = null;
+const LAST_PAY = 'ub_lastpay';   // 지난번 결제 수단(미리 골라 두기)
+const PAYS = ['현금','계좌이체','카드'];
+let lastPay = (()=>{ try{ const v = localStorage.getItem(LAST_PAY); return PAYS.includes(v) ? v : null; }catch(e){ return null; } })();
+let payMethod = lastPay;
+let curTab = 'pos';
 let editingId = null;
 let pendingProductImage = null; // 상품 등록/수정 모달에서 임시로 들고 있는 이미지(base64)
 
@@ -744,6 +769,7 @@ const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,7
 
 /* ================= tabs ================= */
 function showTab(t){
+  curTab = t;
   ['pos','inv','log'].forEach(x=>{
     document.getElementById('tab-'+x).classList.toggle('on', x===t);
     document.getElementById('tabBtn-'+x).classList.toggle('on', x===t);
@@ -751,6 +777,14 @@ function showTab(t){
   document.getElementById('todayTotal').style.display = (t==='pos') ? 'none' : 'block';
   if(t==='log') renderLog();
   if(t==='inv') renderInv();
+  updateFab();
+}
+/* 아래 큰 버튼: 판매 탭에 상품이 있을 때만. 선주문 QR은 이미지를 넣었을 때만 */
+function updateFab(){
+  const show = curTab==='pos' && products.length>0;
+  document.getElementById('fabBar').hidden = !show;
+  document.getElementById('surveyFab').hidden = !survey.qr;
+  document.body.classList.toggle('nofab', !show);
 }
 
 /* ================= POS ================= */
@@ -759,6 +793,7 @@ function renderGrid(){
   const none = document.getElementById('noProducts');
   g.innerHTML = '';
   none.style.display = products.length ? 'none' : 'block';
+  document.getElementById('posAddBtn').hidden = !products.length;
   products.forEach(p=>{
     const inCart = cart[p.id] || 0;
     const left = p.stock - inCart;
@@ -768,6 +803,7 @@ function renderGrid(){
     b.innerHTML = `${p.image ? `<div class="p-thumb"><img src="${p.image}" alt=""></div>` : ''}
       <div class="nm">${esc(p.name)}</div>
       <div class="pr">${p.price.toLocaleString('ko-KR')}</div>
+      ${left>0 ? `<div class="sk">${EN ? left+' left' : '재고 '+left}</div>` : ''}
       ${left<=0 ? `<div class="st">${T('품절')}</div>` : ''}`;
     b.onclick = ()=>{
       const cur = cart[p.id] || 0;          // 클릭 시점의 실제 수량
@@ -777,6 +813,7 @@ function renderGrid(){
     };
     g.appendChild(b);
   });
+  updateFab();
 }
 
 function renderCart(){
@@ -820,7 +857,7 @@ function chQty(id, d){
 }
 
 function clearCart(){
-  cart = {}; payMethod = null;
+  cart = {}; payMethod = lastPay;
   updatePayBtns(); renderGrid(); renderCart();
 }
 
@@ -833,6 +870,7 @@ function updatePayBtns(){
   ['현금','계좌이체','카드'].forEach(m=>{
     document.getElementById('pay-'+m).classList.toggle('sel', payMethod===m);
   });
+  document.getElementById('payTag').textContent = payMethod ? ' · ' + T(payMethod) : '';
 }
 
 function checkout(){
@@ -865,9 +903,22 @@ function checkout(){
     return;
   }
 
+  lastPay = sale.method;
+  try{ localStorage.setItem(LAST_PAY, lastPay); }catch(e){}
+  const cartBefore = {...cart};
   clearCart();
   renderTodayTotal();
-  toast(`${EN ? 'Sale recorded' : '판매 기록됨'} · ${won(total)}`);
+  toastAct(`${EN ? 'Sale recorded' : '판매 기록됨'} · ${won(total)}`, '되돌리기', ()=>{
+    if(!sales.some(x=>x.id===sale.id)) return;
+    revertSale(sale);
+    if(!(save(LS.sales, sales) && save(LS.products, products))){ products = load(LS.products, []).map(cleanProduct).filter(Boolean); sales = load(LS.sales, []).map(cleanSale).filter(Boolean); }
+    cart = {};
+    Object.keys(cartBefore).forEach(id=>{ const p = products.find(x=>x.id===id); if(p) cart[id] = Math.min(cartBefore[id], p.stock); });
+    payMethod = sale.method; updatePayBtns();
+    renderGrid(); renderCart(); renderInv(); renderTodayTotal();
+    if(curTab==='log') renderLog();
+    toast('되돌림 · 담은 상품은 그대로입니다');
+  });
 }
 
 /* ================= inventory ================= */
@@ -883,13 +934,12 @@ function renderInv(){
     r.className = 'inv-row';
     r.innerHTML = `
       <div class="inv-thumb">${p.image ? `<img src="${p.image}" alt="${esc(p.name)}">` : ''}</div>
-      <div class="in" data-click="openProductModal|${p.id}"><b>${esc(p.name)}</b><small>${won(p.price)}</small></div>
+      <div class="in" data-click="openProductModal|${p.id}" role="button" tabindex="0"><b>${esc(p.name)}</b><small>${won(p.price)}</small><span class="ed">${T('수정')}</span></div>
       <div class="stk">
         <button type="button" aria-label="${T('재고 빼기')}" data-click="chStock|${p.id}|-1">−</button>
         <span class="n ${p.stock<=0?'zero':''}">${p.stock}</span>
         <button type="button" aria-label="${T('재고 더하기')}" data-click="chStock|${p.id}|1">+</button>
-      </div>
-      <button class="btn btn-sm" data-click="openProductModal|${p.id}">${T('수정')}</button>`;
+      </div>`;
     box.appendChild(r);
   });
 }
@@ -1225,6 +1275,7 @@ function removeSurveyQr(){
   });
 }
 function renderSurveyQrPreview(){
+  if(typeof updateFab==='function') updateFab();
   const img = document.getElementById('surveyQrImgPreview');
   const ph  = document.getElementById('surveyQrImgPlaceholder');
   const rm  = document.getElementById('surveyQrRemoveBtn');
@@ -1281,16 +1332,21 @@ function renderLog(){
     box.appendChild(r);
   });
 }
+/* 판매 한 건을 지우고 재고를 되돌린다. 못 찾은(지운) 상품 수를 돌려준다 */
+function revertSale(s){
+  let missing = 0;
+  s.items.forEach(it=>{
+    const p = products.find(x=>x.id===it.pid) || products.find(x=>x.name===it.name);
+    if(p) p.stock += it.qty; else missing++;
+  });
+  sales = sales.filter(x=>x.id!==s.id);
+  return missing;
+}
 function undoSale(id){
   const s = sales.find(x=>x.id===id);
   if(!s) return;
   openConfirm('판매 취소', EN ? `Delete this sale of ${won(s.total)} and put the items back in stock?` : `${won(s.total)} 판매 기록을 지우고 재고를 되돌리시겠습니까?`, ()=>{
-    let missing = 0;
-    s.items.forEach(it=>{
-      const p = products.find(x=>x.id===it.pid) || products.find(x=>x.name===it.name);
-      if(p) p.stock += it.qty; else missing++;
-    });
-    sales = sales.filter(x=>x.id!==id);
+    const missing = revertSale(s);
     if(!(save(LS.sales, sales) && save(LS.products, products))){ products = load(LS.products, []).map(cleanProduct).filter(Boolean); sales = load(LS.sales, []).map(cleanSale).filter(Boolean); renderLog(); renderInv(); renderGrid(); renderTodayTotal(); return; }
     renderLog(); renderInv(); renderGrid(); renderTodayTotal();
     toast(missing ? '판매 취소됨 (지운 상품의 재고는 그대로)' : '판매 취소됨');
@@ -1371,15 +1427,35 @@ document.getElementById('confirmYes').onclick = ()=>{ const cb=confirmCb; closeC
 /* ================= utils ================= */
 function esc(s){ return String(s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 let toastTimer = null;
+let toastFn = null;
 function toast(msg){
   const t = document.getElementById('toast');
+  t.classList.remove('act'); toastFn = null;
   t.textContent = T(msg);
   t.classList.remove('show'); void t.offsetWidth;
   t.classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(()=>t.classList.remove('show'), 2200);
 }
+/* 알림 + 버튼 하나(되돌리기). 5초 동안 보인다 */
+function toastAct(msg, label, fn){
+  const t = document.getElementById('toast');
+  t.textContent = '';
+  const m = document.createElement('span'); m.textContent = T(msg);
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'tb'; b.textContent = T(label);
+  t.append(m, b);
+  toastFn = fn;
+  b.addEventListener('click', ()=>{ const f = toastFn; toastFn = null; t.classList.remove('show','act'); clearTimeout(toastTimer); if(f) f(); });
+  t.classList.remove('show'); void t.offsetWidth;
+  t.classList.add('act','show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ t.classList.remove('show'); toastFn = null; }, 5000);
+}
 document.addEventListener('keydown', e=>{
+  if(e.key==='Enter' || e.key===' '){
+    const k = e.target.closest && e.target.closest('[role=button][data-pick],[role=button][data-click]');
+    if(k && k.tagName!=='BUTTON'){ e.preventDefault(); k.click(); return; }
+  }
   if(e.key==='Escape'){
     if(document.getElementById('confirmOverlay').classList.contains('on')||document.getElementById('prodOverlay').classList.contains('on')){ closeProductModal(); closeConfirm(); return; }
     closeAcct(); closeSurvey(); closeSet();
@@ -1397,6 +1473,7 @@ document.addEventListener('keydown', e=>{
   renderQrPreview();
   renderSurveyQrPreview();
   renderGrid(); renderCart(); renderInv(); renderTodayTotal();
+  updatePayBtns();
 })();
 
 
