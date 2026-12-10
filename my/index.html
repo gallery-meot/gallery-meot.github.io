@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-H6LBIzmB1Bz/aejVgz4XVxLlIxAuTo2/H8VLM/G8fpg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2DIH3yE/QUNC0B1GubL2DJDFA3dHonvy/D124eRfz68='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>내 페이지 · gallery MEOT</title>
@@ -55,6 +55,10 @@ label.r{cursor:pointer}
 .note{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.6}
 .note a{color:var(--muted)}
 .load{margin-top:40px;color:var(--muted);font-size:14px}
+.r input.tx{flex:1;min-width:0;margin-left:auto;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);text-align:right;padding:0;outline:none}
+.r input.tx::placeholder{color:var(--muted)}
+.r:focus-within{outline:2px solid var(--ink);outline-offset:-2px}
+.r .saved{flex:none}
 </style>
 <link rel="stylesheet" href="/meot.css">
 </head>
@@ -87,11 +91,12 @@ label.r{cursor:pointer}
     <section class="sec">
       <h2>계정</h2>
       <div class="list">
+        <label class="r" for="an">작가 이름<span class="saved" id="anSaved" hidden>저장됨</span><input class="tx" id="an" maxlength="100" autocomplete="name" placeholder="적어 주십시오" enterkeyhint="done"></label>
         <button class="r" id="out" type="button">로그아웃</button>
         <button class="r mut" id="delT" type="button" aria-expanded="false" aria-controls="delBox">탈퇴하기<span class="ch" id="delAr" aria-hidden="true" style="transform:rotate(90deg)">›</span></button>
         <div class="drop" id="delBox" hidden>
           <p><b>탈퇴하면 바로 지워지고 되돌릴 수 없습니다.</b></p>
-          <ul><li>계정과 이메일 주소</li><li id="delEx">클라우드에 저장한 전시와 사진</li></ul>
+          <ul><li>계정과 이메일 주소, 작가 이름</li><li id="delEx">클라우드에 저장한 전시와 사진</li></ul>
           <p class="sub">이 기기에만 있는 판매노트·인룸 기록은 남습니다. 같은 방법으로 다시 로그인하면 새 계정이 만들어집니다.</p>
           <label class="chk"><input type="checkbox" id="delOk"><span>지워지는 것을 확인했습니다</span></label>
           <button class="dx" id="delYes" type="button" disabled>탈퇴하기</button>
@@ -99,6 +104,7 @@ label.r{cursor:pointer}
           <p class="sub">메일만 끄고 싶다면 위 '알림'에서 끌 수 있습니다.</p>
         </div>
       </div>
+      <p class="hint" id="anNote" role="status" aria-live="polite">전시 시뮬레이터에서 새 전시를 만들 때 미리 채워집니다.</p>
     </section>
   </main>
   <p class="note">gallery MEOT는 로그인에 이메일 주소를 씁니다. 내 작업은 나만 볼 수 있습니다. <a href="../privacy/">개인정보 처리방침</a></p>
@@ -107,13 +113,14 @@ label.r{cursor:pointer}
 (()=>{
 const SB='https://kokvgluncbendavrhomq.supabase.co';
 const KEY='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
-const SKEY='meot_session',NLKEY='meot_nl';
+const SKEY='meot_session',NLKEY='meot_nl',AKEY='meot_artist';
 const $=id=>document.getElementById(id);
 const now=()=>Math.floor(Date.now()/1000);
 const toLogin=()=>location.replace('/login/?next=/my/');
 
-async function api(path,{method='GET',body,token}={}){
+async function api(path,{method='GET',body,token,prefer}={}){
   const h={'apikey':KEY,'Content-Type':'application/json'};
+  if(prefer)h['Prefer']=prefer;
   if(token)h['Authorization']='Bearer '+token;
   const r=await fetch(SB+path,{method,headers:h,body:body?JSON.stringify(body):undefined});
   let j=null;try{j=await r.json();}catch(e){}
@@ -121,7 +128,7 @@ async function api(path,{method='GET',body,token}={}){
 }
 const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY));}catch(e){return null;}};
 const save=s=>localStorage.setItem(SKEY,JSON.stringify(s));
-const clear=()=>{localStorage.removeItem(SKEY);localStorage.removeItem(NLKEY);};
+const clear=()=>{localStorage.removeItem(SKEY);localStorage.removeItem(NLKEY);localStorage.removeItem(AKEY);};
 async function session(){
   let s=load();if(!s||!s.refresh_token)return null;
   if(s.expires_at&&s.expires_at-60>now())return s;
@@ -134,6 +141,42 @@ async function session(){
 const VIA={google:'Google로',kakao:'카카오로','custom:naver':'네이버로',email:'이메일로'};
 const day=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' ';};
 function nlNote(on,at){$('nlNote').className='hint';$('nlNote').textContent=(at?day(at):'')+(on?'수신 동의함':'받지 않음');}
+
+/* 작가 이름: 이 기기(meot_artist)와 계정(artist_profiles)에 같이 둔다. 계정에 있으면 계정이 이긴다. */
+/* 기기 값의 u는 누가 적었는지(로그인 안 했으면 없음). 다른 계정이 적은 이름은 이 계정으로 옮기지 않는다. */
+const anGet=()=>{try{const v=JSON.parse(localStorage.getItem(AKEY));return v&&typeof v.n==='string'&&(!v.u||v.u===UID)?v.n:'';}catch(e){return '';}};
+const anSet=n=>{try{localStorage.setItem(AKEY,JSON.stringify({n,t:Date.now(),u:UID||undefined}));}catch(e){}};
+let UID=null,anT=0,anSavedT=0,anLast=null;
+async function anPut(n){
+  const s=await session();if(!s){toLogin();return false;}
+  const r=await api('/rest/v1/artist_profiles?on_conflict=user_id',{method:'POST',token:s.access_token,prefer:'resolution=merge-duplicates,return=minimal',body:{user_id:UID,artist_name:n}});
+  return r.ok;
+}
+async function anSave(){
+  clearTimeout(anT);
+  const n=$('an').value.trim().slice(0,100);
+  if(n===anLast)return;
+  anSet(n);
+  const ok=await anPut(n);
+  if(ok){anLast=n;$('anNote').className='hint';$('anNote').textContent='전시 시뮬레이터에서 새 전시를 만들 때 미리 채워집니다.';
+    $('anSaved').hidden=false;clearTimeout(anSavedT);anSavedT=setTimeout(()=>{$('anSaved').hidden=true;},2500);}
+  else{$('anNote').className='hint err';$('anNote').textContent='저장 안 됨 · 이 기기에만 저장했습니다. 잠시 뒤 다시 적어 주십시오.';}
+}
+$('an').addEventListener('input',()=>{$('anSaved').hidden=true;clearTimeout(anT);anT=setTimeout(anSave,700);});
+$('an').addEventListener('change',anSave);
+$('an').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('an').blur();}});
+addEventListener('pagehide',()=>{if(anT){const n=$('an').value.trim().slice(0,100);if(n!==anLast)anSet(n);}});
+async function anLoad(s){
+  const r=await api('/rest/v1/artist_profiles?select=artist_name',{token:s.access_token});
+  const dev=anGet();let n=dev;
+  if(r.ok&&Array.isArray(r.data)){
+    const acc=r.data[0]?String(r.data[0].artist_name||''):'';
+    if(acc){n=acc;anSet(acc);anLast=acc;}
+    else if(dev){if(await anPut(dev))anLast=dev;}   // 이 기기에 적어 둔 이름을 계정으로 옮긴다
+    else anLast='';
+  }
+  if(document.activeElement!==$('an'))$('an').value=n;
+}
 
 let exN=null;
 async function countEx(s){
@@ -187,13 +230,13 @@ $('delYes').addEventListener('click',async()=>{
   const s=await session();if(!s){toLogin();return;}
   const r=await api('/auth/v1/user',{token:s.access_token});
   if(!r.ok){if(r.status===401||r.status===403){clear();toLogin();return;}$('load').textContent='불러오지 못했습니다. 새로고침해 주십시오.';return;}
-  const u=r.data,md=u.user_metadata||{},am=u.app_metadata||{};
+  const u=r.data,md=u.user_metadata||{},am=u.app_metadata||{};UID=u.id;
   $('who').textContent=u.email||'';
   const p=am.provider||'';$('via').textContent=VIA[p]?VIA[p]+' 로그인':'';
   $('nl').checked=!!md.newsletter;nlNote(!!md.newsletter,md.newsletter_changed_at);
   localStorage.setItem(NLKEY,md.newsletter?'1':'0');
   $('load').hidden=true;$('main').hidden=false;
-  countEx(s);
+  countEx(s);anLoad(s);
 })();
 })();
 </script>
