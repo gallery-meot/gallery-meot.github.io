@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-z58/yrMp0zRneltTJeXf+/5MIkQ+wx4HORiSelnrBK4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dGN5QvWETnf4OE7kdNzut9Ok5y1ErmRdG+6YVHB+VoI='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -444,7 +444,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 
     <div class="m-actions">
       <button type="button" class="btn danger" id="pmDelete" style="display:none" data-click="deleteProduct">삭제</button>
-      <button type="button" class="btn" data-click="closeProductModal">취소</button>
+      <button type="button" class="btn" data-click="cancelProductModal">취소</button>
       <button type="button" class="btn primary" data-click="saveProduct">저장</button>
     </div>
   </div>
@@ -853,11 +853,12 @@ function chStock(id, d){
   renderInv(); renderGrid();
 }
 
+let productDraft = null; // 새 상품 창을 저장 없이 닫았을 때(뒤로가기·바깥 누르기) 적던 내용
 function openProductModal(id){
   editingId = id || null;
   document.getElementById('prodModalTitle').textContent = T(id ? '상품 수정' : '상품 추가');
   document.getElementById('pmDelete').style.display = id ? 'block' : 'none';
-  const p = id ? products.find(x=>x.id===id) : null;
+  const p = id ? products.find(x=>x.id===id) : productDraft;
   document.getElementById('pmName').value  = p ? p.name : '';
   document.getElementById('pmPrice').value = p ? p.price : '';
   document.getElementById('pmStock').value = p ? p.stock : '';
@@ -866,10 +867,17 @@ function openProductModal(id){
   document.getElementById('prodOverlay').classList.add('on');
   setTimeout(()=>document.getElementById('pmName').focus(), 50);
 }
-function closeProductModal(){
-  document.getElementById('prodOverlay').classList.remove('on');
+function closeProductModal(discard){
+  const ov = document.getElementById('prodOverlay');
+  if(!editingId && ov.classList.contains('on')){
+    const d = {name:document.getElementById('pmName').value, price:document.getElementById('pmPrice').value,
+               stock:document.getElementById('pmStock').value, image:pendingProductImage};
+    productDraft = (discard===true || !(d.name.trim() || d.price || d.stock || d.image)) ? null : d;
+  }
+  ov.classList.remove('on');
   pendingProductImage = null;
 }
+function cancelProductModal(){ closeProductModal(true); }
 function saveProduct(){
   const name  = document.getElementById('pmName').value.trim();
   const price = cents(parseFloat(document.getElementById('pmPrice').value));
@@ -886,7 +894,7 @@ function saveProduct(){
     products.push({id:uid(), name, price, stock, image});
   }
   if(!save(LS.products, products)){ products = JSON.parse(backup); return; }
-  closeProductModal();
+  closeProductModal(true);
   renderInv(); renderGrid(); renderCart();
   toast('저장됨');
 }
@@ -954,12 +962,27 @@ function deleteProduct(){
 }
 
 /* ================= account ================= */
-function saveAcct(){
+function readAcctFields(){
   acct.bank   = document.getElementById('setBank').value.trim();
   acct.num    = document.getElementById('setAcct').value.trim();
   acct.holder = document.getElementById('setHolder').value.trim();
+}
+function saveAcct(){
+  readAcctFields();
+  clearTimeout(acctTimer); acctTimer = null;
   if(save(LS.acct, acct)) toast('계좌 정보 저장됨');
 }
+/* 계좌 칸은 적는 대로 자동 저장(버튼은 그대로 둠) */
+let acctTimer = null;
+function autoSaveAcct(){ readAcctFields(); acctTimer = null; save(LS.acct, acct); }
+['setBank','setAcct','setHolder'].forEach(id=>{
+  const el = document.getElementById(id);
+  el.addEventListener('input', ()=>{ clearTimeout(acctTimer); acctTimer = setTimeout(autoSaveAcct, 500); });
+  el.addEventListener('change', ()=>{ clearTimeout(acctTimer); autoSaveAcct(); });
+});
+function flushAcct(){ if(acctTimer){ clearTimeout(acctTimer); autoSaveAcct(); } }
+addEventListener('pagehide', flushAcct);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') flushAcct(); });
 function openAcct(){
   document.getElementById('acctBank').textContent   = acct.bank || T('은행 이름 없음');
   document.getElementById('acctNum').textContent    = acct.num || T('재고 탭에서 계좌를 설정해 주십시오');
@@ -1298,6 +1321,26 @@ document.addEventListener('keydown', e=>{
   renderGrid(); renderCart(); renderInv(); renderTodayTotal();
 })();
 
+
+/* ================= 폰 뒤로가기: 열린 창만 닫기 ================= */
+/* 창이 열리면 방문 기록을 한 칸 쌓고, 뒤로가기를 누르면 맨 위 창만 닫는다. 버튼으로 닫으면 쌓은 칸을 되돌린다. */
+(function(){
+  const CLOSE = {acctOverlay:closeAcct, surveyOverlay:closeSurvey, prodOverlay:()=>closeProductModal(), confirmOverlay:closeConfirm};
+  const open = ()=>[...document.querySelectorAll('.overlay.on')];
+  let depth = 0, skip = 0, raf = 0;
+  function sync(){
+    raf = 0;
+    const n = open().length;
+    while(depth < n){ history.pushState({meotLayer:++depth}, ''); }
+    if(depth > n){ const k = depth - n; depth = n; skip++; history.go(-k); }
+  }
+  new MutationObserver(()=>{ if(!raf) raf = requestAnimationFrame(sync); })
+    .observe(document.body, {subtree:true, attributes:true, attributeFilter:['class']});
+  addEventListener('popstate', ()=>{
+    if(skip){ skip--; return; }
+    if(depth){ depth--; const top = open().pop(); if(top && CLOSE[top.id]) CLOSE[top.id](); }
+  });
+})();
 
 /* ================= 버튼 연결 (HTML 안 onclick 대신, 보안 설정 때문에) ================= */
 document.addEventListener('click', e=>{

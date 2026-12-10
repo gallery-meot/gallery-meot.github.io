@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-SC9FSbdxSspzLOrM52XzjWBi5FiHU+vVkjdlf6oDlxQ='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-KpnObdkpAW2F8+9H5b9kSYXLO4HQ9eKYBPS6COmiQ30='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -417,6 +417,7 @@ async function drawCredit(c){
 }
 function draw(){
   if(!S.bg)return;
+  saveSoon();
   if(cv.width!==S.bw||cv.height!==S.bh){cv.width=S.bw;cv.height=S.bh;}
   render(ctx,true,showGuides());
   const hgt=heights(),o=frameOuter();
@@ -508,16 +509,16 @@ function loadImage(file,max){return new Promise((res,rej)=>{if(!file||!/^image\/
     c.naturalWidth=c.width;c.naturalHeight=c.height;res(c);};
   im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('load'));};im.src=u;});}
 async function setArt(file){
-  try{const im=await loadImage(file,3000);S.art.img=im;
+  try{const im=await loadImage(file,3000);S.art.img=im;keepImg('art',im,file);
     if($('#lock').checked){const r=im.naturalWidth/im.naturalHeight;
       // 긴 변 길이는 그대로 두고 사진 비율에 맞춤
       const L=Math.max(S.art.w,S.art.h);if(r>=1){S.art.w=L;S.art.h=L/r;}else{S.art.h=L;S.art.w=L*r;}}
     syncUI();draw();}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}
 }
-async function setRoom(file){try{usePhoto(await loadImage(file,4000));}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}}
+async function setRoom(file){try{const im=await loadImage(file,4000);usePhoto(im);keepImg('room',im,file);}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}}
 $('#artBtn').onclick=()=>$('#artFile').click();
 $('#artFile').onchange=e=>{setArt(e.target.files[0]);e.target.value='';setSec('art',true);};
-$('#artClear').onclick=()=>{S.art.img=null;syncUI();draw();};
+$('#artClear').onclick=()=>{S.art.img=null;keepImg('art',null);syncUI();draw();};
 $('#roomBtn').onclick=()=>$('#roomFile').click();
 $('#roomFile').onchange=e=>{setRoom(e.target.files[0]);e.target.value='';};
 function applyHosu(i){const[L,sh]=hosuDims(i,ctype);const port=S.art.h>S.art.w;S.art.w=port?sh:L;S.art.h=port?L:sh;syncUI();draw();}
@@ -643,7 +644,47 @@ OUTMQ.addEventListener('change',placeOut);placeOut();
 sendBtn.onclick=()=>{sendBtn.textContent=SEND_TXT;sendImage(makeImage,()=>{sendBtn.textContent=TR('한 번 더 누릅니다','Tap again');},saveFile);};
 document.addEventListener('pointerdown',e=>{if(sendReady&&!sendBtn.contains(e.target)){sendReady=null;sendBtn.textContent=SEND_TXT;}},true);
 
-useRoom(ROOMS[0]);
+/* ---------------- 자동 저장: 이 기기에만 ----------------
+   설정은 localStorage, 사진(작품·내 공간)은 IndexedDB. 다시 열면 하던 그대로 보여 준다. 기기 밖으로 보내지 않는다. */
+const SKEY='meot_inroom_v1';
+let restoring=true,userActed=false,saveT=0;
+['pointerdown','keydown'].forEach(t=>document.addEventListener(t,()=>{if(restoring)userActed=true;},true));
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('meot-inroom',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+async function idbDo(mode,fn){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('img',mode),st=tx.objectStore('img');const q=fn(st);tx.oncomplete=()=>{db.close();res(q&&q.result);};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error);};});}
+function toBlob(im,file){return new Promise(res=>{if(!(im instanceof HTMLCanvasElement))return res(file);im.toBlob(b=>res(b||file),'image/jpeg',.9);});}
+async function keepImg(k,im,file){try{if(!im){await idbDo('readwrite',st=>st.delete(k));return;}const b=await toBlob(im,file);await idbDo('readwrite',st=>st.put(b,k));}catch(e){}}
+function saveNow(){clearTimeout(saveT);saveT=0;if(restoring)return;
+  const a=S.art;
+  try{localStorage.setItem(SKEY,JSON.stringify({room:S.room?S.room.id:'photo',cal:S.room?null:S.cal,
+    art:{w:a.w,h:a.h,frame:a.frame,mat:a.mat,has:!!a.img},pl:S.pl,ctype,lock:$('#lock').checked}));}catch(e){}}
+function saveSoon(){if(restoring)return;clearTimeout(saveT);saveT=setTimeout(saveNow,400);}
+addEventListener('pagehide',()=>{if(saveT)saveNow();});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT)saveNow();});
+$('#lock').addEventListener('change',saveSoon);
+function blobImg(b){return loadImage(b instanceof File?b:new File([b],'p.jpg',{type:b.type||'image/jpeg'}),4000);}
+(async function restore(){
+  let st=null;try{st=JSON.parse(localStorage.getItem(SKEY));}catch(e){}
+  const done=()=>{restoring=false;};
+  if(!st||typeof st!=='object'){await useRoom(ROOMS[0]);return done();}
+  const get=k=>idbDo('readonly',s=>s.get(k)).catch(()=>null);
+  let roomIm=null,artIm=null;
+  if(st.room==='photo'){const b=await get('room');if(b)try{roomIm=await blobImg(b);}catch(e){}}
+  if(st.art&&st.art.has){const b=await get('art');if(b)try{artIm=await blobImg(b);}catch(e){}}
+  if(userActed){if(!S.bg)await useRoom(ROOMS[0]);return done();}
+  if(roomIm){usePhoto(roomIm);if(st.cal&&typeof st.cal==='object')Object.assign(S.cal,st.cal);S.tool=null;}
+  else await useRoom(ROOMS.find(r=>r.id===st.room)||ROOMS[0]);
+  if(userActed)return done();
+  const a=st.art||{},num=(v,lo,hi,d)=>typeof v==='number'&&v>=lo&&v<=hi?v:d;
+  S.art.w=num(a.w,5,600,S.art.w);S.art.h=num(a.h,5,600,S.art.h);S.art.mat=num(a.mat,0,30,0);
+  if(FRAMES[a.frame])S.art.frame=a.frame;
+  S.art.img=artIm;
+  if(st.pl&&typeof st.pl==='object'){const p=st.pl;if(p.mode==='above'||p.mode==='center')S.pl.mode=p.mode;
+    S.pl.gap=num(p.gap,0,500,S.pl.gap);S.pl.ctr=num(p.ctr,10,500,S.pl.ctr);S.pl.dx=num(p.dx,-1000,1000,0);}
+  if(CTYPES.some(c=>c[0]===st.ctype)){ctype=st.ctype;fillHosu();}
+  if(typeof st.lock==='boolean')$('#lock').checked=st.lock;
+  if(artIm)setSec('art',true);
+  done();syncUI();draw();
+})();
 </script>
 </body>
 </html>
