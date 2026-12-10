@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Av/h7ILfcXy32W+sYuGok4OhjjBoLkrxjHYDCzswna0=' 'sha256-R+D4eD0JCZoS51mXo2GppLj3/Rbz3xGijDtpKIX0Des='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wweVYq5cHBpa6veFphqGuEce6cGihnkelFLaj3wn0LQ=' 'sha256-vr0/vVGm5APBsD5TkvWvTh1hEm1FZGPnJXsjkNYzbWo='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품 포장 파우치 만들기. 누구나 쉽게, 무료.">
 <meta name="google-site-verification" content="Aiz0EnbJ-t_bwIW7QYTTiAnm6Lm2X1xIW0nGNPqvGZo">
@@ -36,6 +36,10 @@ header img{height:40px;display:block}
 .card .calm{display:block;margin-top:10px;font-size:12.5px;color:var(--muted)}
 .card .go{display:inline-block;margin-top:10px;color:var(--accent);font-weight:700;font-size:14px}
 .card.has-links{position:relative}
+/* 카드 어디를 눌러도 '열기'로 (그림·제목 포함). '사용법'만 따로 */
+.card.has-links .go::after{content:"";position:absolute;inset:0;border-radius:14px}
+.card.has-links .help{position:relative;z-index:1}
+.intro .sub{margin:8px 0 0;font-size:14px;line-height:1.55;color:var(--meot-caption,#5d5d5a)}
 .card .links{display:flex;align-items:center;gap:8px;margin-top:10px}
 .card .links a{text-decoration:none;font-weight:700;font-size:14px;min-height:44px;display:inline-flex;align-items:center}
 .card .links .go{margin-top:0}
@@ -107,10 +111,11 @@ header a.home{display:inline-flex}
 </head>
 <body>
 <div class="wrap">
-  <header><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="top"><a class="lang" id="acct" href="login/" data-en="Log in/Join">로그인/가입</a><button class="lang" id="langBtn">EN</button></nav></header>
+  <header><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="top"><a class="meot-hbtn" id="acct" href="login/" data-en="Log in">로그인</a><button class="meot-hbtn" id="langBtn">EN</button></nav></header>
   <section class="intro">
     <h1 data-en="Tools for artists &amp; exhibitions">작가를 위한 도구</h1>
     <p data-en="From planning a show to logging sales. Easy for anyone, free.">전시 준비부터 판매 기록까지. 누구나 쉽게, 무료.</p>
+    <p class="sub" data-en="Start any tool right away. You only need to log in to carry on between your phone and computer.">바로 쓰실 수 있습니다. 로그인은 폰과 컴퓨터에서 이어 할 때만 필요합니다.</p>
   </section>
   <div class="grid">
     <div class="card has-links">
@@ -131,7 +136,7 @@ header a.home{display:inline-flex}
     </div>
     <div class="card has-links">
       <div class="pic"><img src="inroom/guide/img/result.jpg" alt="소파 위 벽에 예시 작품이 실제 크기로 걸린 거실 이미지" data-en-alt="An example artwork hung at true size above a sofa" loading="lazy"></div>
-      <div class="b"><b data-en="InRoom">인룸</b><span class="hook" data-en="Show collectors how your art looks on a real wall.">내 작품이 걸린 모습을 실제 크기로 만들어 보여 줍니다.</span><ul class="feat"><li data-en="True size">실제 크기</li><li data-en="22 example rooms">예시 공간 22곳</li><li data-en="Your own room photo">내 공간 사진</li><li data-en="Save image">이미지 저장</li></ul><div class="links"><a class="go" href="inroom/" target="_blank" rel="noopener" data-en="Open">열기</a><a class="help" href="inroom/guide/" data-en="How to use">사용법</a></div></div>
+      <div class="b"><b data-en="InRoom">인룸</b><span class="hook" data-en="Show collectors how your art looks on a real wall.">내 작품이 걸린 모습을 실제 크기로 만들어 보여 줍니다.</span><ul class="feat"><li data-en="True size">실제 크기</li><li data-en="22 example rooms">예시 공간 22곳</li><li data-en="Your own room photo">내 공간 사진</li><li data-en="Download image">이미지 받기</li></ul><div class="links"><a class="go" href="inroom/" target="_blank" rel="noopener" data-en="Open">열기</a><a class="help" href="inroom/guide/" data-en="How to use">사용법</a></div></div>
     </div>
   </div>
   <div class="nl" id="nlBox" hidden>
@@ -150,7 +155,7 @@ header a.home{display:inline-flex}
       </div>
     </div>
     <div class="ft-row">
-      <p class="pv" data-en="Until you log in, your photos stay on your device. If you log in, we keep your email, and with cloud save, that work and its photos.">로그인 전엔 사진이 내 기기에만 저장됩니다. 로그인하면 이메일 주소를, 클라우드 저장을 쓰면 그 작업과 사진을 보관합니다.</p>
+      <p class="pv" data-en="Your work is saved on this device. Log in to carry on between your phone and computer; we then keep your email and the work you save.">작업은 이 기기에 저장됩니다. 로그인하면 폰과 컴퓨터에서 이어서 할 수 있고, 이메일 주소와 저장한 작업을 보관합니다.</p>
       <div class="row ft-r"><a id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer" data-en="☕ Buy me a coffee">☕ 커피 한 잔으로 응원하기</a><span class="sep" id="tipSep">·</span><a class="kofi" id="tipKofi" href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer">Ko-fi</a></div>
     </div>
     <div class="ft-bot"><a href="terms/" data-en="Terms">이용약관</a><span class="sep">·</span><a href="privacy/" data-en="Privacy"><b>개인정보 처리방침</b></a><span class="sep">·</span><span class="cr">© gallery MEOT</span></div>
@@ -188,7 +193,7 @@ if(/[?&](log(in|out)|deleted)=/.test(location.search)){const u=new URL(location.
 const SB='https://kokvgluncbendavrhomq.supabase.co',AK='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
 let s=null;try{s=JSON.parse(localStorage.getItem('meot_session'));}catch(e){}
 if(!s||!s.refresh_token)return;
-{const a=document.getElementById('acct');a.textContent=EN?'My page':'내 페이지';a.href='my/';}
+{const a=document.getElementById('acct');a.textContent=EN?'My page':'내 페이지';a.href='my/';const t=document.querySelector('.intro .sub');if(t)t.hidden=true;}
 const box=document.getElementById('nlBox'),msg=document.getElementById('nlMsg');
 if(localStorage.getItem('meot_nl')!=='0'||Date.now()<(+localStorage.getItem('meot_nl_hide')||0))return;
 box.hidden=false;

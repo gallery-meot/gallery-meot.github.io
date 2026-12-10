@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-lsHf+dzswq5gRtOXlxTsXZ7QTo6cAGLh4fwmY0Ffu+k='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-Vq6NvkGw9Q75B3OzqfpfoIjLgc5gacgcjqyR69cJVSs='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>작품 포장 파우치 만들기 (캔버스 크기별 자르는 크기) | gallery MEOT</title>
 <meta name="description" content="캔버스 크기를 넣으면 작품 포장에 쓸 발포지를 자를 크기가 나옵니다. 만드는 방법은 영상과 3D로 봅니다. 누구나 쉽게, 무료.">
 <link rel="canonical" href="https://gallerymeot.com/artwork-pouch/">
@@ -114,7 +114,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 <header>
  <a class="brand" href="/" aria-label="gallery MEOT 첫 화면"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="Artwork Pouch">포장 파우치</span></a>
  <div class="sp"></div>
- <button class="btn" id="langBtn">EN</button>
+ <button class="meot-hbtn" id="langBtn">EN</button>
 </header>
 <h1 data-en="DIY Artwork Pouch">작품 포장 파우치 만들기</h1>
 <p class="lead" data-en="Enter your artwork size to see what size to cut, then follow the video. Easy for anyone, free.">작품 크기를 넣으면 자를 크기가 나옵니다. 영상을 보며 따라 만듭니다. 누구나 쉽게, 무료.</p>
@@ -125,8 +125,8 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
  <div class="chips" id="types"></div>
  <div class="row">
   <label class="f" id="hoWrap"><span data-en="Canvas size (ho)">호수</span><select id="ho"></select></label>
-  <label class="f"><span data-en="Width">가로</span><input id="w" type="number" step="0.1" min="1"></label>
   <label class="f"><span data-en="Height">세로</span><input id="h" type="number" step="0.1" min="1"></label>
+  <label class="f"><span data-en="Width">가로</span><input id="w" type="number" step="0.1" min="1"></label>
   <label class="f"><span data-en="Depth">두께</span><input id="d" type="number" step="0.5" min="0.5" data-en-ph="auto" placeholder="자동"></label>
  </div>
  <p class="hint" data-en="Measure depth at the thickest point. Not sure? Leave it empty. The work goes in with its long side upright.">두께는 가장 튀어나온 곳을 잽니다. 모르면 비워 두십시오. 가로로 긴 작품도 긴 쪽을 세워서 넣습니다.</p>
@@ -344,7 +344,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
   <button class="btn pri" id="addBtn"></button><span class="small" id="addMsg" role="status"></span>
 </div>
 <table>
- <thead><tr><th data-en="Work">작품</th><th class="n" data-en="Size">크기</th><th class="n" data-en="Depth">두께</th><th class="n" data-en="Qty">수량</th><th class="n" data-en="Inner">속봉투</th><th class="n" data-en="Outer">겉봉투</th><th class="noprint"></th></tr></thead>
+ <thead><tr><th data-en="Work">작품</th><th class="n" data-en="Size (H×W)">크기 (세로×가로)</th><th class="n" data-en="Depth">두께</th><th class="n" data-en="Qty">수량</th><th class="n" data-en="Inner">속봉투</th><th class="n" data-en="Outer">겉봉투</th><th class="noprint"></th></tr></thead>
  <tbody id="list"></tbody>
 </table>
 <p class="tot" id="tot"></p>
@@ -427,7 +427,7 @@ function buildHo(fill){
  $('hoWrap').style.display=custom?'none':'';
  if(custom){update();return;}
  const cur=$('ho').value;
- $('ho').innerHTML=Object.keys(SIZES[type]).map(k=>{const s=SIZES[type][k];return `<option value="${k}">${k}${TR('호',' ho')} · ${fmt(s[1])}×${fmt(s[0])}</option>`;}).join('');
+ $('ho').innerHTML=Object.keys(SIZES[type]).map(k=>{const s=SIZES[type][k];return `<option value="${k}">${k}${TR('호',' ho')} · ${fmt(s[0])}×${fmt(s[1])}</option>`;}).join('');
  if(SIZES[type][cur])$('ho').value=cur;else $('ho').value=SIZES[type]['10']?'10':Object.keys(SIZES[type])[0];
  if(fill)fillHo();else update();
 }
@@ -475,8 +475,8 @@ function net(svg,kind,c,scale){
 let cur=null;
 function update(){
  const a=parseFloat($('w').value),b=parseFloat($('h').value),d=parseFloat($('d').value);
- $('addBtn').textContent=a>0&&b>0?TR(`${fmt(a)}×${fmt(b)} 추가`,`Add ${fmt(a)}×${fmt(b)}`):TR('추가','Add');$('addMsg').textContent='';
- if(!(a>0&&b>0)){cur=null;['rIn','rOut'].forEach(i=>$(i).textContent='–');$('rExtra').textContent=TR('가로와 세로를 넣어 주십시오.','Enter width and height.');$('rWarn').hidden=true;if(window.pouch3d)pouch3d();$('netIn').innerHTML='';$('netOut').innerHTML='';return;}
+ $('addBtn').textContent=a>0&&b>0?TR(`세로 ${fmt(b)} × 가로 ${fmt(a)} 추가`,`Add H ${fmt(b)} × W ${fmt(a)}`):TR('추가','Add');$('addMsg').textContent='';
+ if(!(a>0&&b>0)){cur=null;['rIn','rOut'].forEach(i=>$(i).textContent='–');$('rExtra').textContent=TR('세로와 가로를 넣어 주십시오.','Enter height and width.');$('rWarn').hidden=true;if(window.pouch3d)pouch3d();$('netIn').innerHTML='';$('netOut').innerHTML='';return;}
  const c=calc(a,b,d);cur=c;
  $('rIn').textContent=`${c.iw}×${c.iL}`;
  $('rOut').textContent=`${c.ow}×${c.oL}`;
@@ -517,7 +517,7 @@ function renderList(){
  $('list').innerHTML=list.map((it,i)=>{
   const c=calc(it.w,it.h,it.d);
   pe+=c.iw*c.iL*it.q;fo+=c.ow*c.oL*it.q;n+=it.q;
-  return `<tr><td>${esc(it.name||TR('이름 없음','Untitled'))}</td><td class="n">${fmt(it.w)}×${fmt(it.h)}</td><td class="n">${fmt(c.d)}</td><td class="n">${it.q}</td><td class="n">${c.iw}×${c.iL}</td><td class="n">${c.ow}×${c.oL}</td><td class="noprint"><button class="btn sm" data-del="${i}">${TR('삭제','Remove')}</button></td></tr>`;
+  return `<tr><td>${esc(it.name||TR('이름 없음','Untitled'))}</td><td class="n">${fmt(it.h)}×${fmt(it.w)}</td><td class="n">${fmt(c.d)}</td><td class="n">${it.q}</td><td class="n">${c.iw}×${c.iL}</td><td class="n">${c.ow}×${c.oL}</td><td class="noprint"><button class="btn sm" data-del="${i}">${TR('삭제','Remove')}</button></td></tr>`;
  }).join('');
  const m=x=>(Math.ceil(x/1000)/10).toFixed(1);
  $('tot').innerHTML=TR(`총 <b>${n}</b>점 · 흰 발포지 약 <b>${m(pe)}㎡</b> · 은박 발포지 약 <b>${m(fo)}㎡</b>. 자투리가 생기니 10%쯤 더 삽니다.`,`<b>${n}</b> works · white foam about <b>${m(pe)} m²</b> · foil-faced foam about <b>${m(fo)} m²</b>. Buy about 10% extra for waste.`);

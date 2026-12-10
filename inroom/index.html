@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-KpnObdkpAW2F8+9H5b9kSYXLO4HQ9eKYBPS6COmiQ30='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-ejBRvKBeyNr+p+bj4jvcxEQLEcG9jYIxbsolNVv/MG8='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -129,10 +129,12 @@ footer.credit,footer.credit{font-size:12px}
   <a class="brand" href="../" title="gallery MEOT"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="InRoom">인룸</span></a>
   <span class="sub" data-en="Show how your art looks on a wall, at true size">작품이 걸린 모습을 실제 크기로 보여 주기</span>
   <span class="sp"></span>
-  <button class="btn primary" id="saveBtn" data-en="Save image">이미지 저장</button>
+  <button class="btn primary" id="saveBtn" data-en="Download image">이미지 받기</button>
   <button class="btn" id="sendBtn" hidden data-en="Share image">이미지 공유</button>
-  <button class="btn ghost" id="langBtn">EN</button>
+  <a class="meot-hbtn" id="guideLink" href="guide/" data-en="Guide">사용법</a>
+  <button class="meot-hbtn" id="langBtn">EN</button>
 </header>
+<div class="meot-savebar" id="saveBar"><span class="meot-st" id="irSt" role="status" aria-live="polite"></span><button class="meot-savebtn" id="irSave" title="자동으로도 저장됩니다. 누르면 지금 바로 저장합니다" data-en="Save">저장</button></div>
 <div class="main">
   <div class="stage">
     <div class="cwrap" id="cwrap"><canvas id="cv" tabindex="0" aria-label="인룸 미리보기"></canvas><div class="drop" id="drop" hidden data-en="Drop a photo">사진을 놓으십시오</div></div>
@@ -185,12 +187,12 @@ footer.credit,footer.credit{font-size:12px}
         <select id="hosu"></select>
       </div>
       <div class="row">
-        <label data-en="W">가로</label><input type="number" id="wCm" min="5" max="600" step="0.1"><span>×</span>
-        <label data-en="H">세로</label><input type="number" id="hCm" min="5" max="600" step="0.1"><span>cm</span>
+        <label data-en="H" for="hCm">세로</label><input type="number" id="hCm" min="5" max="600" step="0.1"><span>×</span>
+        <label data-en="W" for="wCm">가로</label><input type="number" id="wCm" min="5" max="600" step="0.1"><span>cm</span>
       </div>
       <div class="row">
-        <label><input type="checkbox" id="lock" checked> <span data-en="Keep photo ratio">사진 비율 유지</span></label>
-        <button class="btn sm" id="rotBtn" data-en="Swap W/H">가로·세로 바꾸기</button>
+        <label><input type="checkbox" class="meot-chk" id="lock" checked> <span data-en="Keep photo ratio">사진 비율 유지</span></label>
+        <button class="btn sm" id="rotBtn" data-en="Swap H/W">세로·가로 바꾸기</button>
       </div>
       <div class="row">
         <label data-en="Frame">액자</label>
@@ -203,7 +205,7 @@ footer.credit,footer.credit{font-size:12px}
       </div>
       <div class="row">
         <label data-en="Mat">매트</label>
-        <input type="range" id="mat" min="0" max="12" step="0.5"><span id="matV"></span>
+        <input type="range" class="meot-range" id="mat" min="0" max="12" step="0.5"><span id="matV"></span>
       </div>
       <p class="note" data-en="Size is the artwork itself. The frame and mat are added outside it.">크기는 작품 자체입니다. 액자와 매트는 그 바깥에 더해집니다.</p>
       </div>
@@ -220,7 +222,6 @@ footer.credit,footer.credit{font-size:12px}
     <div class="sec">
       <p class="note" data-en="Send the saved image to collectors and visitors.">저장한 이미지를 컬렉터·관람객에게 보내 보십시오.</p>
       <p class="note" data-en="Photos stay in your browser. Nothing is uploaded or stored.">사진은 내 기기 밖으로 나가지 않습니다.</p>
-      <p class="note"><a class="guide" href="guide/" data-en="How to use">사용법 보기</a></p>
     </div>
   </aside>
 </div>
@@ -254,6 +255,8 @@ $('#langBtn').onclick=()=>{try{localStorage.setItem(KEY,EN?'ko':'en');}catch(e){
 const CREDIT='gallery MEOT',CREDIT_TXT='made by '+CREDIT;
 const WOOD='#b08a5a';
 const FRAMES={none:{w:0,c:null},black:{w:2,c:'#1d1d1d'},wood:{w:2.5,c:WOOD},white:{w:2.5,c:'#f1f0ec'}};
+/* 작품 크기는 어디서나 세로 × 가로, 이름을 붙여 적음 (12/10 결정) */
+const HW=(w,h)=>EN?`H ${fmt(h)} × W ${fmt(w)}`:`세로 ${fmt(h)} × 가로 ${fmt(w)}`;
 // 한국 호수 (F형, 긴 변 × 짧은 변, cm)
 /* 캔버스 호수: [호, 긴 변, F, P, M] cm. S(정사각형)는 F형 짧은 변 × 짧은 변(한국 규격표) */
 const HOSU=[[0,18,14,12,10],[1,22.7,15.8,14,12],[2,25.8,17.9,16,14],[3,27.3,22,19,16],[4,33.4,24.2,21.2,19],[5,34.8,27.3,24.2,21.2],[6,40.9,31.8,27.3,24.2],[8,45.5,37.9,33.4,27.3],[10,53,45.5,40.9,33.4],[12,60.6,50,45.5,40.9],[15,65.1,53,50,45.5],[20,72.7,60.6,53,50],[25,80.3,65.1,60.6,53],[30,90.9,72.7,65.1,60.6],[40,100,80.3,72.7,65.1],[50,116.8,91,80.3,72.7],[60,130.3,97,89.4,80.3],[80,145.5,112.1,97,89.4],[100,162.2,130.3,112.1,97],[120,193.9,130.3,112.1,97],[150,227.3,181.8,162.1,145.5],[200,259.1,193.9,181.8,162.1]];
@@ -261,7 +264,7 @@ const CTYPES=[['F','인물형','Figure'],['P','풍경형','Landscape'],['M','해
 let ctype='F';
 function hosuDims(i,t){const r=HOSU[i],L=r[1];return t==='S'?[r[2],r[2]]:[L,r[{F:2,P:3,M:4}[t]]];}
 function fillHosu(){const hs=$('#hosu');hs.textContent='';const o0=document.createElement('option');o0.value='';o0.textContent=TR('직접 입력','Custom');hs.append(o0);
-  HOSU.forEach((r,i)=>{const[L,sh]=hosuDims(i,ctype);const o=document.createElement('option');o.value=String(i);o.textContent=`${r[0]}${ctype} · ${L} × ${sh} cm`;hs.append(o);});}
+  HOSU.forEach((r,i)=>{const[L,sh]=hosuDims(i,ctype);const o=document.createElement('option');o.value=String(i);o.textContent=`${r[0]}${ctype} · ${L} × ${sh} cm`;   /* 호수표 관례: 세로로 세운 캔버스(긴 변) × 짧은 변 */hs.append(o);});}
 function matchHosu(a){const L=Math.max(a.w,a.h),sh=Math.min(a.w,a.h);
   for(const t of [ctype,...CTYPES.map(c=>c[0]).filter(x=>x!==ctype)]){const i=HOSU.findIndex((r,j)=>{const[x,y]=hosuDims(j,t);return near(L,x)&&near(sh,y);});if(i>=0)return[t,i];}
   return null;}
@@ -374,7 +377,7 @@ function drawArt(c,pl,p){
     c.fillStyle='#5d5d5a';c.textAlign='center';c.textBaseline='middle';
     c.font=`600 ${fs*1.9}px Pretendard, sans-serif`;c.fillText('＋',ix+iw/2,iy+ih/2-fs*1.6);
     c.font=`600 ${fs}px Pretendard, sans-serif`;c.fillText(TR('눌러서 내 작품 사진 넣기','Tap to add your artwork'),ix+iw/2,iy+ih/2+fs*.1);
-    c.fillStyle='#8c8c88';c.font=`${fs*.85}px Pretendard, sans-serif`;c.fillText(`${fmt(a.w)} × ${fmt(a.h)} cm`,ix+iw/2,iy+ih/2+fs*1.4);
+    c.fillStyle='#8c8c88';c.font=`${fs*.85}px Pretendard, sans-serif`;c.fillText(`${HW(a.w,a.h)} cm`,ix+iw/2,iy+ih/2+fs*1.4);
   }
 }
 function showGuides(){return !S.room||!!S.tool||!!(drag&&(drag.t==='art'||drag.t==='size'));}
@@ -422,7 +425,7 @@ function draw(){
   render(ctx,true,showGuides());
   const hgt=heights(),o=frameOuter();
   $('#readout').innerHTML=[
-    [TR('액자까지 크기','Size with frame'),`${fmt(o.w)} × ${fmt(o.h)} cm`],
+    [TR('액자까지 크기','Size with frame'),`${HW(o.w,o.h)} cm`],
     [TR('바닥에서 가운데까지','Floor to middle'),`${fmt(hgt.ctr)} cm`],
     [TR('바닥에서 아래 끝','Floor to bottom'),`${fmt(hgt.bottom)} cm`],
     [TR('바닥에서 위 끝','Floor to top'),`${fmt(hgt.top)} cm`],
@@ -466,7 +469,7 @@ function syncUI(){
   const mh=matchHosu(a);if(mh&&mh[0]!==ctype){ctype=mh[0];fillHosu();}
   $('#ctype').value=ctype;$('#hosu').value=mh?String(mh[1]):'';
   $('#sum-room').textContent=S.room?TR(S.room.ko,S.room.en):TR('내 공간 사진','My room photo');
-  $('#sum-art').textContent=(mh?`${HOSU[mh[1]][0]}${mh[0]} · `:'')+`${fmt(a.w)} × ${fmt(a.h)} cm`;
+  $('#sum-art').textContent=(mh?`${HOSU[mh[1]][0]}${mh[0]} · `:'')+`${HW(a.w,a.h)} cm`;
   $('#sum-hang').textContent=S.pl.mode==='above'?TR(`가구 위 ${fmt(S.pl.gap)} cm`,`${fmt(S.pl.gap)} cm above furniture`):TR(`가운데 ${fmt(S.pl.ctr)} cm`,`Middle at ${fmt(S.pl.ctr)} cm`);
   calWarn();
 }
@@ -639,7 +642,7 @@ const sendBtn=$('#sendBtn'),SEND_TXT=sendBtn.textContent;
 sendBtn.hidden=!CAN_SEND;
 /* 폰 화면에서는 저장·공유를 그림 바로 아래로 */
 const OUTMQ=matchMedia('(max-width:860px)'),saveBtn=$('#saveBtn');
-function placeOut(){if(OUTMQ.matches)$('#outRow').append(saveBtn,sendBtn);else $('#langBtn').before(saveBtn,sendBtn);}
+function placeOut(){if(OUTMQ.matches)$('#outRow').append(saveBtn,sendBtn);else $('#guideLink').before(saveBtn,sendBtn);}
 OUTMQ.addEventListener('change',placeOut);placeOut();
 sendBtn.onclick=()=>{sendBtn.textContent=SEND_TXT;sendImage(makeImage,()=>{sendBtn.textContent=TR('한 번 더 누릅니다','Tap again');},saveFile);};
 document.addEventListener('pointerdown',e=>{if(sendReady&&!sendBtn.contains(e.target)){sendReady=null;sendBtn.textContent=SEND_TXT;}},true);
@@ -652,19 +655,28 @@ let restoring=true,userActed=false,saveT=0;
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('meot-inroom',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 async function idbDo(mode,fn){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction('img',mode),st=tx.objectStore('img');const q=fn(st);tx.oncomplete=()=>{db.close();res(q&&q.result);};tx.onerror=tx.onabort=()=>{db.close();rej(tx.error);};});}
 function toBlob(im,file){return new Promise(res=>{if(!(im instanceof HTMLCanvasElement))return res(file);im.toBlob(b=>res(b||file),'image/jpeg',.9);});}
-async function keepImg(k,im,file){try{if(!im){await idbDo('readwrite',st=>st.delete(k));return;}const b=await toBlob(im,file);await idbDo('readwrite',st=>st.put(b,k));}catch(e){}}
+/* 저장 줄 글: 사진(IndexedDB)과 설정(localStorage) 둘 다 끝나야 '저장됨' */
+let imgBusy=0,imgFail=false;
+const hhmm=()=>new Date().toTimeString().slice(0,5);
+function irSt(t,s){const e=$('#irSt');e.textContent=t;e.dataset.s=s||'';}
+function irStDone(){if(imgBusy)return;irSt(imgFail?(EN?'Photo not saved — press Save again':'사진 저장 안 됨 · 다시 눌러 주십시오'):(EN?'Saved in this browser ':'이 기기에 저장됨 ')+(imgFail?'':hhmm()),imgFail?'err':'');}
+async function keepImg(k,im,file){imgBusy++;irSt(EN?'Saving…':'저장 중…','ing');imgFail=false;
+  try{if(!im){await idbDo('readwrite',st=>st.delete(k));}else{const b=await toBlob(im,file);await idbDo('readwrite',st=>st.put(b,k));}}catch(e){imgFail=true;}
+  imgBusy--;irStDone();}
 function saveNow(){clearTimeout(saveT);saveT=0;if(restoring)return;
   const a=S.art;
   try{localStorage.setItem(SKEY,JSON.stringify({room:S.room?S.room.id:'photo',cal:S.room?null:S.cal,
-    art:{w:a.w,h:a.h,frame:a.frame,mat:a.mat,has:!!a.img},pl:S.pl,ctype,lock:$('#lock').checked}));}catch(e){}}
-function saveSoon(){if(restoring)return;clearTimeout(saveT);saveT=setTimeout(saveNow,400);}
+    art:{w:a.w,h:a.h,frame:a.frame,mat:a.mat,has:!!a.img},pl:S.pl,ctype,lock:$('#lock').checked}));irStDone();}
+  catch(e){irSt(EN?'Not saved — press Save again':'저장 안 됨 · 다시 눌러 주십시오','err');}}
+function saveSoon(){if(restoring)return;clearTimeout(saveT);irSt(EN?'Saving…':'저장 중…','ing');saveT=setTimeout(saveNow,400);}
+$('#irSave').addEventListener('click',()=>{if(imgFail){imgFail=false;keepImg('art',S.art.img||null);if(S.room===null&&S.bg)keepImg('room',S.bg);}saveNow();});
 addEventListener('pagehide',()=>{if(saveT)saveNow();});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT)saveNow();});
 $('#lock').addEventListener('change',saveSoon);
 function blobImg(b){return loadImage(b instanceof File?b:new File([b],'p.jpg',{type:b.type||'image/jpeg'}),4000);}
 (async function restore(){
   let st=null;try{st=JSON.parse(localStorage.getItem(SKEY));}catch(e){}
-  const done=()=>{restoring=false;};
+  const done=()=>{restoring=false;if(st&&typeof st==='object'&&!$('#irSt').textContent)irSt(EN?'Saved in this browser':'이 기기에 저장됨');};
   if(!st||typeof st!=='object'){await useRoom(ROOMS[0]);return done();}
   const get=k=>idbDo('readonly',s=>s.get(k)).catch(()=>null);
   let roomIm=null,artIm=null;
