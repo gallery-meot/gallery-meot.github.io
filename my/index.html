@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2DIH3yE/QUNC0B1GubL2DJDFA3dHonvy/D124eRfz68='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-STzc8njFboFENpyWC6roXHxwGcc7/5OrnlSVvsjGbjU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<script src="/auth.js"></script>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>내 페이지 · gallery MEOT</title>
@@ -129,14 +130,8 @@ async function api(path,{method='GET',body,token,prefer}={}){
 const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY));}catch(e){return null;}};
 const save=s=>localStorage.setItem(SKEY,JSON.stringify(s));
 const clear=()=>{localStorage.removeItem(SKEY);localStorage.removeItem(NLKEY);localStorage.removeItem(AKEY);};
-async function session(){
-  let s=load();if(!s||!s.refresh_token)return null;
-  if(s.expires_at&&s.expires_at-60>now())return s;
-  const r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}});
-  if(!r.ok){clear();return null;}
-  s={access_token:r.data.access_token,refresh_token:r.data.refresh_token,expires_at:r.data.expires_at||now()+(r.data.expires_in||3600)};
-  save(s);return s;
-}
+/* 토큰 갱신은 공통 파일 /auth.js 가 맡는다. 서버가 로그인을 끊었으면 이 페이지가 둔 값도 지운다 */
+async function session(){const had=MEOT_AUTH.load();const s=await MEOT_AUTH.session();if(!s&&had&&!MEOT_AUTH.load())clear();return s;}
 
 const VIA={google:'Google로',kakao:'카카오로','custom:naver':'네이버로',email:'이메일로'};
 const day=t=>{const d=new Date(t);return isNaN(d)?'':d.getFullYear()+'.'+(d.getMonth()+1)+'.'+d.getDate()+' ';};

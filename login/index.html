@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-0h95OcBC+GLRsKL7rLM62CPMTbDTADKWfm9AAkYM35g='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-fpnOf5BlQ16P3GQwS1K6zdE3vDuKon8bBxq6VXbW8fc='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<script src="/auth.js"></script>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
 <title>로그인/가입 · gallery MEOT</title>
@@ -70,6 +71,13 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
     </form>
   </section>
 
+  <section class="box" id="vAsk" hidden>
+    <h1>이 계정으로 로그인하시겠습니까?</h1>
+    <p class="lead"><b id="askTo"></b></p>
+    <p class="note">이 기기에서 로그인 링크를 받은 기록이 없습니다. 직접 받은 메일의 링크가 아니라면 [취소]를 눌러 주십시오.</p>
+    <button class="p" id="askYes" type="button">로그인</button>
+    <div class="row"><button class="s" id="askNo" type="button">취소</button></div>
+  </section>
   <section class="box" id="vSent" hidden>
     <h1>메일을 확인해 주십시오</h1>
     <p class="lead"><b id="sentTo"></b>(으)로 로그인 링크를 보냈습니다. 메일의 링크를 누르면 이 페이지로 돌아와 로그인됩니다.</p>
@@ -84,9 +92,9 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
 (()=>{
 const SB='https://kokvgluncbendavrhomq.supabase.co';
 const KEY='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
-const SKEY='meot_session',PKEY='meot_pending_consent',VKEY='meot_pkce',NLKEY='meot_nl';
+const SKEY='meot_session',PKEY='meot_pending_consent',VKEY='meot_pkce',NLKEY='meot_nl',EKEY='meot_email_sent';
 const $=id=>document.getElementById(id);
-const show=v=>{['vOut','vSent'].forEach(k=>$(k).hidden=(k!==v));};
+const show=v=>{['vOut','vSent','vAsk'].forEach(k=>$(k).hidden=(k!==v));};
 const say=(el,t,kind)=>{el.textContent=t||'';el.className='msg'+(kind?' '+kind:'');};
 const now=()=>Math.floor(Date.now()/1000);
 
@@ -101,14 +109,8 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(SKEY));}catch(e){retu
 const save=s=>localStorage.setItem(SKEY,JSON.stringify(s));
 const clear=()=>{localStorage.removeItem(SKEY);localStorage.removeItem(NLKEY);};
 
-async function session(){
-  let s=load();if(!s)return null;
-  if(s.expires_at&&s.expires_at-60>now())return s;
-  const r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:{refresh_token:s.refresh_token}});
-  if(!r.ok){clear();return null;}
-  s={access_token:r.data.access_token,refresh_token:r.data.refresh_token,expires_at:r.data.expires_at||now()+(r.data.expires_in||3600)};
-  save(s);return s;
-}
+/* 토큰 갱신은 공통 파일 /auth.js 가 맡는다. 서버가 로그인을 끊었으면 이 페이지가 둔 값도 지운다 */
+async function session(){const had=MEOT_AUTH.load();const s=await MEOT_AUTH.session();if(!s&&had&&!MEOT_AUTH.load())clear();return s;}
 
 const b64u=buf=>btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 async function startOAuth(provider){
@@ -142,7 +144,12 @@ function readReturn(){
     return {error:/expired|invalid/i.test(d)?'링크가 만료됐거나 이미 쓰였습니다. 다시 받아 주십시오.':'로그인하지 못했습니다: '+d};
   }
   const s={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_at:+h.get('expires_at')||now()+(+h.get('expires_in')||3600)};
-  save(s);return {ok:true};
+  if(!s.access_token||!s.refresh_token)return {error:'로그인하지 못했습니다. 링크를 다시 받아 주십시오.'};
+  /* 이 기기에서 1시간 안에 링크를 보냈으면 바로 로그인. 아니면(다른 기기에서 보냈거나 남이 보낸 링크) 어느 계정인지 보여 주고 한 번 묻는다 */
+  let e=null;try{e=JSON.parse(localStorage.getItem(EKEY));}catch(x){}
+  localStorage.removeItem(EKEY);
+  if(e&&Date.now()-e.t<3600e3){save(s);return {ok:true};}
+  return {ask:s};
 }
 
 /* 사용자 정보를 읽고, 로그인 전에 고른 동의(만 14세·소식 받기)를 저장. 첫 화면용으로 소식 받기 여부를 기기에 적어 둠 */
@@ -191,6 +198,7 @@ $('fm').addEventListener('submit',async e=>{
     return;
   }
   localStorage.setItem(PKEY,JSON.stringify({nl,age_at:t}));
+  localStorage.setItem(EKEY,JSON.stringify({t:Date.now()}));
   $('sentTo').textContent=em;say($('msgOut'),'');show('vSent');
 });
 $('again').addEventListener('click',()=>{show('vOut');$('em').focus();});
@@ -204,6 +212,16 @@ function takeNext(){let n=null;try{n=JSON.parse(localStorage.getItem(NKEY));}cat
 (async()=>{
   const ret=(await readCode())||readReturn();
   if(ret&&ret.error){show('vOut');say($('msgOut'),ret.error,'err');return;}
+  if(ret&&ret.ask){
+    const u=await api('/auth/v1/user',{token:ret.ask.access_token});
+    if(!u.ok){show('vOut');say($('msgOut'),'링크가 만료됐거나 이미 쓰였습니다. 다시 받아 주십시오.','err');return;}
+    $('askTo').textContent=u.data.email||'';show('vAsk');
+    $('askNo').onclick=()=>{localStorage.removeItem(PKEY);show('vOut');};
+    $('askYes').onclick=async()=>{$('askYes').disabled=true;save(ret.ask);const s=await session();
+      if(!s){show('vOut');say($('msgOut'),'로그인하지 못했습니다. 링크를 다시 받아 주십시오.','err');return;}
+      await syncUser(s);await welcome(s);location.replace(takeNext()||'/?login='+Date.now());};
+    return;
+  }
   const s=await session();
   /* 방금 로그인했으면 동의를 저장한 뒤, 도구에서 왔으면 그 도구로, 아니면 첫 화면으로 */
   if(s&&ret&&ret.ok){await syncUser(s);await welcome(s);location.replace(takeNext()||'/?login='+Date.now());return;}

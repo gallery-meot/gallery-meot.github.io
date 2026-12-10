@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wweVYq5cHBpa6veFphqGuEce6cGihnkelFLaj3wn0LQ=' 'sha256-vr0/vVGm5APBsD5TkvWvTh1hEm1FZGPnJXsjkNYzbWo='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-wweVYq5cHBpa6veFphqGuEce6cGihnkelFLaj3wn0LQ=' 'sha256-4IHr4pFIQ07SCwu+LfWIfXd8UCV87JqF+GnWmQHlDoE='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<script src="/auth.js"></script>
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품 포장 파우치 만들기. 누구나 쉽게, 무료.">
 <meta name="google-site-verification" content="Aiz0EnbJ-t_bwIW7QYTTiAnm6Lm2X1xIW0nGNPqvGZo">
@@ -197,15 +198,7 @@ if(!s||!s.refresh_token)return;
 const box=document.getElementById('nlBox'),msg=document.getElementById('nlMsg');
 if(localStorage.getItem('meot_nl')!=='0'||Date.now()<(+localStorage.getItem('meot_nl_hide')||0))return;
 box.hidden=false;
-async function token(){
-  if(s.expires_at&&s.expires_at-60>Date.now()/1000)return s.access_token;
-  const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:AK,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});
-  if(!r.ok)return null;
-  const j=await r.json();
-  s={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)};
-  localStorage.setItem('meot_session',JSON.stringify(s));
-  return s.access_token;
-}
+async function token(){const t=await MEOT_AUTH.session();return t?t.access_token:null;}   /* 갱신은 /auth.js */
 const yes=document.getElementById('nlYes'),no=document.getElementById('nlNo');
 yes.onclick=async()=>{
   yes.disabled=true;
