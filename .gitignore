@@ -1,0 +1,4 @@
+# 올리기 전 검사가 남기는 그림·내려받은 검사 도구
+_check/out/
+_check/.cache/
+__pycache__/
