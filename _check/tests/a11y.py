@@ -13,7 +13,7 @@ AXE = open(axe_path, encoding='utf-8').read()
 RUN = ("axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})"
        ".then(r=>r.violations.map(v=>v.id+' ('+v.impact+') '+v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(' / ')))")
 PAGES = ['', 'exhibition-simulator/', 'exhibition-simulator/guide/', 'inroom/', 'inroom/guide/', 'salesnote/', 'salesnote/guide/',
-         'canvas-size/', 'artwork-pouch/', 'login/', 'my/', 'privacy/', 'terms/']
+         'canvas-size/', 'artwork-pouch/', 'login/', 'my/', 'privacy/', 'terms/', '404.html']
 
 
 def chk(pg, label):
