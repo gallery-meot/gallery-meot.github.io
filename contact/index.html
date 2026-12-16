@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-qD8KavAW6glz6wdL5Xh1HoWTW6cKB3gsgsXpohz1DKg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>연락 · gallery MEOT</title>
+<meta name="description" content="gallery MEOT에 문의와 제안을 보내는 곳입니다.">
+<link rel="canonical" href="https://gallerymeot.com/contact/">
+<meta property="og:type" content="website"><meta property="og:title" content="연락 · gallery MEOT"><meta property="og:description" content="gallery MEOT에 문의와 제안을 보내는 곳입니다."><meta property="og:url" content="https://gallerymeot.com/contact/"><meta property="og:image" content="https://gallerymeot.com/og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
+<link rel="stylesheet" href="/meot.css">
+<style>
+/* 연락 페이지 · 디자인 기준 v1(meot.css): 무채색, Pretendard, 흰 상자, 움직임 없음 */
+:root{--bg:var(--meot-paper,#f4f4f0);--panel:var(--meot-surface,#fff);--ink:var(--meot-ink,#151515);--muted:var(--meot-caption,#5d5d5a);--line:var(--meot-line,#e2e2dc)}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--meot-font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 40px}
+/* 머리줄: 첫 화면과 같은 폭이라 메뉴 자리가 안 움직임 */
+header{max-width:880px;margin:0 auto;padding:24px 24px 0}
+header>a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:1024px){header{max-width:1200px}}
+header img{height:40px;display:block}
+.top{display:flex;gap:8px;align-items:center;margin-left:auto}
+@media(max-width:340px){header img{height:28px!important}}
+.intro{margin:56px 0 40px}
+.intro h1{font-size:32px;line-height:1.3;margin:0 0 10px;letter-spacing:-.02em}
+.intro p{margin:0;font-size:16px;line-height:1.6}
+
+/* 연락 */
+.box{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--meot-radius-lg,14px)}
+.mail{display:inline-flex;align-items:center;min-height:48px;color:var(--ink);font-size:20px;font-weight:700;text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+.sns{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+
+footer{margin-top:56px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--ink);font-weight:600;text-decoration:none}
+footer a:first-child{padding-left:0}
+@media (hover:hover){footer a:hover{text-decoration:underline}}
+
+@media (max-width:600px){
+ .wrap{padding:0 24px 32px}
+ .intro{margin:36px 0 32px}.intro h1{font-size:26px}header img{height:32px}
+ .box{padding:20px}
+}
+</style>
+</head>
+<body>
+<header class="meot-sitehead"><a href="/" aria-label="gallery MEOT 첫 화면" data-en-aria="gallery MEOT home"><img src="/logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴" data-en-aria="Site menu"><a href="/about/" data-en="About">소개</a><a href="/" data-en="Tools">도구</a><a href="/contact/" aria-current="page" data-en="Contact">연락</a></nav><nav class="top" aria-label="로그인·언어"><a class="meot-hbtn" id="acct" href="/login/" data-en="Log in">로그인</a><button class="meot-hbtn" id="langBtn">EN</button></nav></header>
+<main class="wrap">
+<section class="intro">
+ <h1 data-en="Working toward the day you can focus fully on your art">작품에 온전히 집중할 수 있는 그날까지</h1>
+ <p data-en="If any part of your work takes too much effort, or you get stuck using a tool, please let us know. You can also email us with suggestions or ideas for working together.">작업하면서 번거로운 일이 있거나, 도구를 쓰다 막히는 부분이 있으면 알려 주십시오. 제안과 협업 문의도 이 주소로 받습니다.</p>
+</section>
+
+<section class="box" aria-label="연락처" data-en-aria="Contact details">
+ <a class="mail" href="mailto:hello@gallerymeot.com">hello@gallerymeot.com</a>
+ <ul class="sns">
+  <li><a class="meot-btn meot-btn--line" data-ev="instagram" href="https://www.instagram.com/gallerymeot/" target="_blank" rel="noopener noreferrer" data-en="Instagram">인스타그램</a></li>
+  <li><a class="meot-btn meot-btn--line" data-ev="threads" href="https://www.threads.com/@gallerymeot" target="_blank" rel="noopener noreferrer" data-en="Threads">스레드</a></li>
+  <li><a class="meot-btn meot-btn--line" data-ev="x" href="https://x.com/galleryMEOT" target="_blank" rel="noopener noreferrer">X</a></li>
+ </ul>
+</section>
+
+<footer><a href="/terms/" data-en="Terms">이용약관</a><span>·</span><a href="/privacy/" data-en="Privacy">개인정보 처리방침</a><span>·</span><span>© gallery MEOT</span></footer>
+</main>
+<script>
+/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={'.mail':'contact-email','[data-ev=instagram]':'contact-instagram','[data-ev=threads]':'contact-threads','[data-ev=x]':'contact-x'};
+const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
+go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
+/* 언어: 첫 화면에서 고른 값(exhibit-sim-lang)을 같이 씀 */
+const LK='exhibit-sim-lang';
+const EN=(()=>{try{const v=localStorage.getItem(LK);if(v==='ko'||v==='en')return v==='en';}catch(e){}return !/^ko/i.test(navigator.language||'');})();
+document.documentElement.lang=EN?'en':'ko';
+if(EN){document.title='Contact · gallery MEOT';document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
+{const b=document.getElementById('langBtn');b.textContent=EN?'KO':'EN';b.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');
+b.onclick=()=>{try{localStorage.setItem(LK,EN?'ko':'en');}catch(e){}location.reload();};}
+/* 로그인한 사람: "내 페이지"로 (첫 화면과 같음) */
+{let s=null;try{s=JSON.parse(localStorage.getItem('meot_session'));}catch(e){}
+if(s&&s.refresh_token){const a=document.getElementById('acct');a.textContent=EN?'My page':'내 페이지';a.href='/my/';}}
+</script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ddOvsioAq1yce+ID6QfLVosek/tlhOi8UXnpgJe3oDU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qop4xCGTFe1JlavOHxLbGPYjVVzU2sdzFUoQ+tu+/0M='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -471,7 +471,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
     </div>
     <input type="file" id="pmImgFile" accept="image/*" style="display:none" data-change="handleProductImageUpload">
     <div class="btnrow">
-      <button class="btn btn-sm" type="button" data-pick="pmImgFile">이미지 선택</button>
+      <button class="btn btn-sm" id="pmImgChangeBtn" type="button" data-pick="pmImgFile" style="display:none">사진 바꾸기</button>
       <button class="btn btn-sm danger" id="pmImgRemoveBtn" type="button" data-click="removeProductImage" style="display:none">삭제</button>
     </div>
 
@@ -575,7 +575,7 @@ const EN_TEXT = {
   "사진 고르기":"Choose a photo",
   "되돌리기":"Undo",
   "되돌림 · 담은 상품은 그대로입니다":"Undone · items are back in the cart",
-  "이미지 선택":"Choose image",
+  "사진 바꾸기":"Change photo",
   "취소":"Cancel",
   "저장":"Save",
   "그대로 두기":"Keep",
@@ -1016,16 +1016,17 @@ function renderProductImagePreview(){
   const img = document.getElementById('pmImgPreview');
   const ph  = document.getElementById('pmImgPlaceholder');
   const rm  = document.getElementById('pmImgRemoveBtn');
+  const ch  = document.getElementById('pmImgChangeBtn');   // 사진이 있을 때만: 처음엔 위 칸 하나로 고름
   if(pendingProductImage){
     img.src = pendingProductImage;
     img.style.display = 'block';
     ph.style.display = 'none';
-    rm.style.display = 'inline-block';
+    rm.style.display = ch.style.display = 'inline-block';
   }else{
     img.removeAttribute('src');
     img.style.display = 'none';
     ph.style.display = 'block';
-    rm.style.display = 'none';
+    rm.style.display = ch.style.display = 'none';
   }
 }
 

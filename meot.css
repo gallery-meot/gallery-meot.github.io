@@ -115,3 +115,11 @@ input[type="range"].meot-range::-moz-range-thumb{width:16px;height:16px;border-r
 .meot-sheet{background:var(--meot-surface);border-radius:var(--meot-radius-lg) var(--meot-radius-lg) 0 0}
 .meot-sheet--center{border-radius:var(--meot-radius-lg)}
 @media (min-width:768px){.meot-sheet{border-radius:var(--meot-radius-lg)}}
+/* 사이트 메뉴: 소개 · 도구 · 연락 (첫 화면, /about/, /contact/). 지금 페이지 = 검정 굵게 + 아래 2px 줄. 폰은 로고 아래 둘째 줄 */
+.meot-sitehead{display:flex;align-items:center;flex-wrap:wrap}
+.meot-nav{display:flex;gap:4px;margin:0 auto 0 24px}
+.meot-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--meot-caption);font:600 15px/1 var(--meot-font);text-decoration:none;white-space:nowrap}
+.meot-nav a[aria-current="page"]{color:var(--meot-ink);font-weight:700}
+.meot-nav a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:7px;height:2px;background:var(--meot-ink)}
+@media (hover:hover){.meot-nav a:hover{color:var(--meot-ink)}}
+@media (max-width:560px){.meot-nav{order:9;flex:0 0 100%;margin:8px 0 0 -12px}}

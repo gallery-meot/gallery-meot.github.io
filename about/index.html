@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4TNmTKd9fDuMDjwVWx1E8guiU2ZEi9TctOyQOwooueA='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>소개 · gallery MEOT</title>
+<meta name="description" content="작품을 기록하고, 전시를 준비하고, 판매하고, 포장해 전달하는 일까지. gallery MEOT는 작가가 이 과정을 조금 더 수월하게 해낼 수 있도록 도구를 만듭니다.">
+<link rel="canonical" href="https://gallerymeot.com/about/">
+<meta property="og:type" content="website"><meta property="og:title" content="소개 · gallery MEOT"><meta property="og:description" content="작가는 그림만 그리지 않습니다. gallery MEOT는 그림 밖의 일을 덜어 드리는 도구를 만듭니다."><meta property="og:url" content="https://gallerymeot.com/about/"><meta property="og:image" content="https://gallerymeot.com/og.jpg">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
+<link rel="stylesheet" href="/meot.css">
+<style>
+/* 소개 페이지 · 디자인 기준 v1(meot.css): 무채색(그림 칸만 예외), Pretendard, 흰 상자, 움직임 없음 */
+:root{--bg:var(--meot-paper,#f4f4f0);--panel:var(--meot-surface,#fff);--ink:var(--meot-ink,#151515);--muted:var(--meot-caption,#5d5d5a);--line:var(--meot-line,#e2e2dc)}
+*{box-sizing:border-box;min-width:0}
+html,body{overflow-x:clip}
+body{margin:0;font-family:var(--meot-font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 40px}
+/* 머리줄: 첫 화면과 같은 폭이라 메뉴 자리가 안 움직임 */
+header{max-width:880px;margin:0 auto;padding:24px 24px 0}
+header>a{display:inline-flex;align-items:center;min-height:44px}
+@media(min-width:1024px){header{max-width:1200px}}
+header img{height:40px;display:block}
+.top{display:flex;gap:8px;align-items:center;margin-left:auto}
+@media(max-width:340px){header img{height:28px!important}}
+.intro{margin:56px 0 40px}
+.intro h1{font-size:32px;line-height:1.3;margin:0 0 10px;letter-spacing:-.02em}
+.intro p{margin:0;font-size:16px;line-height:1.6}
+html[lang=en] .catch{white-space:pre-line}
+.intro .catch{margin:0 0 16px;font-size:20px;font-weight:600;line-height:1.5}
+h2{font-size:var(--meot-fs-title,20px);line-height:1.4;margin:0 0 6px}
+.lead{margin:0 0 16px;font-size:16px;line-height:1.6}
+
+/* 지도 */
+.frame{margin:0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--meot-radius-lg,14px)}
+.mo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.m{aspect-ratio:1;border-radius:6px}
+.m.empty{background:var(--bg);border:1px solid var(--line)}
+.m.tool{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px;background:var(--ink);color:var(--panel);text-decoration:none;text-align:center;font-size:13px;font-weight:700;line-height:1.25}
+.m.tool small{font-size:12px;font-weight:400;opacity:.8;line-height:1.3}
+.m.tool svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* 누를 수 있는 칸 표시: 오른쪽 위 작은 화살표 */
+.m.tool::after{content:"→";position:absolute;top:5px;right:8px;font-size:12px;font-weight:400;opacity:.7}
+@media (hover:hover){a.m.tool:hover{background:var(--meot-ink-hover,#333)}}
+.m.paint{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;position:relative;overflow:hidden;border:1px solid var(--line);
+ /* 그림 칸만 색: 톤 낮춘 유화 느낌 (먹청 · 황토 · 붉은 갈색) */
+ background:radial-gradient(circle at 72% 28%,#c9a25a 0 12%,transparent 12.5%),radial-gradient(ellipse at 20% 86%,#8a4a36 0 21%,transparent 21.5%),linear-gradient(200deg,#6f7f8c 0 38%,#3f5363 38% 64%,#23303b 64%)}
+.m.paint span{position:absolute;left:10px;bottom:10px;padding:4px 10px;background:var(--panel);color:var(--ink);border-radius:4px;font-size:14px;font-weight:700}
+.cap{margin:12px 2px 0;font-size:14px;line-height:1.5;color:var(--muted)}
+
+/* 글 · 연락 */
+.box{margin-top:40px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--meot-radius-lg,14px)}
+.box p{margin:0 0 12px;font-size:16px;line-height:1.7}
+.box p:last-of-type{margin-bottom:0}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+
+footer{margin-top:56px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--ink);font-weight:600;text-decoration:none}
+footer a:first-child{padding-left:0}
+@media (hover:hover){footer a:hover{text-decoration:underline}}
+
+@media (max-width:600px){
+ .wrap{padding:0 24px 32px}
+ .intro{margin:36px 0 32px}.intro h1{font-size:26px}header img{height:32px}
+ .frame{padding:10px}
+ .mo{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+ .m.tool{font-size:12px;gap:4px;padding:6px 4px}.m.tool small{display:none}.m.tool svg{width:22px;height:22px}
+ .box{padding:20px}
+}
+</style>
+</head>
+<body>
+<header class="meot-sitehead"><a href="/" aria-label="gallery MEOT 첫 화면" data-en-aria="gallery MEOT home"><img src="/logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴" data-en-aria="Site menu"><a href="/about/" aria-current="page" data-en="About">소개</a><a href="/" data-en="Tools">도구</a><a href="/contact/" data-en="Contact">연락</a></nav><nav class="top" aria-label="로그인·언어"><a class="meot-hbtn" id="acct" href="/login/" data-en="Log in">로그인</a><button class="meot-hbtn" id="langBtn">EN</button></nav></header>
+<main class="wrap">
+<section class="intro">
+ <h1 data-en="Artists do more than paint">작가는 그림만 그리지 않습니다</h1>
+ <p class="catch" data-en="Focus on your art.&#10;We'll help with the rest.">작가님은 작품에 집중하세요. 그 밖의 일은 갤러리멋이 덜어 드릴게요.</p>
+ <p><span data-en="There are records to keep, shows to prepare, and work to sell, pack and deliver.">작품을 기록하고, 전시를 준비하고, 판매하고, 포장해 전달하는 일까지.</span><br><span data-en="gallery MEOT makes tools to help artists do this work a little more easily.">gallery MEOT는 작가가 이 과정을 조금 더 수월하게 해낼 수 있도록 도구를 만듭니다.</span></p>
+</section>
+
+<section aria-labelledby="mapT">
+ <h2 id="mapT" data-en="How a painting gets to the wall">그림 한 점이 벽에 걸리기까지</h2>
+ <p class="lead" data-en="There is more to do after a painting is finished. The black squares show tasks gallery MEOT tools can help with. Select one to open the tool.">그린 다음에도 할 일이 이어집니다. 검은 칸은 gallery MEOT 도구로 도움받을 수 있는 일입니다. 칸을 누르면 도구가 열립니다.</p>
+ <figure class="frame" aria-label="작가의 일을 칸으로 나눈 그림. 검은 칸은 지금 쓸 수 있는 갤러리멋 도구입니다." data-en-aria="An artist's work shown as squares. Black squares are gallery MEOT tools you can use now.">
+  <div class="mo" id="mo"></div>
+ </figure>
+</section>
+
+<section class="box" aria-labelledby="whyT">
+ <h2 id="whyT" data-en="Why we make these tools">왜 만드는지</h2>
+ <p data-en="Preparing shows, keeping records, and packing and sending artwork take more time than you might expect. Less time on these tasks means more time for your art.">전시를 준비하고, 기록하고, 작품을 포장해 보내는 일에는 생각보다 많은 시간이 듭니다. 그 시간을 덜어 드리면 작업할 시간이 늘어납니다.</p>
+ <p data-en="Use the tools right in your browser. Nothing to install, no login needed to start. All current tools are free.">설치 없이 브라우저에서 바로 쓰고, 로그인 없이 시작할 수 있습니다. 지금 있는 도구는 모두 무료입니다.</p>
+ <div class="acts"><a class="meot-btn" href="/" data-en="See the tools">도구 살펴보기</a><a class="meot-btn meot-btn--line" href="/contact/" data-en="Contact us">연락하기</a></div>
+</section>
+
+<footer><a href="/terms/" data-en="Terms">이용약관</a><span>·</span><a href="/privacy/" data-en="Privacy">개인정보 처리방침</a><span>·</span><span>© gallery MEOT</span></footer>
+</main>
+<script>
+/* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={'a.m.tool':'about-map-tool','.acts a[href="/"]':'about-tools','.acts a[href="/contact/"]':'about-contact'};
+const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
+go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
+/* 언어: 첫 화면에서 고른 값(exhibit-sim-lang)을 같이 씀 */
+const LK='exhibit-sim-lang';
+const EN=(()=>{try{const v=localStorage.getItem(LK);if(v==='ko'||v==='en')return v==='en';}catch(e){}return !/^ko/i.test(navigator.language||'');})();
+document.documentElement.lang=EN?'en':'ko';
+if(EN){document.title='About · gallery MEOT';document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
+{const b=document.getElementById('langBtn');b.textContent=EN?'KO':'EN';b.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');
+b.onclick=()=>{try{localStorage.setItem(LK,EN?'ko':'en');}catch(e){}location.reload();};}
+/* 로그인한 사람: "내 페이지"로 (첫 화면과 같음) */
+{let s=null;try{s=JSON.parse(localStorage.getItem('meot_session'));}catch(e){}
+if(s&&s.refresh_token){const a=document.getElementById('acct');a.textContent=EN?'My page':'내 페이지';a.href='/my/';}}
+{
+const T={
+ size:['캔버스 크기','캔버스 호수 크기표','/canvas-size/','<rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/>'],
+ wall:['배치도','전시 시뮬레이터','/exhibition-simulator/','<rect x="3" y="4.5" width="18" height="15" rx="1"/><rect x="6" y="8" width="5" height="7"/><rect x="13.5" y="9" width="4.5" height="4.5"/>'],
+ home:['걸린 모습','인룸','/inroom/','<path d="M3 11l9-7.5 9 7.5v9.5H3z"/><rect x="8.5" y="12" width="7" height="5.5"/>'],
+ note:['판매 기록','판매노트','/salesnote/','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
+ box:['포장','작품 포장 파우치','/artwork-pouch/','<path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/>']
+};
+const TE={size:['Canvas size','Canvas Size Chart (Korean)'],wall:['Wall layout','Exhibition Simulator'],home:['Room view','InRoom'],note:['Sales log','Sales Note'],box:['Packing','DIY Artwork Pouch']};   /* 첫 화면 영어 이름과 같게 */
+/* 20칸: 일의 순서대로, 도구 자리만 채움. 나머지는 이름 없는 빈칸 */
+const seq=['size',0,0,0,0,'wall',0,0,0,0,0,0,'home','note',0,0,0,'box',0,0];
+const PT=EN?'Painting':'그림 그리기';
+let h=`<div class="m paint" role="img" aria-label="${PT}"><span aria-hidden="true">${PT}</span></div>`;
+for(const k of seq){
+ if(!k){h+='<div class="m empty" aria-hidden="true"></div>';continue;}
+ const [job,name]=EN?TE[k]:T[k],[,,href,ic]=T[k];
+ h+=`<a class="m tool" href="${href}" aria-label="${EN?`${job}: open ${name}`:`${job}: ${name} 열기`}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${job}<small>${name}</small></a>`;
+}
+document.getElementById('mo').innerHTML=h;
+}
+</script>
+</body>
+</html>
