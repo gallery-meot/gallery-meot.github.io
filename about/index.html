@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-4TNmTKd9fDuMDjwVWx1E8guiU2ZEi9TctOyQOwooueA='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-HdxsE2tkhzpAHW8yJUqKWKLyWN3ha2r58Kps6RuD2i0='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT 소개 | 작가를 위한 도구</title>
 <meta name="description" content="작품을 기록하고, 전시를 준비하고, 판매하고, 포장해 전달하는 일까지. gallery MEOT는 작가가 이 과정을 조금 더 수월하게 해낼 수 있도록 도구를 만듭니다.">
 <link rel="canonical" href="https://gallerymeot.com/about/">
@@ -43,9 +43,14 @@ h2{font-size:var(--meot-fs-title,20px);line-height:1.4;margin:0 0 6px}
 /* 누를 수 있는 칸 표시: 오른쪽 위 작은 화살표 */
 .m.tool::after{content:"→";position:absolute;top:5px;right:8px;font-size:12px;font-weight:400;opacity:.7}
 @media (hover:hover){a.m.tool:hover{background:var(--meot-ink-hover,#333)}}
-.m.paint{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;position:relative;overflow:hidden;border:1px solid var(--line);
- /* 그림 칸만 색: 톤 낮춘 유화 느낌 (먹청 · 황토 · 붉은 갈색) */
- background:radial-gradient(circle at 72% 28%,#c9a25a 0 12%,transparent 12.5%),radial-gradient(ellipse at 20% 86%,#8a4a36 0 21%,transparent 21.5%),linear-gradient(200deg,#6f7f8c 0 38%,#3f5363 38% 64%,#23303b 64%)}
+.m.paint{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;position:relative;overflow:hidden;border:1px solid var(--line);background:#e4dcd5}
+/* 벽에 걸린 그림: 지도가 보이면 흑백에서 왼쪽부터 한 번 색이 번짐 */
+.paint i{position:absolute;left:8%;right:8%;top:10%;aspect-ratio:4/3;box-shadow:0 0 0 3px #c9a678,0 5px 10px rgba(60,45,30,.35)}
+.paint i,.paint i::after{background:url(/img/about-painting.jpg) center/cover}
+.paint.gray i::after{content:"";position:absolute;inset:0;filter:grayscale(1);
+ -webkit-mask:linear-gradient(100deg,transparent 42%,#000 58%) 100% 0/300% 100% no-repeat;mask:linear-gradient(100deg,transparent 42%,#000 58%) 100% 0/300% 100% no-repeat}
+.paint.gray.on i::after{animation:paint 1.8s .5s ease-in-out forwards}
+@keyframes paint{to{-webkit-mask-position:0 0;mask-position:0 0}}
 .m.paint span{position:absolute;left:10px;bottom:10px;padding:4px 10px;background:var(--panel);color:var(--ink);border-radius:4px;font-size:14px;font-weight:700}
 .cap{margin:12px 2px 0;font-size:14px;line-height:1.5;color:var(--muted)}
 
@@ -124,13 +129,19 @@ const TE={size:['Canvas size','Canvas Size Chart (Korean)'],wall:['Wall layout',
 /* 20칸: 일의 순서대로, 도구 자리만 채움. 나머지는 이름 없는 빈칸 */
 const seq=['size',0,0,0,0,'wall',0,0,0,0,0,0,'home','note',0,0,0,'box',0,0];
 const PT=EN?'Painting':'그림 그리기';
-let h=`<div class="m paint" role="img" aria-label="${PT}"><span aria-hidden="true">${PT}</span></div>`;
+let h=`<div class="m paint" role="img" aria-label="${PT}"><i></i><span aria-hidden="true">${PT}</span></div>`;
 for(const k of seq){
  if(!k){h+='<div class="m empty" aria-hidden="true"></div>';continue;}
  const [job,name]=EN?TE[k]:T[k],[,,href,ic]=T[k];
  h+=`<a class="m tool" href="${href}" aria-label="${EN?`${job}: open ${name}`:`${job}: ${name} 열기`}"><svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>${job}<small>${name}</small></a>`;
 }
 document.getElementById('mo').innerHTML=h;
+/* 움직임 줄이기를 켠 기기는 처음부터 컬러 */
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const p=document.querySelector('.paint'),im=new Image();p.classList.add('gray');
+ im.onload=()=>new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){p.classList.add('on');o.disconnect();}},{threshold:.6}).observe(p);
+ im.src='/img/about-painting.jpg';
+}
 }
 </script>
 </body>
