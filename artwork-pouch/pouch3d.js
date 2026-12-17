@@ -65,8 +65,14 @@ const tapes=[-1,1].flatMap(s=>[-1,1].map(v=>strip(8,90,(t,tw)=>s*(w/2-tw*t),(t,p
  strip(44,4,(t,tw,p)=>across(t*p.tape),(t,p,tw)=>-(P+1)+t*tw,u),
  strip(44,4,(t,tw,p)=>across(t*p.tape),(t,p,tw)=>P+1+F-t*tw,u),
  ...[-1,1].map(s=>strip(6,40,(t,tw)=>s*(w/2-tw*t),(t,p)=>P+1+t*F*p.tape,u))]));
-const ac=document.createElement('canvas');ac.width=ac.height=512;{const c=ac.getContext('2d');c.fillStyle='#f3efe6';c.fillRect(0,0,512,512);c.fillStyle='#d8694a';c.beginPath();c.arc(340,170,74,0,7);c.fill();c.fillStyle='#3f6f78';c.beginPath();c.moveTo(0,330);c.bezierCurveTo(120,220,220,260,300,330);c.bezierCurveTo(380,390,450,330,512,300);c.lineTo(512,512);c.lineTo(0,512);c.fill();c.fillStyle='#234850';c.beginPath();c.moveTo(0,430);c.bezierCurveTo(170,350,300,450,512,400);c.lineTo(512,512);c.lineTo(0,512);c.fill();}
-const at=new THREE.CanvasTexture(ac);at.colorSpace=THREE.SRGBColorSpace;
+/* 예시 작품: 작품 크기와 비율이 가까운 것을 골라, 늘이거나 자르지 않고 빈 캔버스 가운데에 놓는다 */
+const ac=document.createElement('canvas'),at=new THREE.CanvasTexture(ac);at.colorSpace=THREE.SRGBColorSpace;at.anisotropy=8;
+const ART=[['art-e.jpg',1],['art-o.jpg',.6]].map(([u,r])=>({u,r,im:null}));
+function hang(){const r=W/H,a=ART.reduce((x,y)=>Math.abs(Math.log(r/y.r))<Math.abs(Math.log(r/x.r))?y:x),k=1024/Math.max(W,H);
+ if(!a.im){a.im=new Image();a.im.onload=()=>{hang();ask();};a.im.src=a.u;}
+ ac.width=Math.round(W*k);ac.height=Math.round(H*k);const c=ac.getContext('2d');c.fillStyle='#f3efe6';c.fillRect(0,0,ac.width,ac.height);
+ if(a.im.complete&&a.im.naturalWidth){const full=Math.abs(Math.log(r/a.r))<.03,m=full?0:Math.min(ac.width,ac.height)*.065,z=Math.min((ac.width-2*m)/a.im.naturalWidth,(ac.height-2*m)/a.im.naturalHeight),x=a.im.naturalWidth*z,y=a.im.naturalHeight*z;c.drawImage(a.im,(ac.width-x)/2,(ac.height-y)/2,x,y);}
+ at.dispose();at.needsUpdate=true;}
 const sc=document.createElement('canvas');sc.width=sc.height=512;{const c=sc.getContext('2d');c.fillStyle='#f6f6f3';c.fillRect(0,0,512,512);c.fillStyle='#8b8f94';c.fillRect(0,0,20,512);c.fillRect(492,0,20,512);c.fillRect(0,84,512,18);}
 const st=new THREE.CanvasTexture(sc);st.colorSpace=THREE.SRGBColorSpace;
 const wood=new THREE.MeshLambertMaterial({color:0xb98f5c}),face=new THREE.MeshLambertMaterial({map:at}),art=new THREE.Mesh(new THREE.BoxGeometry(1,1,1),[wood,wood,wood,wood,face,wood]);G.add(art);
@@ -102,7 +108,7 @@ let now=-1,q=0;
 function draw(){const g=$('gl'),cw=g.clientWidth,ch=g.clientHeight;if(!cw)return;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(cw,ch,false);aim(shape(T),cw/ch,yaw,pit);R.render(S,C);
  const k=T<.02?0:T<=1.02?1:T<=2.02?2:T<=3.02?3:4;if(k!==now){now=k;$('sayT').textContent=TXT[k][0]();$('sayD').textContent=TXT[k][1]();}}
 const ask=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;draw();});};
-function all(){if(!size()){$('cut').textContent='–';return;}$('cut').textContent=`${w} × ${L}`;const o=kind==='out';face.map=o?st:at;wood.color.set(o?0x8b8f94:0xb98f5c);skin[1].material=o?foil:foam[1];paint();now=-1;draw();}
+function all(){if(!size()){$('cut').textContent='–';return;}$('cut').textContent=`${w} × ${L}`;const o=kind==='out';if(!o)hang();face.map=o?st:at;wood.color.set(o?0x8b8f94:0xb98f5c);skin[1].material=o?foil:foam[1];paint();now=-1;draw();}
 
 let on=false,last=0;const set=v=>{T=v;$('t').value=v;ask();},stop=()=>{on=false;$('play').textContent=TR('재생','Play');};
 function tick(ms){if(!on)return;const dt=Math.min(.05,Math.max(0,ms-last)/1000);last=ms;set(Math.min(4,T+dt*(Math.abs(T-Math.round(T))<.04&&T>.04?.09:.5)));if(T>=4)stop();else requestAnimationFrame(tick);}
