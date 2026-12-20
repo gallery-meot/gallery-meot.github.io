@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kW2Ph+60nmJ3v2GIxDhrFFoSpBqYOELpeolFZdudMRs='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-T0RmxsnV8wpzlYPcB82goL8z6NnuxgN+/+PWkA8x+dw='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품이 걸린 모습 보여 주기, 작품 포장 파우치 만들기. 누구나 쉽게, 무료.">
@@ -112,7 +112,7 @@ header a.home{display:inline-flex}
 </head>
 <body>
 <main class="wrap">
-  <header class="meot-sitehead"><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴"><a href="about/" data-en="About">소개</a><a href="./" aria-current="page" data-en="Tools">도구</a><a href="contact/" data-en="Contact">연락</a></nav><nav class="top" aria-label="로그인·언어"><a class="meot-hbtn" id="acct" href="login/" data-en="Log in">로그인</a><button class="meot-hbtn" id="langBtn">EN</button></nav></header>
+  <header class="meot-sitehead"><a class="home" href="./" aria-label="gallery MEOT 첫 화면"><img src="logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴"><a href="about/" data-en="About">소개</a><a href="./" aria-current="page" data-en="Tools">도구</a><a href="contact/" data-en="Contact">연락</a></nav><nav class="top" aria-label="로그인·언어" data-en-aria="Log in · Language"><a class="meot-hbtn" id="acct" href="login/" data-en="Log in">로그인</a><button class="meot-hbtn" id="langBtn">EN</button></nav></header>
   <section class="intro">
     <h1 data-en="Tools for artists &amp; exhibitions">작가를 위한 도구</h1>
     <p data-en="From preparing a show to selling and packing your art. Start right away, no login needed.">전시 준비부터 판매와 포장까지, 로그인 없이 바로 씁니다.</p>
@@ -174,7 +174,7 @@ const EN=LANG==='en';
 document.documentElement.lang=LANG;
 if(EN){document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-src]').forEach(n=>{n.src=n.dataset.enSrc;});document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
 const lb=document.getElementById('langBtn');
-lb.textContent=EN?'KO':'EN';lb.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');
+lb.textContent=EN?'KO':'EN';lb.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');lb.lang=EN?'ko':'en';
 lb.onclick=()=>{try{localStorage.setItem(KEY,EN?'ko':'en');}catch(e){}location.reload();};
 const tl=document.getElementById('tipLink'),tk=document.getElementById('tipKofi'),qp=document.getElementById('qrPop');
 if(EN){tl.href='https://ko-fi.com/gallerymeot';tk.hidden=true;document.getElementById('tipSep').hidden=true;}
