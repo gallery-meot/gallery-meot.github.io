@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-01mrAvoYqXk0fsJHS7rjr8asjh8cUnIoeLxNg20ouuY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-kW2Ph+60nmJ3v2GIxDhrFFoSpBqYOELpeolFZdudMRs='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품이 걸린 모습 보여 주기, 작품 포장 파우치 만들기. 누구나 쉽게, 무료.">
@@ -91,12 +91,9 @@ header a.home{display:inline-flex}
 .card .hook{font-weight:500;word-break:keep-all}
 @media(min-width:561px){.grid{grid-template-columns:1fr 1fr}}
 .intro h1{font-size:36px}.intro p{word-break:keep-all}
-/* 휴대폰: 그림을 왼쪽에 작게 둬서 첫 화면에 도구가 모두 보이게 */
+/* 휴대폰: 그림을 위에 넓게 두고, 길어지지 않게 기능 목록은 감춘다 */
 @media(max-width:560px){
   .intro{margin:30px 0 24px}.intro h1{font-size:30px}.grid{gap:12px}
-  .card{flex-direction:row}.card .pic{flex:0 0 116px}
-  .card .pic img{height:100%;aspect-ratio:auto;border:0;border-right:1px solid var(--line)}
-  .card .pic{position:relative}.card .pic img{position:absolute;inset:0}
   .card .feat{display:none}.card .b{padding:14px;min-width:0}.card .hook{margin-bottom:0}.card .calm{margin-top:4px}.card .links{padding-top:10px}
   .soon-img .badge{top:8px;left:8px;padding:3px 8px;font-size:11.5px}
   footer{margin-top:36px}
@@ -105,7 +102,7 @@ header a.home{display:inline-flex}
 /* 넓은 화면: 3열, 폭 최대 1200px. 글 상자는 너무 길어지지 않게 */
 @media(min-width:1024px){.wrap{max-width:1200px}.grid{grid-template-columns:repeat(3,1fr)}.nl{max-width:880px}}
 @media(max-width:360px){
-  header img{height:26px}.card .pic{flex-basis:88px}.card .links{gap:6px}.card .links .go,.card .links .help{padding:0 11px;font-size:13px}
+  header img{height:26px}.card .links{gap:6px}.card .links .go,.card .links .help{padding:0 11px;font-size:13px}
   .soon-img .badge{left:6px;padding:3px 7px;font-size:11px}
 }
 </style>
@@ -123,11 +120,11 @@ header a.home{display:inline-flex}
   </section>
   <div class="grid">
     <div class="card has-links">
-      <div class="pic"><picture><source media="(max-width:360px)" srcset="img/home/card-simulator-s.jpg"><source media="(max-width:560px)" srcset="img/home/card-simulator-m.jpg"><img src="img/home/card-simulator.jpg" alt="높이와 간격 치수가 표시된 벽에 예시 작품들이 걸린 모습" data-en-alt="Example artworks on a wall, with height and spacing marked"></picture></div>
+      <div class="pic"><img src="img/home/card-simulator.jpg" alt="높이와 간격 치수가 표시된 벽에 예시 작품들이 걸린 모습" data-en-alt="Example artworks on a wall, with height and spacing marked"></div>
       <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="1"/><rect x="6" y="8" width="5" height="7"/><rect x="13.5" y="9" width="4.5" height="4.5"/></svg><span data-en="Exhibition Simulator">전시 시뮬레이터</span></b><span class="hook" data-en="Hang your works on a wall and print the plan.">작품을 벽에 걸어 보고 배치도로 인쇄합니다.</span><ul class="feat"><li data-en="True-to-size layout">실제 크기 배치</li><li data-en="3D view">3D 전시장</li><li data-en="Install plan PDF">배치도 PDF</li><li data-en="Artwork list (Excel)">작품 목록 엑셀</li></ul><span class="calm" data-en="Before you log in, photos are saved only on this device. After you log in, they are also saved in your account.">사진은 로그인 전엔 이 기기에만, 로그인 후엔 내 계정에도 저장됩니다.</span><div class="links"><a class="go" href="exhibition-simulator/" target="_blank" rel="noopener" aria-label="전시 시뮬레이터 열기" data-en-aria="Open Exhibition Simulator" data-en="Open">열기</a><a class="help" href="exhibition-simulator/guide/" aria-label="전시 시뮬레이터 사용법" data-en-aria="How to use Exhibition Simulator" data-en="How to use (Korean)">사용법</a></div></div>
     </div>
     <div class="card has-links">
-      <div class="pic"><picture><source media="(max-width:360px)" srcset="img/home/card-salesnote-s.jpg" data-en-src="img/home/card-salesnote-s-en.jpg"><source media="(max-width:560px)" srcset="img/home/card-salesnote-m.jpg" data-en-src="img/home/card-salesnote-m-en.jpg"><img src="img/home/card-salesnote.jpg" data-en-src="img/home/card-salesnote-en.jpg" alt="작품과 55,000원, 판매 기록하기 버튼이 보이는 폰 화면" data-en-alt="A phone showing an artwork, ₩55,000 and a Record sale button"></picture></div>
+      <div class="pic"><img src="img/home/card-salesnote.jpg" data-en-src="img/home/card-salesnote-en.jpg" alt="작품과 55,000원, 판매 기록하기 버튼이 보이는 폰 화면" data-en-alt="A phone showing an artwork, ₩55,000 and a Record sale button"></div>
       <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span data-en="Sales Note">판매노트</span></b><span class="hook" data-en="Log what you sold and what you were paid at your booth.">부스에서 판 작품과 받은 돈을 폰에 적어 둡니다.</span><ul class="feat"><li data-en="Sales log">판매 기록</li><li data-en="Stock">재고 관리</li><li data-en="Show account number">계좌번호 보여 주기</li><li data-en="Excel export">엑셀 저장</li></ul><span class="calm" data-en="Records stay on this device only. You can download a backup file.">기록은 이 기기에만 저장되며, 백업 파일로 받아 둘 수 있습니다.</span><div class="links"><a class="go" href="salesnote/" target="_blank" rel="noopener" aria-label="판매노트 열기" data-en-aria="Open Sales Note" data-en="Open">열기</a><a class="help" href="salesnote/guide/" aria-label="판매노트 사용법" data-en-aria="How to use Sales Note" data-en="How to use (Korean)">사용법</a></div></div>
     </div>
     <div class="card has-links">
@@ -135,11 +132,11 @@ header a.home{display:inline-flex}
       <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/></svg><span data-en="Canvas Size Chart">캔버스 호수 크기표</span></b><span class="hook" data-en="Look up Korean canvas sizes in cm.">10호, 30호, 100호가 몇 cm인지 바로 봅니다.</span><ul class="feat"><li data-en="No. 0 to 500">0~500호</li><li data-en="F · P · M · S">F·P·M·S형</li><li data-en="Next to a person">사람과 크기 비교</li></ul><div class="links"><a class="go" href="canvas-size/" aria-label="캔버스 호수 크기표 열기" data-en-aria="Open (Korean) Canvas Size Chart" data-en="Open (Korean)">열기</a></div></div>
     </div>
     <div class="card has-links">
-      <div class="pic"><picture><source media="(max-width:360px)" srcset="img/home/card-pouch-s.jpg"><source media="(max-width:560px)" srcset="img/home/card-pouch-m.jpg"><img src="img/home/card-pouch.jpg" alt="파우치를 만들 포장재의 자르는 크기 58 × 138cm와 접는 선" data-en-alt="Cutting size for the pouch material, 58 × 138 cm, with fold lines" loading="lazy"></picture></div>
+      <div class="pic"><img src="img/home/card-pouch.jpg" alt="파우치를 만들 포장재의 자르는 크기 58 × 138cm와 접는 선" data-en-alt="Cutting size for the pouch material, 58 × 138 cm, with fold lines" loading="lazy"></div>
       <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></svg><span data-en="DIY Artwork Pouch">작품 포장 파우치 만들기</span></b><span class="hook" data-en="Enter your artwork size and see what size to cut.">작품 크기를 넣으면 자를 크기가 나옵니다.</span><ul class="feat"><li data-en="Cutting sizes">자르는 크기</li><li data-en="How-to video">만드는 영상</li><li data-en="3D view">3D로 보기</li></ul><div class="links"><a class="go" href="artwork-pouch/" aria-label="작품 포장 파우치 열기" data-en-aria="Open DIY Artwork Pouch" data-en="Open">열기</a></div></div>
     </div>
     <div class="card has-links">
-      <div class="pic"><picture><source media="(max-width:360px)" srcset="img/home/card-inroom-s.jpg"><source media="(max-width:560px)" srcset="img/home/card-inroom-m.jpg"><img src="img/home/card-inroom.jpg" alt="소파 위 벽에 걸린 예시 작품에 크기가 cm로 표시된 거실" data-en-alt="An example artwork above a sofa, with its size marked in cm" loading="lazy"></picture></div>
+      <div class="pic"><img src="img/home/card-inroom.jpg" alt="소파 위 벽에 걸린 예시 작품에 크기가 cm로 표시된 거실" data-en-alt="An example artwork above a sofa, with its size marked in cm" loading="lazy"></div>
       <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7.5 9 7.5v9.5H3z"/><rect x="8.5" y="12" width="7" height="5.5"/></svg><span data-en="InRoom">인룸</span></b><span class="hook" data-en="Show collectors how your art looks on a real wall.">내 작품이 걸린 모습을 실제 크기로 만들어 보여 줍니다.</span><ul class="feat"><li data-en="True size">실제 크기</li><li data-en="22 example rooms">예시 공간 22곳</li><li data-en="Your own room photo">내 공간 사진</li><li data-en="Download image">이미지 받기</li></ul><span class="calm" data-en="Photos never leave your device.">사진은 내 기기 밖으로 나가지 않습니다.</span><div class="links"><a class="go" href="inroom/" target="_blank" rel="noopener" aria-label="인룸 열기" data-en-aria="Open InRoom" data-en="Open">열기</a><a class="help" href="inroom/guide/" aria-label="인룸 사용법" data-en-aria="How to use InRoom" data-en="How to use (Korean)">사용법</a></div></div>
     </div>
   </div>
@@ -175,7 +172,7 @@ const KEY='exhibit-sim-lang';
 const LANG=(()=>{try{const v=localStorage.getItem(KEY);if(v==='ko'||v==='en')return v;}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en';})();
 const EN=LANG==='en';
 document.documentElement.lang=LANG;
-if(EN){document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-src]').forEach(n=>{n[n.tagName==='SOURCE'?'srcset':'src']=n.dataset.enSrc;});document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
+if(EN){document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-src]').forEach(n=>{n.src=n.dataset.enSrc;});document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
 const lb=document.getElementById('langBtn');
 lb.textContent=EN?'KO':'EN';lb.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');
 lb.onclick=()=>{try{localStorage.setItem(KEY,EN?'ko':'en');}catch(e){}location.reload();};
