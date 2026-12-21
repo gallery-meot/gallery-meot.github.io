@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-hfau8BVhssQmfblzF3VNJdJ/xjfpbgFnftp8B442UUI='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ATd32B3UAHDidQBBXTjaBt07Cti9cqfCmNZodILOEgQ='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT 소개 | 작가를 위한 도구</title>
 <meta name="description" content="작품을 기록하고, 전시를 준비하고, 판매하고, 포장해 전달하는 일까지. gallery MEOT는 작가가 이 과정을 조금 더 수월하게 해낼 수 있도록 도구를 만듭니다.">
 <link rel="canonical" href="https://gallerymeot.com/about/">
@@ -123,11 +123,12 @@ const T={
  wall:['배치도','전시 시뮬레이터','/exhibition-simulator/','<rect x="3" y="4.5" width="18" height="15" rx="1"/><rect x="6" y="8" width="5" height="7"/><rect x="13.5" y="9" width="4.5" height="4.5"/>'],
  home:['걸린 모습','인룸','/inroom/','<path d="M3 11l9-7.5 9 7.5v9.5H3z"/><rect x="8.5" y="12" width="7" height="5.5"/>'],
  note:['판매 기록','판매노트','/salesnote/','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
+ cert:['보증서','작품 보증서','/certificate/','<path d="M6 3h9l4 4v14H6z"/><path d="M9 13.5l2 2 4-4"/>'],
  box:['포장','작품 포장 파우치','/artwork-pouch/','<path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/>']
 };
-const TE={size:['Canvas size','Canvas Size Chart (Korean)'],wall:['Wall layout','Exhibition Simulator'],home:['Room view','InRoom'],note:['Sales log','Sales Note'],box:['Packing','DIY Artwork Pouch']};   /* 첫 화면 영어 이름과 같게 */
+const TE={size:['Canvas size','Canvas Size Chart (Korean)'],wall:['Wall layout','Exhibition Simulator'],home:['Room view','InRoom'],note:['Sales log','Sales Note'],box:['Packing','DIY Artwork Pouch'],cert:['Certificate','Certificate of Authenticity']};   /* 첫 화면 영어 이름과 같게 */
 /* 20칸: 일의 순서대로, 도구 자리만 채움. 나머지는 이름 없는 빈칸 */
-const seq=['size',0,0,0,0,'wall',0,0,0,0,0,0,'home','note',0,0,0,'box',0,0];
+const seq=['size',0,0,0,0,'wall',0,0,0,0,0,0,'home','note','cert',0,0,'box',0,0];
 const PT=EN?'Painting':'그림 그리기';
 let h=`<div class="m paint" role="img" aria-label="${PT}"><i></i><span aria-hidden="true">${PT}</span></div>`;
 for(const k of seq){
