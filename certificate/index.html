@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kYj16lZL2SH+U/m3hOLJH44y896SGrYYe986OA0c/Lw='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VJvUTqSHAkEwAyBRnxBv49Bu4X6c3M4sQwN0RIzJep8='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>작품 보증서 만들기 | gallery MEOT</title>
 <meta name="description" content="작품 사진과 정보를 넣으면 A4 작품 보증서를 만들어 줍니다. 인쇄용 PDF와 이미지로 받습니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -336,7 +336,7 @@ if (EN) {
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), ns = []; while (w.nextNode()) ns.push(w.currentNode);
   ns.forEach(n => { const t = n.nodeValue.trim(); if (t && t in TR) n.nodeValue = n.nodeValue.replace(t, TR[t]); });
   document.querySelectorAll('[placeholder],[aria-label],[alt],[title]').forEach(e => ['placeholder', 'aria-label', 'alt', 'title'].forEach(a => { const v = e.getAttribute(a); if (v && v in TR) e.setAttribute(a, TR[v]); }));
-  const g = document.querySelector('.head-r a[href="guide/"]'); if (g) g.href = 'guide/#en';
+  const g = document.querySelector('.head-r a[href="guide/"]'); if (g) g.href = 'guide/en/';
 }
 { const b = document.getElementById('langBtn'); b.textContent = EN ? 'KO' : 'EN'; b.lang = EN ? 'ko' : 'en'; b.setAttribute('aria-label', EN ? 'KO, 한국어로 보기' : 'EN, View in English');
   b.addEventListener('click', () => { try { localStorage.setItem('exhibit-sim-lang', EN ? 'ko' : 'en'); } catch (e) {} location.reload(); }); }
