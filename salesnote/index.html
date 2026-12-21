@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-R8UsiX2j1rNA2C3yKEJhYbu5IJh1lJjLDZ7bveCu5hc='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-quF/jnZ0uekDmFpk19JqNFyEwIi8ZhW6LsK2/KgjYro='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -259,7 +259,6 @@ body.nofab #toast{bottom:calc(var(--tabh) + var(--safe) + 12px)}
 button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{background:var(--meot-line,#e2e2dc);border-color:var(--meot-line,#e2e2dc);color:var(--muted);cursor:default}
 #acctNum.empty{font-size:16px;font-weight:400;letter-spacing:0;color:var(--muted,#5d5d5a);line-height:1.5}
 /* 영어 화면: 사용법이 한국어임을 알림 (폰은 자리가 없어 사용법 쪽 안내 한 줄로 대신) */
-@media(min-width:560px){html[lang=en] .head-r a[href^="guide/"]::after{content:"\00a0(Korean)"}}
 </style>
 <link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/salesnote/">
@@ -612,7 +611,7 @@ const EN_TEXT = {
   "계좌":"Bank account",
   "‘계좌번호 보기’를 누르면 손님에게 이 계좌가 크게 뜹니다. 적으면 바로 저장됩니다.":"Tap ‘Bank account’ below to show this to the buyer. Changes save as you type.",
   "계좌·QR·백업은 위쪽":"Account, QR and backup are in",
-  "에 있습니다.":"at the top.",
+  "에 있습니다.":" at the top.",
   "엑셀로 받기":"Download for Excel",
   "이 기기에 저장됨":"Saved on this device",
   "저장하지 못함":"Not saved",
@@ -669,7 +668,7 @@ const PAGE_TEXT = [];
   }));
 })();
 function applyLang(){
-  document.documentElement.lang = EN ? 'en' : 'ko'; document.querySelector('.head-r a').setAttribute('href', EN ? 'guide/#en' : 'guide/');
+  document.documentElement.lang = EN ? 'en' : 'ko'; document.querySelector('.head-r a').setAttribute('href', EN ? 'guide/en/' : 'guide/');
   document.getElementById('snH1').textContent = EN ? 'Sales Note' : '판매노트';
   document.title = EN ? 'Art Fair Booth Sales Log — Sales Note | gallery MEOT' : '아트페어 부스 판매 기록 — 판매노트 | gallery MEOT';
   PAGE_TEXT.forEach(f=>f());

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-XsE7Sdsv3urU7JARBNuQcp8/1etc1aEo1LXEyiLjNpg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-g57RLPOq8+Gn95AHaZp+j3B9f9fA9/2xhcAWWE5YW5o='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품이 걸린 모습 보여 주기, 작품 포장 파우치 만들기, 작품 보증서 만들기. 누구나 쉽게, 무료.">
@@ -125,7 +125,7 @@ header a.home{display:inline-flex}
     </div>
     <div class="card has-links">
       <div class="pic"><img src="img/home/card-salesnote.jpg" data-en-src="img/home/card-salesnote-en.jpg" alt="작품과 55,000원, 판매 기록하기 버튼이 보이는 폰 화면" data-en-alt="A phone showing an artwork, $40 and a Record sale button"></div>
-      <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span data-en="Sales Note">판매노트</span></b><span class="hook" data-en="Log what you sold and what you were paid at your booth.">부스에서 판 작품과 받은 돈을 폰에 적어 둡니다.</span><ul class="feat"><li data-en="Sales log">판매 기록</li><li data-en="Stock">재고 관리</li><li data-en="Show account number">계좌번호 보여 주기</li><li data-en="Excel export">엑셀 저장</li></ul><span class="calm" data-en="Records stay on this device only. You can download a backup file.">기록은 이 기기에만 저장되며, 백업 파일로 받아 둘 수 있습니다.</span><div class="links"><a class="go" href="salesnote/" target="_blank" rel="noopener" aria-label="판매노트 열기" data-en-aria="Open Sales Note" data-en="Open">열기</a><a class="help" href="salesnote/guide/" aria-label="판매노트 사용법" data-en-aria="How to use Sales Note" data-en="How to use (Korean)">사용법</a></div></div>
+      <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span data-en="Sales Note">판매노트</span></b><span class="hook" data-en="Log what you sold and what you were paid at your booth.">부스에서 판 작품과 받은 돈을 폰에 적어 둡니다.</span><ul class="feat"><li data-en="Sales log">판매 기록</li><li data-en="Stock">재고 관리</li><li data-en="Show account number">계좌번호 보여 주기</li><li data-en="Excel export">엑셀 저장</li></ul><span class="calm" data-en="Records stay on this device only. You can download a backup file.">기록은 이 기기에만 저장되며, 백업 파일로 받아 둘 수 있습니다.</span><div class="links"><a class="go" href="salesnote/" target="_blank" rel="noopener" aria-label="판매노트 열기" data-en-aria="Open Sales Note" data-en="Open">열기</a><a class="help" href="salesnote/guide/" data-en-href="salesnote/guide/en/" aria-label="판매노트 사용법" data-en-aria="How to use Sales Note" data-en="How to use">사용법</a></div></div>
     </div>
     <div class="card has-links">
       <div class="pic"><img src="img/home/photo-canvas-size.jpg" data-en-src="img/home/photo-canvas-size-en.jpg" alt="작업실 벽 앞에 겹쳐 세운 10호, 30호, 50호, 100호 캔버스" data-en-alt="10, 30, 50 and 100 ho canvases stacked against a studio wall"></div>
@@ -176,7 +176,7 @@ const KEY='exhibit-sim-lang';
 const LANG=(()=>{try{const v=localStorage.getItem(KEY);if(v==='ko'||v==='en')return v;}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en';})();
 const EN=LANG==='en';
 document.documentElement.lang=LANG;
-if(EN){document.title='gallery MEOT | Tools for artists & exhibitions';document.querySelectorAll('a[href$="privacy/"],a[href$="terms/"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'en/'));document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-src]').forEach(n=>{n.src=n.dataset.enSrc;});document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
+if(EN){document.title='gallery MEOT | Tools for artists & exhibitions';document.querySelectorAll('a[href$="privacy/"],a[href$="terms/"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'en/'));document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-src]').forEach(n=>{n.src=n.dataset.enSrc;});document.querySelectorAll('[data-en-href]').forEach(n=>{n.setAttribute('href',n.dataset.enHref);});document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
 const lb=document.getElementById('langBtn');
 lb.textContent=EN?'KO':'EN';lb.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');lb.lang=EN?'ko':'en';
 lb.onclick=()=>{try{localStorage.setItem(KEY,EN?'ko':'en');}catch(e){}location.reload();};
