@@ -50,6 +50,7 @@ with sync_playwright() as p:
         ok(pg.evaluate('document.documentElement.lang')=='en' and pg.inner_text('#mainBtn')=='Get certificate', name+' EN '+pg.inner_text('#mainBtn'))
         ok(pg.inner_text('#fmtSeg')=='Simple\nFull\nEdition' or 'Simple' in pg.inner_text('#fmtSeg'), name+' EN format names')
         ok(pg.get_attribute('.head-r a','href')=='guide/#en', name+' EN guide link')
+        ok(pg.evaluate('S.medium')=='Oil on canvas' and 'Oil on canvas' in pg.evaluate('P.mediums') and '캔버스에 유채' not in pg.evaluate('P.mediums'), name+' EN medium follows language')
         if name=='phone': pg.screenshot(path=OUT+'/cert_en.png')
         with pg.expect_navigation(): pg.click('#langBtn')
         pg.wait_for_selector('body:not(.boot)')
