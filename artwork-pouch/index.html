@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-AiUZeo6uIMItLhAq5M0iQJomKppTxVQTqwaVipENfxI='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-RlLWH5jgA0KVOaIHcSQCGsXq8Jwm8g632DCJDUpiMkg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>작품 포장 파우치 만들기 (캔버스 크기별 자르는 크기) | gallery MEOT</title>
 <meta name="description" content="캔버스 크기를 넣으면 작품 포장에 쓸 발포지를 자를 크기가 나옵니다. 만드는 방법은 영상과 3D로 봅니다. 누구나 쉽게, 무료.">
 <link rel="canonical" href="https://gallerymeot.com/artwork-pouch/">
@@ -45,7 +45,7 @@ h2{font-size:22px;letter-spacing:-.02em;margin:48px 0 12px}
 .f input,.f select{border:1px solid var(--meot-stone,#8c8c88);border-radius:var(--meot-radius,8px);min-height:44px;padding:7px 10px;background:#fff;width:96px}
 .f select{width:190px}
 .f.wide input{width:180px}
-.hint{font-size:14px;color:var(--sub);margin:10px 0 0}
+.hint{font-size:14px;color:var(--sub);margin:10px 0 0}.toSize{color:var(--ink);font-weight:600;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
 .res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .res>div{background:#f4f4f0;border-radius:10px;padding:12px;text-align:center}
 .res span{display:block;font-size:14px;font-weight:600}
@@ -130,6 +130,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
   <label class="f"><span data-en="Depth">두께</span><input id="d" type="number" step="0.5" min="0.5" data-en-ph="auto" placeholder="자동"></label>
  </div>
  <p class="hint" data-en="Measure depth at the thickest point. Not sure? Leave it empty. The work goes in with its long side upright.">두께는 가장 튀어나온 곳을 잽니다. 모르면 비워 두십시오. 가로로 긴 작품도 긴 쪽을 세워서 넣습니다.</p>
+ <p class="hint"><a class="toSize" id="toSize" href="/canvas-size/" data-en="Canvas size chart by ho (Korean) →">내 캔버스가 몇 호인지 모르면 캔버스 사이즈표 보기 →</a></p>
  <div class="res">
   <div><span data-en="① Inner sleeve · white foam 2 mm">① 속봉투 · 흰 발포지 2mm</span><b id="rIn"></b><small data-en="cut size, width × length (cm)">자르는 크기 · 가로 × 길이 (cm)</small></div>
   <div><span data-en="② Outer pouch · foil-faced foam 3 mm">② 겉봉투 · 은박 발포지 3mm</span><b id="rOut"></b><small data-en="cut size, width × length (cm)">자르는 크기 · 가로 × 길이 (cm)</small></div>
@@ -369,7 +370,7 @@ footer a{color:var(--sub);display:inline-flex;align-items:center;min-height:44px
 
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
-(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#addBtn": "파우치: 목록에 추가", "#printBtn": "파우치: 목록 인쇄"};
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#addBtn": "파우치: 목록에 추가", "#printBtn": "파우치: 목록 인쇄", "#toSize": "파우치: 크기표로"};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 'use strict';

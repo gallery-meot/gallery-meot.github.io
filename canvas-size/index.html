@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-822fPeXda6p9zRZFn2Afj8wS3YtpKDM4rn0smqNPqkU=' 'sha256-h5OD6qpox8bPaBs7Gn40VLyOgOm4Km9/WF17fwMDthY=' 'sha256-soeFUMvy/VrHlWtYv54L/JlQ08wtJwd6DmCu4VVtF/M='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>캔버스 호수 크기표 (cm) | gallery MEOT</title>
-<meta name="description" content="캔버스 10호 크기는 53×45.5cm, 30호는 90.9×72.7cm, 50호는 116.8×91cm, 100호는 162.2×130.3cm. 0호부터 500호까지 F·P·M·S형 크기를 한 표로 보십시오.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9WrcBVEq50CcWWegYhRsNFVutTrgjBGv8tlZCudlbtM=' 'sha256-YFwbVc4Nxs+GyjHh9tyrKg+S8MtDQj+P2ybn0lg8c+g=' 'sha256-h5OD6qpox8bPaBs7Gn40VLyOgOm4Km9/WF17fwMDthY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>캔버스 호수 사이즈표 (0호~500호, cm) | gallery MEOT</title>
+<meta name="description" content="캔버스 호수별 사이즈를 cm로 정리했습니다. 10호는 세로 53 × 가로 45.5cm, 30호는 세로 90.9 × 가로 72.7cm. 0호부터 500호까지 F·P·M·S형을 한 표로 보고 이미지로 저장할 수 있습니다.">
 <link rel="canonical" href="https://gallerymeot.com/canvas-size/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="gallery MEOT">
-<meta property="og:title" content="캔버스 호수 크기표 (cm)">
-<meta property="og:description" content="0호부터 500호까지, F·P·M·S형 크기를 한 표로.">
+<meta property="og:title" content="캔버스 호수 사이즈표 (0호~500호, cm)">
+<meta property="og:description" content="0호부터 500호까지, F·P·M·S형 사이즈를 세로 × 가로(cm) 한 표로.">
 <meta property="og:url" content="https://gallerymeot.com/canvas-size/">
 <meta property="og:image" content="https://gallerymeot.com/canvas-size/og.png">
 <meta property="og:image:width" content="1200">
@@ -62,19 +62,32 @@ tr:target>*{background:#eaeae4}
 .btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:var(--meot-radius,8px);font-size:15px}
 .btn:hover{background:#000}
 footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} footer a{color:var(--muted)}
-@media (max-width:560px){.wrap{padding:16px 14px 56px}h1{font-size:26px;margin-top:30px}table{font-size:clamp(10.5px,3.2vw,15px);letter-spacing:-.02em}th,td{padding:9px 2px}td button{padding:9px 0}thead th{font-size:13px}thead small{font-size:11.5px}.shapes{gap:6px;padding:14px 8px}.shapes strong,.shapes span{font-size:13px}.cmp svg{padding:10px}}
+@media (max-width:560px){.wrap{padding:16px 14px 56px}h1{font-size:26px}.title{margin-top:30px}table{font-size:clamp(10.5px,3.2vw,15px);letter-spacing:-.02em}th,td{padding:9px 2px}td button{padding:9px 0}thead th{font-size:13px}thead small{font-size:11.5px}.shapes{gap:6px;padding:14px 8px}.shapes strong,.shapes span{font-size:13px}.cmp svg{padding:10px}}
 #faq .q{font-size:16px;margin:22px 0 4px}#faq .a{margin:0}
+.title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:40px 0 10px}.title h1{margin:0}
+.dl{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-width:44px;min-height:44px;padding:0 10px;border:1px solid #8c8c88;border-radius:var(--meot-radius,8px);background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;font-weight:600}
+.dl svg{width:20px;height:20px}.dl:hover{border-color:var(--ink)}.dl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){.dl span{display:none}.dl{padding:0}
+.dl::after{content:attr(data-tip);position:absolute;right:0;top:calc(100% + 8px);white-space:nowrap;background:var(--ink);color:#fff;font-size:13px;font-weight:500;padding:6px 10px;border-radius:6px;opacity:0;pointer-events:none}
+.dl:hover::after,.dl:focus-visible::after{opacity:1}}
+.each{margin:44px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.each summary{cursor:pointer;padding:12px 18px;min-height:48px;font-weight:600;font-size:16px;display:flex;align-items:center}
+.each summary::-webkit-details-marker{display:none}.each summary{list-style:none}
+.each summary::after{content:"";margin:0 4px 4px auto;width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}.each[open] summary::after{margin-bottom:-4px;transform:rotate(-135deg)}
+.each ul{margin:0;padding:4px 18px 16px 18px;list-style:none;font-size:15px;color:var(--muted);line-height:1.6}
+.each li{padding:6px 0;border-top:1px solid var(--line)}.each li:first-child{border-top:0}
+.each li a{color:var(--ink);font-weight:700;text-decoration:none;margin-right:2px}
 </style>
 <link rel="stylesheet" href="/meot.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "캔버스 호수 크기표", "alternateName": "Korean canvas size chart", "url": "https://gallerymeot.com/canvas-size/", "description": "한국 캔버스 호수(0호~500호)별 F·P·M·S형 가로·세로 크기를 cm로 보여 주는 표.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://gallerymeot.com/#org"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "캔버스 호수 사이즈표", "alternateName": ["캔버스 호수 크기표", "Korean canvas size chart"], "url": "https://gallerymeot.com/canvas-size/", "description": "한국 캔버스 호수(0호~500호)별 F·P·M·S형 가로·세로 크기를 cm로 보여 주는 표.", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web browser", "inLanguage": ["ko", "en"], "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "publisher": {"@id": "https://gallerymeot.com/#org"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "10호 캔버스는 몇 cm입니까?", "acceptedAnswer": {"@type": "Answer", "text": "F형(인물형)은 53×45.5cm입니다. P형은 53×40.9cm, M형은 53×33.4cm, S형은 45.5×45.5cm입니다."}}, {"@type": "Question", "name": "그냥 \"30호\"라고 하면 어떤 크기입니까?", "acceptedAnswer": {"@type": "Answer", "text": "보통 F형을 말합니다. 30호 F형은 90.9×72.7cm입니다."}}, {"@type": "Question", "name": "F·P·M·S는 무슨 뜻입니까?", "acceptedAnswer": {"@type": "Answer", "text": "F는 인물형, P는 풍경형, M은 해경형, S는 정방형입니다. F·P·M은 긴 변이 같고 뒤로 갈수록 더 길쭉해집니다. S는 정사각형입니다."}}, {"@type": "Question", "name": "100호는 얼마나 큽니까?", "acceptedAnswer": {"@type": "Answer", "text": "F형이 162.2×130.3cm입니다. 표에서 크기를 누르면 사람 옆에 건 모습을 볼 수 있습니다."}}, {"@type": "Question", "name": "표와 내 캔버스 크기가 조금 다릅니다.", "acceptedAnswer": {"@type": "Answer", "text": "만드는 곳마다 조금씩 다릅니다. 특히 S형은 차이가 큽니다. 액자를 맞출 때는 캔버스를 직접 재 보십시오."}}]}</script>
 </head>
 <body>
 <main class="wrap">
   <div class="top meot-head meot-head--doc"><a class="brand meot-brand" href="/" aria-label="gallery MEOT 첫 화면"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span>캔버스 크기표</span></a></div>
 
-  <h1>캔버스 호수 크기표</h1>
-  <p class="lead">10호는 53×45.5cm, 30호는 90.9×72.7cm, 100호는 162.2×130.3cm입니다. 그냥 “10호”라고 하면 보통 F형을 말합니다.</p>
+  <div class="title"><h1>캔버스 호수 사이즈표</h1><a class="dl" id="saveTop" href="canvas-size-chart.png" download="캔버스_호수_사이즈표.png" aria-label="사이즈표 이미지로 저장" data-tip="사이즈표 이미지로 저장"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>저장</span></a></div>
+  <p class="lead">그림을 그릴 때, 입시를 준비할 때, 액자를 맞출 때 보는 캔버스 호수별 사이즈입니다. 그냥 “10호”라고 하면 보통 F형으로, 세로 53 × 가로 45.5cm입니다.</p>
   <p class="note hint">크기는 세로 × 가로(cm)입니다. 크기를 누르면 사람 옆에 건 모습이 나오고, 그 크기 그대로 시뮬레이터·인룸·파우치에서 이어 쓸 수 있습니다.</p>
 
   <table>
@@ -124,6 +137,36 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
   <ul class="shapes"><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="0.75" width="52" height="44.5"/></svg><strong>F 인물형</strong><span>53×45.5</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="3.05" width="52" height="39.9"/></svg><strong>P 풍경형</strong><span>53×40.9</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="6.8" width="52" height="32.4"/></svg><strong>M 해경형</strong><span>53×33.4</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="4.25" y="0.75" width="44.5" height="44.5"/></svg><strong>S 정방형</strong><span>45.5×45.5</span></li></ul>
   <p>F·P·M형은 긴 변이 같고, 뒤로 갈수록 짧은 변이 줄어 더 길쭉해집니다. S형은 정사각형입니다.</p>
 
+
+  <details class="each"><summary>호수별 사이즈 한 줄씩 보기</summary>
+  <ul>
+<li><a href="#h0">0호</a> 캔버스 사이즈는 세로 18 × 가로 14cm(F형)입니다.</li>
+<li><a href="#h1">1호</a> 캔버스 사이즈는 세로 22.7 × 가로 15.8cm(F형)입니다. P형 22.7×14, M형 22.7×12, S형 15.8×15.8.</li>
+<li><a href="#h2">2호</a> 캔버스 사이즈는 세로 25.8 × 가로 17.9cm(F형)입니다. P형 25.8×16, M형 25.8×14, S형 17.9×17.9.</li>
+<li><a href="#h3">3호</a> 캔버스 사이즈는 세로 27.3 × 가로 22cm(F형)입니다. P형 27.3×19, M형 27.3×16, S형 22×22.</li>
+<li><a href="#h4">4호</a> 캔버스 사이즈는 세로 33.4 × 가로 24.2cm(F형)입니다. P형 33.4×21.2, M형 33.4×19, S형 24.2×24.2.</li>
+<li><a href="#h5">5호</a> 캔버스 사이즈는 세로 34.8 × 가로 27.3cm(F형)입니다. P형 34.8×24.2, M형 34.8×21.2, S형 27.3×27.3.</li>
+<li><a href="#h6">6호</a> 캔버스 사이즈는 세로 40.9 × 가로 31.8cm(F형)입니다. P형 40.9×27.3, M형 40.9×24.2, S형 31.8×31.8.</li>
+<li><a href="#h8">8호</a> 캔버스 사이즈는 세로 45.5 × 가로 37.9cm(F형)입니다. P형 45.5×33.4, M형 45.5×27.3, S형 37.9×37.9.</li>
+<li><a href="#h10">10호</a> 캔버스 사이즈는 세로 53 × 가로 45.5cm(F형)입니다. P형 53×40.9, M형 53×33.4, S형 45.5×45.5.</li>
+<li><a href="#h12">12호</a> 캔버스 사이즈는 세로 60.6 × 가로 50cm(F형)입니다. P형 60.6×45.5, M형 60.6×40.9, S형 50×50.</li>
+<li><a href="#h15">15호</a> 캔버스 사이즈는 세로 65.1 × 가로 53cm(F형)입니다. P형 65.1×50, M형 65.1×45.5, S형 53×53.</li>
+<li><a href="#h20">20호</a> 캔버스 사이즈는 세로 72.7 × 가로 60.6cm(F형)입니다. P형 72.7×53, M형 72.7×50, S형 60.6×60.6.</li>
+<li><a href="#h25">25호</a> 캔버스 사이즈는 세로 80.3 × 가로 65.1cm(F형)입니다. P형 80.3×60.6, M형 80.3×53, S형 65.1×65.1.</li>
+<li><a href="#h30">30호</a> 캔버스 사이즈는 세로 90.9 × 가로 72.7cm(F형)입니다. P형 90.9×65.1, M형 90.9×60.6, S형 72.7×72.7.</li>
+<li><a href="#h40">40호</a> 캔버스 사이즈는 세로 100 × 가로 80.3cm(F형)입니다. P형 100×72.7, M형 100×65.1, S형 80.3×80.3.</li>
+<li><a href="#h50">50호</a> 캔버스 사이즈는 세로 116.8 × 가로 91cm(F형)입니다. P형 116.8×80.3, M형 116.8×72.7, S형 91×91.</li>
+<li><a href="#h60">60호</a> 캔버스 사이즈는 세로 130.3 × 가로 97cm(F형)입니다. P형 130.3×89.4, M형 130.3×80.3, S형 97×97.</li>
+<li><a href="#h80">80호</a> 캔버스 사이즈는 세로 145.5 × 가로 112.1cm(F형)입니다. P형 145.5×97, M형 145.5×89.4, S형 112.1×112.1.</li>
+<li><a href="#h100">100호</a> 캔버스 사이즈는 세로 162.2 × 가로 130.3cm(F형)입니다. P형 162.2×112.1, M형 162.2×97, S형 130.3×130.3.</li>
+<li><a href="#h120">120호</a> 캔버스 사이즈는 세로 193.9 × 가로 130.3cm(F형)입니다. P형 193.9×112.1, M형 193.9×97.</li>
+<li><a href="#h150">150호</a> 캔버스 사이즈는 세로 227.3 × 가로 181.8cm(F형)입니다. P형 227.3×162.1, M형 227.3×145.5, S형 181.8×181.8.</li>
+<li><a href="#h200">200호</a> 캔버스 사이즈는 세로 259.1 × 가로 193.9cm(F형)입니다. P형 259.1×181.8, M형 259.1×162.1, S형 193.9×193.9.</li>
+<li><a href="#h300">300호</a> 캔버스 사이즈는 세로 290.9 × 가로 218.2cm(F형)입니다. P형 290.9×197, M형 290.9×181.8, S형 218.2×218.2.</li>
+<li><a href="#h500">500호</a> 캔버스 사이즈는 세로 333.3 × 가로 248.5cm(F형)입니다. P형 333.3×218.2, M형 333.3×197, S형 248.5×248.5.</li>
+  </ul>
+  </details>
+
   <section id="faq">
   <h2>자주 묻는 질문</h2>
   <h3 class="q">10호 캔버스는 몇 cm입니까?</h3>
@@ -146,7 +189,7 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
 </main>
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
-(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#toSim": "크기표: 시뮬레이터로", "#toRoom": "크기표: 인룸으로", "#toPouch": "크기표: 파우치로"};
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#toSim": "크기표: 시뮬레이터로", "#toRoom": "크기표: 인룸으로", "#toPouch": "크기표: 파우치로", "#saveTop": "크기표: 이미지 저장"};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 (()=>{
