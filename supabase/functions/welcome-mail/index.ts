@@ -115,6 +115,98 @@ const HTML = `<!doctype html>
 </body>
 </html>`;
 
+// 영어 화면에서 가입한 사람용 (계정 user_metadata.lang 또는 로그인 페이지가 보낸 lang 이 "en" 일 때). 원본: mail/welcome/welcome_en.html
+const SUBJECT_EN = "Welcome to gallery MEOT";
+
+const TEXT_EN = `Thank you for signing up.
+
+gallery MEOT makes tools that take some of the hands-on work off artists, from trying works on a wall to printing an install plan and wrapping works safely. All our tools are free.
+
+Log in with the same account, and you can continue on your computer what you started on your phone.
+
+See the tools: https://gallerymeot.com/?ref=welcome
+
+We will keep making the tools artists need.
+If there is a feature you would like, just reply to this email. We read every reply and write back.
+
+Until we all become MEOT people,
+gallery MEOT
+
+---
+What we keep: your email address, and the work and photos you save on gallery MEOT.
+You can delete your account from My page after logging in.
+We send this email only once, when you sign up.
+gallery MEOT · hello@gallerymeot.com
+Privacy policy https://gallerymeot.com/privacy/en/`;
+
+const HTML_EN = `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="supported-color-schemes" content="light">
+<title>Welcome to gallery MEOT</title>
+<style>
+  @media (max-width:620px){
+    .wrap{padding:0 !important}
+    .card{border-radius:0 !important}
+    .pad{padding-left:24px !important;padding-right:24px !important}
+  }
+</style>
+</head>
+<body style="margin:0;padding:0;background:#f4f4f0;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;mso-hide:all">With your account, you can pick up your work on your phone or computer.&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;&#8199;&#847;</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f4f0">
+<tr><td class="wrap" align="center" style="padding:32px 16px">
+
+<table role="presentation" class="card" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;background:#ffffff;border-radius:14px;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;color:#151515">
+
+<tr><td class="pad" style="padding:36px 44px 8px">
+  <a href="https://gallerymeot.com/?ref=welcome" style="text-decoration:none"><img src="https://gallerymeot.com/mail/welcome/logo.png" width="150" height="31" alt="gallery MEOT" style="display:block;border:0;width:150px;height:auto"></a>
+</td></tr>
+
+<tr><td style="padding:24px 0 0">
+  <img src="https://gallerymeot.com/mail/welcome/hero.jpg" width="600" alt="Three framed works hanging side by side on a wall" style="display:block;width:100%;max-width:600px;height:auto;border:0;background:#f6f6f2">
+</td></tr>
+
+<tr><td class="pad" style="padding:28px 44px 0;font-size:16px;line-height:1.8">
+  <p style="margin:0 0 20px;font-size:21px;line-height:1.45;font-weight:700">Thank you for signing up.</p>
+  <p style="margin:0 0 18px">gallery MEOT makes tools that take some of the hands-on work off artists, from trying works on a wall to printing an install plan and wrapping works safely. All our tools are free.</p>
+  <p style="margin:0">Log in with the same account, and you can continue on your computer what you started on your phone.</p>
+</td></tr>
+
+<tr><td class="pad" style="padding:28px 44px 0">
+  <table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>
+    <td style="background:#151515;border-radius:999px">
+      <a href="https://gallerymeot.com/?ref=welcome" style="display:inline-block;padding:13px 28px;font-size:15px;font-weight:700;color:#ffffff;text-decoration:none">See the tools</a>
+    </td>
+  </tr></table>
+</td></tr>
+
+<tr><td class="pad" style="padding:32px 44px 0;font-size:16px;line-height:1.8">
+  <p style="margin:0">We will keep making the tools artists need.<br>If there is a feature you would like, just reply to this email. We read every reply and write back.</p>
+</td></tr>
+
+<tr><td class="pad" style="padding:28px 44px 40px;font-size:16px;line-height:1.8">
+  <p style="margin:0">Until we all become MEOT people,<br><b>gallery MEOT</b></p>
+</td></tr>
+
+</table>
+
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
+<tr><td class="pad" style="padding:22px 44px 8px;font-size:12.5px;line-height:1.7;color:#8c8c88">
+  <p style="margin:0 0 8px">What we keep: your email address, and the work and photos you save on gallery MEOT.<br>You can delete your account from My page after logging in.</p>
+  <p style="margin:0">We send this email only once, when you sign up.<br>gallery MEOT · <a href="mailto:hello@gallerymeot.com" style="color:#8c8c88">hello@gallerymeot.com</a> · <a href="https://gallerymeot.com/privacy/en/" style="color:#8c8c88">Privacy policy</a></p>
+</td></tr>
+</table>
+
+</td></tr>
+</table>
+</body>
+</html>`;
+
+
 Deno.serve(async (req) => {
   const h = cors(req);
   if (req.method === "OPTIONS") return new Response(null, { headers: h });
@@ -129,6 +221,11 @@ Deno.serve(async (req) => {
   const { data: u, error } = await admin.auth.getUser(jwt);
   if (error || !u?.user) return Response.json({ error: "bad_token" }, { status: 401, headers: h });
   const user = u.user;
+  // 메일 언어: 로그인 페이지가 보낸 값 → 계정에 적힌 값 → 한국어
+  let lang = "";
+  try { const body = await req.json(); if (body && typeof body.lang === "string") lang = body.lang; } catch (_e) { /* 본문 없음 */ }
+  if (lang !== "en" && lang !== "ko") lang = user.user_metadata?.lang === "en" ? "en" : "ko";
+  const EN = lang === "en";
   if (!user.email) return Response.json({ skipped: "no_email" }, { headers: h });
   if (user.app_metadata?.welcome_sent_at) return Response.json({ skipped: "already_sent" }, { headers: h });
   if (user.app_metadata?.welcome_skipped_at) return Response.json({ skipped: "old_account" }, { headers: h });
@@ -166,7 +263,7 @@ Deno.serve(async (req) => {
         "Content-Type": "application/json",
         "Idempotency-Key": `${KIND}/${user.id}`,
       },
-      body: JSON.stringify({ from: FROM, to: [user.email], reply_to: REPLY_TO, subject: SUBJECT, html: HTML, text: TEXT }),
+      body: JSON.stringify({ from: FROM, to: [user.email], reply_to: REPLY_TO, subject: EN ? SUBJECT_EN : SUBJECT, html: EN ? HTML_EN : HTML, text: EN ? TEXT_EN : TEXT }),
     });
   } catch (_e) {
     // 보냈는지 알 수 없음: '보내는 중'으로 둔다. 10분 뒤 다시 불리면 같은 멱등 키로 다시 시도한다.
