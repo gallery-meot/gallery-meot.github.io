@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-ATd32B3UAHDidQBBXTjaBt07Cti9cqfCmNZodILOEgQ='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KCO5uTrZYbcAMXvioulqNI38a71O3VGrkxxTZBwtLQo='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT 소개 | 작가를 위한 도구</title>
 <meta name="description" content="작품을 기록하고, 전시를 준비하고, 판매하고, 포장해 전달하는 일까지. gallery MEOT는 작가가 이 과정을 조금 더 수월하게 해낼 수 있도록 도구를 만듭니다.">
 <link rel="canonical" href="https://gallerymeot.com/about/">
@@ -111,7 +111,7 @@ go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.t
 const LK='exhibit-sim-lang';
 const EN=(()=>{try{const v=localStorage.getItem(LK);if(v==='ko'||v==='en')return v==='en';}catch(e){}return !/^ko/i.test(navigator.language||'');})();
 document.documentElement.lang=EN?'en':'ko';
-if(EN){document.title='About · gallery MEOT';document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
+if(EN){document.querySelectorAll('a[href$="privacy/"],a[href$="terms/"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'en/'));document.title='About · gallery MEOT';document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
 {const b=document.getElementById('langBtn');b.textContent=EN?'KO':'EN';b.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');b.lang=EN?'ko':'en';
 b.onclick=()=>{try{localStorage.setItem(LK,EN?'ko':'en');}catch(e){}location.reload();};}
 /* 로그인한 사람: "내 페이지"로 (첫 화면과 같음) */
@@ -126,7 +126,7 @@ const T={
  cert:['보증서','작품 보증서','/certificate/','<path d="M6 3h9l4 4v14H6z"/><path d="M9 13.5l2 2 4-4"/>'],
  box:['포장','작품 포장 파우치','/artwork-pouch/','<path d="M4 7.5l8-4 8 4v9l-8 4-8-4z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/>']
 };
-const TE={size:['Canvas size','Canvas Size Chart (Korean)'],wall:['Wall layout','Exhibition Simulator'],home:['Room view','InRoom'],note:['Sales log','Sales Note'],box:['Packing','DIY Artwork Pouch'],cert:['Certificate','Certificate of Authenticity']};   /* 첫 화면 영어 이름과 같게 */
+const TE={size:['Canvas size','Canvas Size Chart'],wall:['Wall layout','Exhibition Simulator'],home:['Room view','InRoom'],note:['Sales log','Sales Note'],box:['Packing','DIY Artwork Pouch'],cert:['Certificate','Certificate of Authenticity']};   /* 첫 화면 영어 이름과 같게 */
 /* 20칸: 일의 순서대로, 도구 자리만 채움. 나머지는 이름 없는 빈칸 */
 const seq=['size',0,0,0,0,'wall',0,0,0,0,0,0,'home','note','cert',0,0,'box',0,0];
 const PT=EN?'Painting':'그림 그리기';

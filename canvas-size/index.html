@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9WrcBVEq50CcWWegYhRsNFVutTrgjBGv8tlZCudlbtM=' 'sha256-YFwbVc4Nxs+GyjHh9tyrKg+S8MtDQj+P2ybn0lg8c+g=' 'sha256-h5OD6qpox8bPaBs7Gn40VLyOgOm4Km9/WF17fwMDthY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2T+5M8Zig6s2uzOZyK8w1+1v7JiCbY+P4Zz1lEXHcLQ=' 'sha256-YFwbVc4Nxs+GyjHh9tyrKg+S8MtDQj+P2ybn0lg8c+g=' 'sha256-h5OD6qpox8bPaBs7Gn40VLyOgOm4Km9/WF17fwMDthY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>캔버스 호수 사이즈표 (0호~500호, cm) | gallery MEOT</title>
 <meta name="description" content="캔버스 호수별 사이즈를 cm로 정리했습니다. 10호는 세로 53 × 가로 45.5cm, 30호는 세로 90.9 × 가로 72.7cm. 0호부터 500호까지 F·P·M·S형을 한 표로 보고 이미지로 저장할 수 있습니다.">
 <link rel="canonical" href="https://gallerymeot.com/canvas-size/">
@@ -44,6 +44,7 @@ td button{text-decoration:underline dotted #9a9a94;text-underline-offset:4px;tex
 td button:hover{background:#eaeae4;text-decoration-color:var(--ink)} td button[aria-pressed=true]{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);font-weight:700} td button:focus-visible,#back:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
 tr{scroll-margin-top:45vh}
 #compare h2{padding-top:0}
+.title .dl{margin-left:auto}.tbar{display:flex;justify-content:flex-end;margin:4px 0 8px}.unit{display:inline-flex;padding:3px;gap:2px;background:#e8e8e2;border-radius:10px}.unit button{min-width:56px;min-height:36px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--muted);font:600 14px/1 Pretendard,system-ui,sans-serif;cursor:pointer}.unit button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.12)}.unit button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
 .c{cursor:pointer} .cmp .on rect{fill:var(--teal)}
 #to{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}#to[hidden]{display:none}
 #to a{flex:1 1 200px;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 14px;background:var(--panel);border:1px solid #8c8c88;border-radius:var(--meot-radius,8px);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;line-height:1.35}
@@ -84,14 +85,15 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
 </head>
 <body>
 <main class="wrap">
-  <div class="top meot-head meot-head--doc"><a class="brand meot-brand" href="/" aria-label="gallery MEOT 첫 화면"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span>캔버스 크기표</span></a></div>
+  <div class="top meot-head meot-head--doc"><a class="brand meot-brand" href="/" aria-label="gallery MEOT 첫 화면" data-en-aria="gallery MEOT home"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span data-en="Canvas Size Chart">캔버스 크기표</span></a><button class="meot-hbtn" id="langBtn" type="button">EN</button></div>
 
-  <div class="title"><h1>캔버스 호수 사이즈표</h1><a class="dl" id="saveTop" href="canvas-size-chart.png" download="캔버스_호수_사이즈표.png" aria-label="사이즈표 이미지로 저장" data-tip="사이즈표 이미지로 저장"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>저장</span></a></div>
-  <p class="lead">그림을 그릴 때, 입시를 준비할 때, 액자를 맞출 때 보는 캔버스 호수별 사이즈입니다. 그냥 “10호”라고 하면 보통 F형으로, 세로 53 × 가로 45.5cm입니다.</p>
-  <p class="note hint">크기는 세로 × 가로(cm)입니다. 크기를 누르면 사람 옆에 건 모습이 나오고, 그 크기 그대로 시뮬레이터·인룸·파우치에서 이어 쓸 수 있습니다.</p>
+  <div class="title"><h1 data-en="Canvas Size Chart">캔버스 호수 사이즈표</h1><a class="dl" id="saveTop" href="canvas-size-chart.png" download="캔버스_호수_사이즈표.png" aria-label="사이즈표 이미지로 저장" data-tip="사이즈표 이미지로 저장" data-en-aria="Save the chart as an image" data-en-tip="Save the chart as an image" data-en-href="canvas-size-chart-en.png" data-en-dl="canvas-size-chart.png"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-en="Save">저장</span></a></div>
+  <p class="lead" data-en="In Korea, canvas sizes go by a number called “ho”, much like Japan’s “gō”. Both come from the French F·P·M sizes, and differ from inch sizes. A plain “10 ho” usually means the F type: 53 cm high × 45.5 cm wide.">그림을 그릴 때, 입시를 준비할 때, 액자를 맞출 때 보는 캔버스 호수별 사이즈입니다. 그냥 “10호”라고 하면 보통 F형으로, 세로 53 × 가로 45.5cm입니다.</p>
+  <p class="note hint" data-en-html="Sizes are height × width (&lt;span class=&quot;u&quot;&gt;cm&lt;/span&gt;). Tap a size to see it next to a person, then use that size in the Exhibition Simulator, InRoom or the Artwork Pouch.">크기는 세로 × 가로(<span class="u">cm</span>)입니다. 크기를 누르면 사람 옆에 건 모습이 나오고, 그 크기 그대로 시뮬레이터·인룸·파우치에서 이어 쓸 수 있습니다.</p>
 
+  <div class="tbar"><div class="unit" role="group" aria-label="단위" data-en-aria="Unit"><button type="button" data-u="cm" aria-pressed="true">cm</button><button type="button" data-u="in" aria-pressed="false">inch</button></div></div>
   <table>
-    <thead><tr><th scope="col">호수</th><th scope="col">F<small>인물형</small></th><th scope="col">P<small>풍경형</small></th><th scope="col">M<small>해경형</small></th><th scope="col">S<small>정방형</small></th></tr></thead>
+    <thead><tr><th scope="col" data-en="Ho">호수</th><th scope="col">F<small data-en="Figure">인물형</small></th><th scope="col">P<small data-en="Landscape">풍경형</small></th><th scope="col">M<small data-en="Marine">해경형</small></th><th scope="col">S<small data-en="Square">정방형</small></th></tr></thead>
     <tbody>
       <tr id="h0"><th scope="row">0호</th><td><button type="button" data-k="F" data-n="0">18×14</button></td><td class="no">-</td><td class="no">-</td><td class="no">-</td></tr>
       <tr id="h1"><th scope="row">1호</th><td><button type="button" data-k="F" data-n="1">22.7×15.8</button></td><td><button type="button" data-k="P" data-n="1">22.7×14</button></td><td><button type="button" data-k="M" data-n="1">22.7×12</button></td><td><button type="button" data-k="S" data-n="1">15.8×15.8</button></td></tr>
@@ -119,27 +121,27 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
       <tr id="h500"><th scope="row">500호</th><td><button type="button" data-k="F" data-n="500">333.3×248.5</button></td><td><button type="button" data-k="P" data-n="500">333.3×218.2</button></td><td><button type="button" data-k="M" data-n="500">333.3×197</button></td><td><button type="button" data-k="S" data-n="500">248.5×248.5</button></td></tr>
     </tbody>
   </table>
-  <p class="note" style="margin-top:12px">단위는 cm이고 긴 변을 먼저 적었습니다. 만드는 곳마다 조금씩 다르고, 특히 S형은 차이가 큽니다. 액자를 맞출 때는 캔버스를 직접 재 보십시오.</p>
+  <p class="note" style="margin-top:12px" data-en-html="Sizes are in &lt;span class=&quot;u&quot;&gt;cm&lt;/span&gt;, long side first. They vary a little by maker, especially the S type. Measure your canvas before ordering a frame.">단위는 <span class="u">cm</span>이고 긴 변을 먼저 적었습니다. 만드는 곳마다 조금씩 다르고, 특히 S형은 차이가 큽니다. 액자를 맞출 때는 캔버스를 직접 재 보십시오.</p>
 
   <section id="compare">
-  <h2>사람 옆에 걸면 이만합니다</h2>
-  <p class="note" id="cmpNote" aria-live="polite">세로로 건 F형 캔버스입니다.</p>
+  <h2 data-en="Next to a person">사람 옆에 걸면 이만합니다</h2>
+  <p class="note" id="cmpNote" aria-live="polite" data-en="F type canvases, hung upright.">세로로 건 F형 캔버스입니다.</p>
   <div class="cmp"><svg viewBox="0 0 461.9 268.3" role="img" aria-label="키 170cm인 사람 옆에 F형 10호, 30호, 50호, 100호 캔버스를 건 크기 비교"><image class="p" href="person.webp" x="0.2" y="96.3" width="45.6" height="170"></image><text class="t" x="23.0" y="88.4" font-size="15.0">170cm</text><g class="c" data-k="F" data-n="10"><rect x="65.1" y="89.8" width="45.5" height="53"></rect><text x="87.8" y="81.9" font-size="17.6">10호</text></g><g class="c" data-k="F" data-n="30"><rect x="129.6" y="70.9" width="72.7" height="90.9"></rect><text x="166.0" y="63.0" font-size="17.6">30호</text></g><g class="c" data-k="F" data-n="50"><rect x="219.4" y="57.9" width="91" height="116.8"></rect><text x="264.9" y="50.0" font-size="17.6">50호</text></g><g class="c" data-k="F" data-n="100"><rect x="327.6" y="35.2" width="130.3" height="162.2"></rect><text x="392.7" y="27.3" font-size="17.6">100호</text></g><path class="fl" d="M0 267.3H461.9"></path></svg></div>
   <div id="to" hidden>
-    <a id="toSim" href="/exhibition-simulator/">전시 시뮬레이터에 걸기<small>이 크기 빈 캔버스를 벽에 겁니다</small></a>
-    <a id="toRoom" href="/inroom/">내 방에 걸어 보기<small>인룸에서 이 크기로 봅니다</small></a>
-    <a id="toPouch" href="/artwork-pouch/">포장 파우치 크기 보기<small>작품 파우치에 이 크기를 넣습니다</small></a>
+    <a id="toSim" href="/exhibition-simulator/" data-en-html="Hang it in the Exhibition Simulator&lt;small&gt;Puts a blank canvas of this size on a wall&lt;/small&gt;">전시 시뮬레이터에 걸기<small>이 크기 빈 캔버스를 벽에 겁니다</small></a>
+    <a id="toRoom" href="/inroom/" data-en-html="See it in a room&lt;small&gt;Shows this size in InRoom&lt;/small&gt;">내 방에 걸어 보기<small>인룸에서 이 크기로 봅니다</small></a>
+    <a id="toPouch" href="/artwork-pouch/" data-en-html="Pouch size for it&lt;small&gt;Puts this size into the Artwork Pouch&lt;/small&gt;">포장 파우치 크기 보기<small>작품 파우치에 이 크기를 넣습니다</small></a>
   </div>
-  <a id="back" href="#h10" hidden>↑ 다른 크기 고르기</a>
+  <a id="back" href="#h10" hidden data-en="↑ Pick another size">↑ 다른 크기 고르기</a>
   </section>
 
-  <h2>같은 10호도 모양이 네 가지입니다</h2>
-  <ul class="shapes"><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="0.75" width="52" height="44.5"/></svg><strong>F 인물형</strong><span>53×45.5</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="3.05" width="52" height="39.9"/></svg><strong>P 풍경형</strong><span>53×40.9</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="6.8" width="52" height="32.4"/></svg><strong>M 해경형</strong><span>53×33.4</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="4.25" y="0.75" width="44.5" height="44.5"/></svg><strong>S 정방형</strong><span>45.5×45.5</span></li></ul>
-  <p>F·P·M형은 긴 변이 같고, 뒤로 갈수록 짧은 변이 줄어 더 길쭉해집니다. S형은 정사각형입니다.</p>
+  <h2 data-en="One 10 ho, four shapes">같은 10호도 모양이 네 가지입니다</h2>
+  <ul class="shapes"><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="0.75" width="52" height="44.5"/></svg><strong data-en="F Figure">F 인물형</strong><span>53×45.5</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="3.05" width="52" height="39.9"/></svg><strong data-en="P Landscape">P 풍경형</strong><span>53×40.9</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="0.5" y="6.8" width="52" height="32.4"/></svg><strong data-en="M Marine">M 해경형</strong><span>53×33.4</span></li><li><svg viewBox="0 0 53 46" aria-hidden="true"><rect x="4.25" y="0.75" width="44.5" height="44.5"/></svg><strong data-en="S Square">S 정방형</strong><span>45.5×45.5</span></li></ul>
+  <p data-en="F, P and M share the same long side, and each one after is slimmer. S is square.">F·P·M형은 긴 변이 같고, 뒤로 갈수록 짧은 변이 줄어 더 길쭉해집니다. S형은 정사각형입니다.</p>
 
 
-  <details class="each"><summary>호수별 사이즈 한 줄씩 보기</summary>
-  <ul>
+  <details class="each"><summary data-en="Every size, one line each">호수별 사이즈 한 줄씩 보기</summary>
+  <ul id="each">
 <li><a href="#h0">0호</a> 캔버스 사이즈는 세로 18 × 가로 14cm(F형)입니다.</li>
 <li><a href="#h1">1호</a> 캔버스 사이즈는 세로 22.7 × 가로 15.8cm(F형)입니다. P형 22.7×14, M형 22.7×12, S형 15.8×15.8.</li>
 <li><a href="#h2">2호</a> 캔버스 사이즈는 세로 25.8 × 가로 17.9cm(F형)입니다. P형 25.8×16, M형 25.8×14, S형 17.9×17.9.</li>
@@ -168,24 +170,24 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
   </details>
 
   <section id="faq">
-  <h2>자주 묻는 질문</h2>
-  <h3 class="q">10호 캔버스는 몇 cm인가요?</h3>
-  <p class="note a">F형(인물형)은 53×45.5cm입니다. P형은 53×40.9cm, M형은 53×33.4cm, S형은 45.5×45.5cm입니다.</p>
-  <h3 class="q">그냥 &quot;30호&quot;라고 하면 어떤 크기인가요?</h3>
-  <p class="note a">보통 F형을 말합니다. 30호 F형은 90.9×72.7cm입니다.</p>
-  <h3 class="q">F·P·M·S는 무슨 뜻인가요?</h3>
-  <p class="note a">F는 인물형, P는 풍경형, M은 해경형, S는 정방형입니다. F·P·M은 긴 변이 같고 뒤로 갈수록 더 길쭉해집니다. S는 정사각형입니다.</p>
-  <h3 class="q">100호는 얼마나 큰가요?</h3>
-  <p class="note a">F형이 162.2×130.3cm입니다. 표에서 크기를 누르면 사람 옆에 건 모습을 볼 수 있습니다.</p>
-  <h3 class="q">표와 내 캔버스 크기가 조금 다릅니다.</h3>
-  <p class="note a">만드는 곳마다 조금씩 다릅니다. 특히 S형은 차이가 큽니다. 액자를 맞출 때는 캔버스를 직접 재 보십시오.</p>
+  <h2 data-en="Frequently asked questions">자주 묻는 질문</h2>
+  <h3 class="q" data-en="How big is a 10 ho canvas?">10호 캔버스는 몇 cm인가요?</h3>
+  <p class="note a" data-en="The F type (Figure) is 53×45.5 cm. P is 53×40.9 cm, M is 53×33.4 cm and S is 45.5×45.5 cm.">F형(인물형)은 53×45.5cm입니다. P형은 53×40.9cm, M형은 53×33.4cm, S형은 45.5×45.5cm입니다.</p>
+  <h3 class="q" data-en="What size is a plain “30 ho”?">그냥 &quot;30호&quot;라고 하면 어떤 크기인가요?</h3>
+  <p class="note a" data-en="It usually means the F type. 30 ho F is 90.9×72.7 cm.">보통 F형을 말합니다. 30호 F형은 90.9×72.7cm입니다.</p>
+  <h3 class="q" data-en="What do F, P, M and S mean?">F·P·M·S는 무슨 뜻인가요?</h3>
+  <p class="note a" data-en="F is Figure, P is Paysage (landscape), M is Marine and S is Square. F, P and M share the long side and get slimmer in that order. S is a square.">F는 인물형, P는 풍경형, M은 해경형, S는 정방형입니다. F·P·M은 긴 변이 같고 뒤로 갈수록 더 길쭉해집니다. S는 정사각형입니다.</p>
+  <h3 class="q" data-en="How big is 100 ho?">100호는 얼마나 큰가요?</h3>
+  <p class="note a" data-en="The F type is 162.2×130.3 cm. Tap a size in the chart to see it next to a person.">F형이 162.2×130.3cm입니다. 표에서 크기를 누르면 사람 옆에 건 모습을 볼 수 있습니다.</p>
+  <h3 class="q" data-en="My canvas is a little different from the chart.">표와 내 캔버스 크기가 조금 다릅니다.</h3>
+  <p class="note a" data-en="Sizes vary a little by maker, especially the S type. Measure your canvas before ordering a frame.">만드는 곳마다 조금씩 다릅니다. 특히 S형은 차이가 큽니다. 액자를 맞출 때는 캔버스를 직접 재 보십시오.</p>
   </section>
 
   <div class="end">
-    <p>내 작품을 실제 크기로 벽에 걸어 보십시오.<br>누구나 쉽게, 무료.</p>
-    <a class="btn" href="/exhibition-simulator/">전시 시뮬레이터 열기</a>
+    <p data-en-html="Hang your work on a wall at real size.&lt;br&gt;Easy for anyone, free.">내 작품을 실제 크기로 벽에 걸어 보십시오.<br>누구나 쉽게, 무료.</p>
+    <a class="btn" href="/exhibition-simulator/" data-en="Open the Exhibition Simulator">전시 시뮬레이터 열기</a>
   </div>
-  <footer><a href="/">도구</a> · made by gallery MEOT</footer>
+  <footer><a href="/" data-en="Tools">도구</a> · made by gallery MEOT</footer>
 </main>
 <script>
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용·사진·금액은 보내지 않습니다. */
@@ -193,22 +195,55 @@ footer{margin-top:40px;font-size:13px;color:var(--muted);text-align:center} foot
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 (()=>{
-const $=s=>document.querySelector(s),Z={},NAME={F:'인물형',P:'풍경형',M:'해경형',S:'정방형'};
+const $=s=>document.querySelector(s),Z={};
+/* 언어: 첫 화면에서 고른 값(exhibit-sim-lang)을 같이 씀 */
+const LK='exhibit-sim-lang',EN=(()=>{try{const v=localStorage.getItem(LK);if(v==='ko'||v==='en')return v==='en';}catch(e){}return !/^ko/i.test(navigator.language||'');})();
+const NAME=EN?{F:'Figure',P:'Landscape',M:'Marine',S:'Square'}:{F:'인물형',P:'풍경형',M:'해경형',S:'정방형'},HO=n=>EN?n+' ho':n+'호';
+if(EN){document.documentElement.lang='en';document.title='Canvas Size Chart (ho) | gallery MEOT';
+ document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});
+ document.querySelectorAll('[data-en-html]').forEach(n=>{n.innerHTML=n.dataset.enHtml;});
+ document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});
+ document.querySelectorAll('[data-en-tip]').forEach(n=>{n.dataset.tip=n.dataset.enTip;});
+ document.querySelectorAll('[data-en-href]').forEach(n=>{n.setAttribute('href',n.dataset.enHref);n.setAttribute('download',n.dataset.enDl);});
+ document.querySelectorAll('tbody th').forEach(n=>{n.textContent=n.textContent.replace('호','');});}
+{const b=$('#langBtn');b.textContent=EN?'KO':'EN';b.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');b.lang=EN?'ko':'en';
+ b.onclick=()=>{try{localStorage.setItem(LK,EN?'ko':'en');}catch(e){}location.reload();};}
 document.querySelectorAll('td button').forEach(b=>{const[L,S]=b.textContent.split('×').map(Number);(Z[b.dataset.k]=Z[b.dataset.k]||[]).push({n:b.dataset.n,w:b.dataset.k==='F'?S:L,h:b.dataset.k==='F'?L:S,t:b.textContent,b});});
 function draw(k,list,sel){
   const H0=Math.max(190,...list.map(a=>Math.max(12,150-a.h/2)+a.h)),U=Math.max(1.5*H0,70+list.reduce((s,a)=>s+a.w+20,0)),fs=U*.036,gap=U*.035;
   const slot=a=>Math.max(a.w,fs*2.8),H=H0+fs*2,pw=Math.max(46,fs*2.5),need=pw+4+list.reduce((s,a)=>s+slot(a)+gap,0),W=Math.max(need,1.5*H);
   let x=(W-need)/2,o=`<image class="p" href="person.webp" x="${(x+pw/2-22.8).toFixed(1)}" y="${(H-170).toFixed(1)}" width="45.6" height="170"/><text class="t" x="${(x+pw/2).toFixed(1)}" y="${(H-170-fs*.45).toFixed(1)}" font-size="${(fs*.85).toFixed(1)}">170cm</text>`;x+=pw+gap;
-  list.forEach(a=>{const c=x+slot(a)/2,y=H-Math.max(12,150-a.h/2)-a.h;o+=`<g class="c${a===sel?' on':''}" data-k="${k}" data-n="${a.n}"><rect x="${(c-a.w/2).toFixed(1)}" y="${y.toFixed(1)}" width="${a.w}" height="${a.h}"/><text x="${c.toFixed(1)}" y="${(y-fs*.45).toFixed(1)}" font-size="${fs.toFixed(1)}">${a.n}호</text></g>`;x+=slot(a)+gap;});
-  $('.cmp').innerHTML=`<svg viewBox="0 0 ${W.toFixed(1)} ${(H+2).toFixed(1)}" role="img" aria-label="키 170cm인 사람 옆에 ${k}형 ${list.map(a=>a.n+'호').join(', ')} 캔버스를 건 크기 비교">${o}<path class="fl" d="M0 ${(H+1).toFixed(1)}H${W.toFixed(1)}"/></svg>`;
+  list.forEach(a=>{const c=x+slot(a)/2,y=H-Math.max(12,150-a.h/2)-a.h;o+=`<g class="c${a===sel?' on':''}" data-k="${k}" data-n="${a.n}"><rect x="${(c-a.w/2).toFixed(1)}" y="${y.toFixed(1)}" width="${a.w}" height="${a.h}"/><text x="${c.toFixed(1)}" y="${(y-fs*.45).toFixed(1)}" font-size="${fs.toFixed(1)}">${HO(a.n)}</text></g>`;x+=slot(a)+gap;});
+  $('.cmp').innerHTML=`<svg viewBox="0 0 ${W.toFixed(1)} ${(H+2).toFixed(1)}" role="img" aria-label="${EN?`${k} type canvases (${list.map(a=>HO(a.n)).join(', ')}) next to a 170 cm person`:`키 170cm인 사람 옆에 ${k}형 ${list.map(a=>a.n+'호').join(', ')} 캔버스를 건 크기 비교`}">${o}<path class="fl" d="M0 ${(H+1).toFixed(1)}H${W.toFixed(1)}"/></svg>`;
 }
-function pick(k,n){
+function pick(k,n,keep){SEL=[k,n];
   const A=Z[k],i=A.findIndex(a=>a.n===n),s=Math.max(0,Math.min(i-1,A.length-3)),a=A[i];
   draw(k,A.slice(s,s+3),a);
   document.querySelectorAll('td button').forEach(b=>b.setAttribute('aria-pressed',b===a.b));
-  $('#cmpNote').textContent=`${k} ${NAME[k]} ${n}호 · ${a.t}cm`;$('#back').hidden=false;$('#back').href='#h'+n;
+  $('#cmpNote').textContent=EN?`${k} ${NAME[k]} · ${HO(n)} · ${pair(a.t)} ${U()}`:`${k} ${NAME[k]} ${n}호 · ${pair(a.t)}${IN?' inch':'cm'}`;$('#back').hidden=false;$('#back').href='#h'+n;
   const q='?ho='+k+n;$('#toSim').href='/exhibition-simulator/'+q;$('#toRoom').href='/inroom/'+q;$('#toPouch').href='/artwork-pouch/'+q;$('#to').hidden=false;
 }
+if(EN)draw('F',['10','30','50','100'].map(n=>Z.F.find(a=>a.n===n)),null);
+/* 단위: cm 기본, inch 전환. 고른 값은 이 기기에 기억 */
+const UK='canvas-size-unit';let IN=false;try{IN=localStorage.getItem(UK)==='in';}catch(e){}
+const cv=v=>IN?String(+(v/2.54).toFixed(1)):String(v),pair=t=>t.split('×').map(Number).map(cv).join('×'),U=()=>IN?'inch':'cm';
+let SEL=null;const KO_EACH=$('#each').innerHTML;
+function eachList(){
+ if(!EN&&!IN){$('#each').innerHTML=KO_EACH;return;}
+ $('#each').innerHTML=Z.F.map(f=>{const o=['P','M','S'].map(k=>[k,(Z[k]||[]).find(a=>a.n===f.n)]).filter(x=>x[1]);const[h,w]=f.t.split('×').map(Number).map(cv);
+  const rest=o.length?' '+o.map(([k,a])=>EN?k+' '+pair(a.t):k+'형 '+pair(a.t)).join(', ')+'.':'';
+  return EN?`<li><a href="#h${f.n}">${HO(f.n)}</a> canvas: ${h} ${U()} high × ${w} ${U()} wide (F type).${rest}</li>`:`<li><a href="#h${f.n}">${f.n}호</a> 캔버스 사이즈는 세로 ${h} × 가로 ${w}${IN?' inch':'cm'}(F형)입니다.${rest}</li>`;}).join('');
+}
+function unit(){
+ Object.values(Z).flat().forEach(a=>{a.b.textContent=pair(a.t);});
+ document.querySelectorAll('.shapes span').forEach(n=>{n.dataset.cm=n.dataset.cm||n.textContent;n.textContent=pair(n.dataset.cm);});
+ document.querySelectorAll('.u').forEach(n=>{n.textContent=U();});
+ document.querySelectorAll('.unit button').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.u==='in')===IN)));
+ const d=$('#saveTop');d.setAttribute('href',(EN?'canvas-size-chart-en':'canvas-size-chart')+(IN?'-inch':'')+'.png');d.setAttribute('download',(EN?'canvas-size-chart':'캔버스_호수_사이즈표')+(IN?(EN?'-inch':'_인치'):'')+'.png');
+ eachList();if(SEL)pick(SEL[0],SEL[1],true);
+}
+document.querySelectorAll('.unit button').forEach(b=>b.addEventListener('click',()=>{IN=b.dataset.u==='in';try{localStorage.setItem(UK,IN?'in':'cm');}catch(e){}unit();}));
+unit();
 document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(!b)return;pick(b.dataset.k,b.dataset.n);
   if(b.tagName==='BUTTON')$('#compare').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'center'});});
 })();
