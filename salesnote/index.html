@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-quF/jnZ0uekDmFpk19JqNFyEwIi8ZhW6LsK2/KgjYro='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iHbtSf2J1/oR4JE8XlURHKgEKJtdM5hzQhh+Q7XDnqk='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -296,7 +296,7 @@ button.btn:disabled,button.btn.primary:disabled,button.btn:disabled:hover{backgr
 
   <div class="card" id="cartBox">
     <h2 class="section-label">담은 상품</h2>
-    <div id="cartRows"><div class="empty">상품을 눌러 담아 주십시오</div></div>
+    <div id="cartRows"><div class="empty">상품을 눌러 담아 주십시오.</div></div>
     <div id="cartSummary" style="display:none">
       <div class="sumline total"><span>합계</span><span class="amt" id="grandT">0</span></div>
 
@@ -515,7 +515,7 @@ const EN_TEXT = {
   "기록":"Log",
   "아직 상품이 없습니다.":"No products yet.",
   "재고 탭에서 상품을 추가해 주십시오.":"Add some in the Stock tab.",
-  "상품을 눌러 담아 주십시오":"Tap a product to add it",
+  "상품을 눌러 담아 주십시오.":"Tap a product to add it",
   "합계":"Total",
   "현금":"Cash",
   "계좌이체":"Transfer",
@@ -804,7 +804,7 @@ function renderCart(){
   const sum  = document.getElementById('cartSummary');
   const ids = Object.keys(cart).filter(id=>cart[id]>0);
   if(!ids.length){
-    rows.innerHTML = `<div class="empty">${T('상품을 눌러 담아 주십시오')}</div>`;
+    rows.innerHTML = `<div class="empty">${T('상품을 눌러 담아 주십시오.')}</div>`;
     sum.style.display = 'none';
     return;
   }

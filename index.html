@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-g57RLPOq8+Gn95AHaZp+j3B9f9fA9/2xhcAWWE5YW5o='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>gallery MEOT | 작가를 위한 도구</title>
-<meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품이 걸린 모습 보여 주기, 작품 포장 파우치 만들기, 작품 보증서 만들기. 누구나 쉽게, 무료.">
+<meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 사이즈표, 작품이 걸린 모습 보여 주기, 작품 포장 파우치 만들기, 작품 보증서 만들기. 누구나 쉽게, 무료.">
 <meta name="google-site-verification" content="Aiz0EnbJ-t_bwIW7QYTTiAnm6Lm2X1xIW0nGNPqvGZo">
 <meta name="naver-site-verification" content="01352ab01d8faa91d8884d3774681318f42a950b">
 <meta name="naver-site-verification" content="c64f8afc7e71cd91a53261545d832f72f72faa01">
-<meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT | 작가를 위한 도구"><meta property="og:description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 크기표, 작품이 걸린 모습 보여 주기, 작품 포장 파우치 만들기, 작품 보증서 만들기. 누구나 쉽게, 무료."><meta property="og:url" content="https://gallerymeot.com/"><meta property="og:image" content="https://gallerymeot.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:title" content="gallery MEOT | 작가를 위한 도구"><meta property="og:description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 사이즈표, 작품이 걸린 모습 보여 주기, 작품 포장 파우치 만들기, 작품 보증서 만들기. 누구나 쉽게, 무료."><meta property="og:url" content="https://gallerymeot.com/"><meta property="og:image" content="https://gallerymeot.com/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
 <style>
 :root{--bg:var(--meot-paper,#f4f4f0);--panel:var(--meot-surface,#fff);--ink:var(--meot-ink,#151515);--muted:var(--meot-caption,#5d5d5a);--line:var(--meot-line,#e2e2dc);--accent:var(--meot-ink,#151515);--navy:var(--meot-ink,#151515)}
@@ -68,6 +68,7 @@ footer .ft-bot{display:flex;justify-content:center;align-items:center;flex-wrap:
 footer .ft-bot a{font-size:13px}
 @media (max-width:640px){footer .ft-row{flex-direction:column;align-items:flex-start}footer .ft-row+.ft-row{margin-top:10px}footer .ft-r a:last-child{padding-right:8px}footer .news a{padding-left:0}}
 footer .cr{font-size:13px}
+@media (max-width:560px){footer .ft-bot .sep:nth-last-child(2){display:none}footer .ft-bot .cr{flex-basis:100%;text-align:center}}
 .qr-pop{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;width:236px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.18);padding:14px 16px 12px;text-align:center}
 .qr-pop[hidden]{display:none}
 .qr-pop svg{width:176px;height:176px;display:block;margin:6px auto 10px}
@@ -129,7 +130,7 @@ header a.home{display:inline-flex}
     </div>
     <div class="card has-links">
       <div class="pic"><img src="img/home/photo-canvas-size.jpg" data-en-src="img/home/photo-canvas-size-en.jpg" alt="작업실 벽 앞에 겹쳐 세운 10호, 30호, 50호, 100호 캔버스" data-en-alt="10, 30, 50 and 100 ho canvases stacked against a studio wall"></div>
-      <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/></svg><span data-en="Canvas Size Chart">캔버스 호수 크기표</span></b><span class="hook" data-en="Look up canvas sizes by ho, in cm or inches.">10호, 30호, 100호가 몇 cm인지 바로 봅니다.</span><ul class="feat"><li data-en="0 to 500 ho">0~500호</li><li data-en="F · P · M · S">F·P·M·S형</li><li data-en="Next to a person">사람과 크기 비교</li></ul><div class="links"><a class="go" href="canvas-size/" target="_blank" rel="noopener" aria-label="캔버스 호수 크기표 열기" data-en-aria="Open Canvas Size Chart" data-en="Open">열기</a></div></div>
+      <div class="b"><b class="nm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/></svg><span data-en="Canvas Size Chart">캔버스 호수 사이즈표</span></b><span class="hook" data-en="Look up canvas sizes by ho, in cm or inches.">10호, 30호, 100호가 몇 cm인지 바로 봅니다.</span><ul class="feat"><li data-en="0 to 500 ho">0~500호</li><li data-en="F · P · M · S">F·P·M·S형</li><li data-en="Next to a person">사람과 크기 비교</li></ul><div class="links"><a class="go" href="canvas-size/" target="_blank" rel="noopener" aria-label="캔버스 호수 사이즈표 열기" data-en-aria="Open Canvas Size Chart" data-en="Open">열기</a></div></div>
     </div>
     <div class="card has-links">
       <div class="pic"><img src="img/home/card-pouch.jpg" alt="파우치를 만들 포장재의 자르는 크기 58 × 138cm와 접는 선" data-en-alt="Cutting size for the pouch material, 58 × 138 cm, with fold lines" loading="lazy"></div>
@@ -160,7 +161,7 @@ header a.home{display:inline-flex}
       </div>
     </div>
     <div class="ft-row">
-      <p class="pv" data-en="Your work is saved on this device. If you log in, your Exhibition Simulator work is also saved in your account, so you can continue on your phone or computer. We also keep your email address.">작업은 이 기기에 저장됩니다. 로그인하면 전시 시뮬레이터 작업은 내 계정에도 저장되어 폰과 컴퓨터에서 이어서 할 수 있습니다. 이메일 주소도 보관합니다.</p>
+      <p class="pv" data-en="Your work is saved on this device. If you log in, your email address and Exhibition Simulator work are saved to your account, so you can continue on your phone or computer.">작업은 이 기기에 저장됩니다. 로그인하면 이메일 주소와 전시 시뮬레이터 작업이 내 계정에 저장되어, 폰과 컴퓨터에서 이어서 할 수 있습니다.</p>
       <div class="row ft-r"><a id="tipLink" href="https://qr.kakaopay.com/281006011000087458436644" target="_blank" rel="noopener noreferrer" data-en="☕ Buy me a coffee">☕ 커피 한 잔으로 응원하기</a><span class="sep" id="tipSep">·</span><a class="kofi" id="tipKofi" href="https://ko-fi.com/gallerymeot" target="_blank" rel="noopener noreferrer">Ko-fi</a></div>
     </div>
     <div class="ft-bot"><a href="about/" data-en="About">소개</a><span class="sep">·</span><a href="contact/" data-en="Contact">연락</a><span class="sep">·</span><a href="terms/" data-en="Terms">이용약관</a><span class="sep">·</span><a href="privacy/" data-en="Privacy"><b>개인정보 처리방침</b></a><span class="sep">·</span><span class="cr">© gallery MEOT</span></div>

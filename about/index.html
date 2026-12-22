@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-KCO5uTrZYbcAMXvioulqNI38a71O3VGrkxxTZBwtLQo='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UwLD6PG9YmF9l16uM0nA924Se9hYN0/xvV275HF8mc4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT 소개 | 작가를 위한 도구</title>
 <meta name="description" content="작품을 기록하고, 전시를 준비하고, 판매하고, 포장해 전달하는 일까지. gallery MEOT는 작가가 이 과정을 조금 더 수월하게 해낼 수 있도록 도구를 만듭니다.">
 <link rel="canonical" href="https://gallerymeot.com/about/">
@@ -81,14 +81,14 @@ footer a:first-child{padding-left:0}
 <main class="wrap">
 <section class="intro">
  <h1 data-en="Artists do more than paint">작가는 그림만 그리지 않습니다</h1>
- <p class="catch" data-en="Focus on your art.&#10;We'll help with the rest.">작가님은 작품에 집중하세요. 그 밖의 일은 갤러리멋이 덜어 드릴게요.</p>
+ <p class="catch" data-en="Focus on your art.&#10;We'll help with the rest.">작품에만 집중하실 수 있게, 그 밖의 일은 gallery MEOT가 덜어 드립니다.</p>
  <p><span data-en="There are records to keep, shows to prepare, and work to sell, pack and deliver.">작품을 기록하고, 전시를 준비하고, 판매하고, 포장해 전달하는 일까지.</span><br><span data-en="gallery MEOT makes tools to help artists do this work a little more easily.">gallery MEOT는 작가가 이 과정을 조금 더 수월하게 해낼 수 있도록 도구를 만듭니다.</span></p>
 </section>
 
 <section aria-labelledby="mapT">
  <h2 id="mapT" data-en="How a painting gets to the wall">그림 한 점이 벽에 걸리기까지</h2>
  <p class="lead" data-en="There is more to do after a painting is finished. The black squares show tasks gallery MEOT tools can help with. Select one to open the tool.">그린 다음에도 할 일이 이어집니다. 검은 칸은 gallery MEOT 도구로 도움받을 수 있는 일입니다. 칸을 누르면 도구가 열립니다.</p>
- <figure class="frame" aria-label="작가의 일을 칸으로 나눈 그림. 검은 칸은 지금 쓸 수 있는 갤러리멋 도구입니다." data-en-aria="An artist's work shown as squares. Black squares are gallery MEOT tools you can use now.">
+ <figure class="frame" aria-label="작가의 일을 칸으로 나눈 그림. 검은 칸은 지금 쓸 수 있는 gallery MEOT 도구입니다." data-en-aria="An artist's work shown as squares. Black squares are gallery MEOT tools you can use now.">
   <div class="mo" id="mo"></div>
  </figure>
 </section>
@@ -119,7 +119,7 @@ b.onclick=()=>{try{localStorage.setItem(LK,EN?'ko':'en');}catch(e){}location.rel
 if(s&&s.refresh_token){const a=document.getElementById('acct');a.textContent=EN?'My page':'내 페이지';a.href='/my/';}}
 {
 const T={
- size:['캔버스 크기','캔버스 호수 크기표','/canvas-size/','<rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/>'],
+ size:['캔버스 크기','캔버스 호수 사이즈표','/canvas-size/','<rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/>'],
  wall:['배치도','전시 시뮬레이터','/exhibition-simulator/','<rect x="3" y="4.5" width="18" height="15" rx="1"/><rect x="6" y="8" width="5" height="7"/><rect x="13.5" y="9" width="4.5" height="4.5"/>'],
  home:['걸린 모습','인룸','/inroom/','<path d="M3 11l9-7.5 9 7.5v9.5H3z"/><rect x="8.5" y="12" width="7" height="5.5"/>'],
  note:['판매 기록','판매노트','/salesnote/','<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'],
