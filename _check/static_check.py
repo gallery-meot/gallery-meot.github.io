@@ -48,5 +48,16 @@ for root in (ROOT, SIM):
             m = re.search(pat, s)
             if m:
                 ok(False, f'비밀 키 의심({label}): {rel} "{m.group(0)[:12]}…"')
+# 글자·폭 기준(meot.css v1.2): 도구 작업 화면을 뺀 쪽은 글자 크기와 본문 폭을 숫자로 적지 않는다
+PAGES = [os.path.join(ROOT, *x.split('/'), 'index.html') for x in ('', 'about', 'contact', 'login', 'my', 'privacy', 'privacy/en', 'terms', 'terms/en', 'canvas-size', 'artwork-pouch', 'certificate/guide', 'certificate/guide/en', 'inroom/guide', 'inroom/guide/en', 'salesnote/guide', 'salesnote/guide/en')]
+PAGES += [os.path.join(ROOT, '404.html'), os.path.join(SIM, 'guide', 'index.html'), os.path.join(SIM, 'guide', 'en', 'index.html')]
+for p in PAGES:
+    rel = os.path.relpath(p, os.path.dirname(ROOT)).replace('\\', '/')
+    s = open(p, encoding='utf-8').read()
+    css = ''.join(re.findall(r'<style>(.*?)</style>', s, re.S)) + ''.join('x{' + a + '}' for a in re.findall(r' style="([^"]*)"', s))
+    # 크기표의 폰 표만 화면 폭에 맞춰 줄어든다(clamp)
+    bad = [m for m in re.findall(r'font(?:-size)?:\s*([^;}]*)', css) if re.search(r'\d(?:px|rem|em)\b', re.sub(r'var\([^)]*\)|clamp\(10\.5px[^)]*\)', '', m))]
+    ok(not bad, f'글자 크기는 기준 이름표만: {rel}' + (f' ({bad[:3]})' if bad else ''))
+    ok('var(--meot-w-' in css, f'본문 폭은 기준 이름표: {rel}')
 print('정적 검사 끝')
 done()

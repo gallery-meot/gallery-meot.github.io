@@ -9,20 +9,21 @@
 <style>
 :root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc}
 *{box-sizing:border-box}
-body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
-.wrap{max-width:768px;margin:0 auto;padding:0 24px 56px}
-h1{font-size:26px;margin:40px 0 6px;letter-spacing:-.02em}
-.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
-.draft{background:#fff6d6;border:1px solid #e8d38a;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:24px}
-h2{font-size:17px;margin:32px 0 8px}
-p,li{font-size:15px}
+body{word-break:keep-all;overflow-wrap:break-word;margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+.wrap{max-width:var(--meot-w-read);margin:0 auto;padding:0 var(--meot-side) 48px}
+h1{font-size:var(--meot-fs-display);margin:48px 0 6px;letter-spacing:-.02em}
+.meta{color:var(--muted);font-size:var(--meot-fs-aux);margin:0 0 32px}
+.draft{background:#fff6d6;border:1px solid #e8d38a;border-radius:10px;padding:10px 14px;font-size:var(--meot-fs-aux);margin-bottom:24px}
+h2{font-size:var(--meot-fs-sub);margin:32px 0 8px}
+p,li{font-size:var(--meot-fs-body)}
 ul{padding-left:20px;margin:6px 0}
-table{width:100%;border-collapse:collapse;background:var(--panel);font-size:14px;margin:8px 0}
+table{width:100%;border-collapse:collapse;background:var(--panel);font-size:var(--meot-fs-aux);margin:8px 0}
 th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
 /* 폰: 칸이 좁아 글자가 쪼개지므로 한 줄(항목)을 한 묶음으로 세워 보여 준다 */
-@media screen and (max-width:640px){table,tbody,tr,td{display:block}tr:first-child{display:none}tr{border:1px solid var(--line);padding:10px 12px}tr+tr+tr{border-top:0}td{border:0;padding:3px 0;overflow-wrap:anywhere}td::before{content:attr(data-th);display:block;font-size:12px;color:var(--meot-caption,#5d5d5a)}td:first-child{font-weight:700}td:first-child::before{font-weight:400}}
+@media screen and (max-width:640px){table,tbody,tr,td{display:block}tr:first-child{display:none}tr{border:1px solid var(--line);padding:10px 12px}tr+tr+tr{border-top:0}td{border:0;padding:3px 0;overflow-wrap:anywhere}td::before{content:attr(data-th);display:block;font-size:var(--meot-fs-small);color:var(--meot-caption,#5d5d5a)}td:first-child{font-weight:700}td:first-child::before{font-weight:400}}
 th{background:#fafaf7;font-weight:700}
 a{color:var(--ink)}
+@media (max-width:560px){h1{margin-top:32px}}
 </style>
 <link rel="stylesheet" href="/meot.css">
 </head>

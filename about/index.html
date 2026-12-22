@@ -16,26 +16,26 @@
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}
 body{margin:0;font-family:var(--meot-font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
-.wrap{max-width:880px;margin:0 auto;padding:0 24px 40px}
+.wrap{max-width:var(--meot-w-mid);margin:0 auto;padding:0 var(--meot-side) 48px}
 /* 머리줄: 첫 화면과 같은 폭이라 메뉴 자리가 안 움직임 */
-.intro{margin:56px 0 40px}
-.intro h1{font-size:32px;line-height:1.3;margin:0 0 10px;letter-spacing:-.02em}
-.intro p{margin:0;font-size:16px;line-height:1.6}
+.intro{margin:48px 0 48px}
+.intro h1{font-size:var(--meot-fs-display);line-height:1.3;margin:0 0 10px;letter-spacing:-.02em}
+.intro p{margin:0;font-size:var(--meot-fs-body);line-height:1.6}
 html[lang=en] .catch{white-space:pre-line}
-.intro .catch{margin:0 0 16px;font-size:20px;font-weight:600;line-height:1.5}
+.intro .catch{margin:0 0 16px;font-size:var(--meot-fs-title);font-weight:600;line-height:1.5}
 h2{font-size:var(--meot-fs-title,20px);line-height:1.4;margin:0 0 6px}
-.lead{margin:0 0 16px;font-size:16px;line-height:1.6}
+.lead{margin:0 0 16px;font-size:var(--meot-fs-body);line-height:1.6}
 
 /* 지도 */
 .frame{margin:0;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:var(--meot-radius-lg,14px)}
 .mo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
 .m{aspect-ratio:1;border-radius:6px}
 .m.empty{background:var(--bg);border:1px solid var(--line)}
-.m.tool{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px;background:var(--ink);color:var(--panel);text-decoration:none;text-align:center;font-size:13px;font-weight:700;line-height:1.25}
-.m.tool small{font-size:12px;font-weight:400;opacity:.8;line-height:1.3}
+.m.tool{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px 6px;background:var(--ink);color:var(--panel);text-decoration:none;text-align:center;font-size:var(--meot-fs-aux);font-weight:700;line-height:1.3}
+.m.tool small{font-size:var(--meot-fs-small);font-weight:400;opacity:.8;line-height:1.3}
 .m.tool svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* 누를 수 있는 칸 표시: 오른쪽 위 작은 화살표 */
-.m.tool::after{content:"→";position:absolute;top:5px;right:8px;font-size:12px;font-weight:400;opacity:.7}
+.m.tool::after{content:"→";position:absolute;top:5px;right:8px;font-size:var(--meot-fs-small);font-weight:400;opacity:.7}
 @media (hover:hover){a.m.tool:hover{background:var(--meot-ink-hover,#333)}}
 .m.paint{grid-column:span 2;grid-row:span 2;aspect-ratio:auto;position:relative;overflow:hidden;border:1px solid var(--line);background:#e4dcd5}
 /* 벽에 걸린 그림: 지도가 보이면 흑백에서 왼쪽부터 한 번 색이 번짐 */
@@ -45,26 +45,26 @@ h2{font-size:var(--meot-fs-title,20px);line-height:1.4;margin:0 0 6px}
  -webkit-mask:linear-gradient(100deg,transparent 42%,#000 58%) 100% 0/300% 100% no-repeat;mask:linear-gradient(100deg,transparent 42%,#000 58%) 100% 0/300% 100% no-repeat}
 .paint.gray.on i::after{animation:paint 1.8s .5s ease-in-out forwards}
 @keyframes paint{to{-webkit-mask-position:0 0;mask-position:0 0}}
-.m.paint span{position:absolute;left:10px;bottom:10px;padding:4px 10px;background:var(--panel);color:var(--ink);border-radius:4px;font-size:14px;font-weight:700}
-.cap{margin:12px 2px 0;font-size:14px;line-height:1.5;color:var(--muted)}
+.m.paint span{position:absolute;left:10px;bottom:10px;padding:4px 10px;background:var(--panel);color:var(--ink);border-radius:4px;font-size:var(--meot-fs-aux);font-weight:700}
+.cap{margin:12px 2px 0;font-size:var(--meot-fs-aux);line-height:1.5;color:var(--muted)}
 
 /* 글 · 연락 */
-.box{margin-top:40px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--meot-radius-lg,14px)}
-.box p{margin:0 0 12px;font-size:16px;line-height:1.7}
+.box{margin-top:48px;padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--meot-radius-lg,14px)}
+.box p{margin:0 0 12px;font-size:var(--meot-fs-body);line-height:1.6}
 .box p:last-of-type{margin-bottom:0}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 
-footer{margin-top:56px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
+footer{margin-top:48px;padding-top:12px;border-top:1px solid var(--line);font-size:var(--meot-fs-aux);color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 8px;color:var(--ink);font-weight:600;text-decoration:none}
 footer a:first-child{padding-left:0}
 @media (hover:hover){footer a:hover{text-decoration:underline}}
 
 @media (max-width:600px){
- .wrap{padding:0 24px 32px}
- .intro{margin:36px 0 32px}.intro h1{font-size:26px}
+ .wrap{padding:0 var(--meot-side) 32px}
+ .intro{margin:32px 0 32px}.intro h1{font-size:var(--meot-fs-display)}
  .frame{padding:10px}
  .mo{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
- .m.tool{font-size:12px;gap:4px;padding:6px 4px}.m.tool small{display:none}.m.tool svg{width:22px;height:22px}
+ .m.tool{font-size:var(--meot-fs-small);gap:4px;padding:6px 4px}.m.tool small{display:none}.m.tool svg{width:22px;height:22px}
  .box{padding:20px}
 }
 </style>
