@@ -11,7 +11,7 @@ with sync_playwright() as p:
         pg.on('console',lambda m: m.type=='error' and errs.append(m.text)); pg.on('pageerror',lambda e: errs.append(str(e)))
         pg.goto(B); pg.evaluate("localStorage.clear();localStorage.setItem('exhibit-sim-lang','ko')"); pg.reload(); pg.wait_for_selector('body:not(.boot)')
         nx=lambda:(pg.click('#edNextBtn'),pg.wait_for_timeout(200))
-        ok(pg.inner_text('#mainBtn')=='작품 사진 넣기', name+' first button')
+        ok(pg.inner_text('#mainBtn')=='사진 고르기', name+' first button')
         ok(pg.locator('#paper [data-f]').count()>=8, name+' empty paper slots')
         pg.set_input_files('#file',ART); pg.wait_for_selector('#editLayer:not([hidden])')
         if pg.is_visible('#ask'): pg.click('#ask [data-a=keep]'); pg.click('#edNextBtn'); pg.wait_for_timeout(200)
