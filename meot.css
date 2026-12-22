@@ -69,6 +69,8 @@
 @media (hover:hover){.meot-savebtn:hover{background:var(--meot-soft)}}
 .meot-savebtn:active{background:var(--meot-line)}
 @media (pointer:coarse){.meot-savebtn{min-height:44px}}
+/* 넓은 화면: '저장'을 상태 글 바로 옆에. 오른쪽 위 '받기'와 다른 일이라는 것이 보이게 */
+@media (min-width:861px){.meot-savebtn{margin-left:8px;margin-right:auto}}
 
 /* 체크박스: 20px 상자, 체크되면 검정 바탕 흰 체크 */
 input[type="checkbox"].meot-chk{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:0;flex:none;border:1px solid var(--meot-stone);border-radius:4px;background:var(--meot-surface);display:inline-grid;place-content:center;cursor:pointer;vertical-align:middle}
@@ -103,8 +105,11 @@ input[type="range"].meot-range::-moz-range-thumb{width:16px;height:16px;border-r
 .meot-head--doc{min-height:44px;padding:0;background:none;border-bottom:0}
 .meot-brand{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--meot-ink);text-decoration:none;font:700 var(--meot-fs-sub)/1.2 var(--meot-font);letter-spacing:-.01em;white-space:nowrap}
 .meot-brand .brand-mark{width:28px;height:28px;display:block;flex:none}
-/* 로고+이름은 첫 화면으로 가는 링크. 마우스가 있는 기기에서 올리면 알려 줌 */
-@media (hover:hover) and (pointer:fine){.meot-brand{position:relative}.meot-brand::after{content:"첫 화면으로";position:absolute;left:0;top:calc(100% + 4px);z-index:60;padding:5px 9px;border-radius:6px;background:var(--meot-ink);color:#fff;font:500 12.5px/1.3 var(--meot-font);letter-spacing:0;white-space:nowrap;opacity:0;pointer-events:none}.meot-brand:hover::after,.meot-brand:focus-visible::after{opacity:1}html[lang=en] .meot-brand::after{content:"Home"}}
+/* 도구 머리의 로고+이름은 첫 화면으로 가는 링크. 돌아가는 길인 것이 보이게 앞에 '‹ 모든 도구'를 둔다(좁은 화면은 ‹ 만) */
+.meot-brand::before{content:"‹" / "";flex:none;margin:-3px -2px 0 -4px;color:var(--meot-caption);font:400 24px/1 var(--meot-font)}
+@media (min-width:768px){.meot-brand::before{content:"‹  모든 도구" / "";margin:0 4px 0 0;padding-right:14px;border-right:1px solid var(--meot-line);font:600 14px/28px var(--meot-font);letter-spacing:0;white-space:pre}html[lang=en] .meot-brand::before{content:"‹  All tools" / ""}}
+@media (max-width:340px){.meot-brand{gap:6px}}
+@media (hover:hover){.meot-brand:hover::before{color:var(--meot-ink)}}
 @media (max-width:767px){.meot-head:not(.meot-head--doc){padding:5px 4px 5px 12px}.meot-brand{font-size:16px}}
 /* 아래 탭(폰): 아이콘 24 + 12px 글자, 고른 탭 = 검정 글자·굵게 + 위 3px 검정 줄. 자리·높이·보이기는 페이지가 정한다 */
 .meot-btabs{background:var(--meot-surface);border-top:1px solid var(--meot-line)}
@@ -117,8 +122,15 @@ input[type="range"].meot-range::-moz-range-thumb{width:16px;height:16px;border-r
 .meot-sheet{background:var(--meot-surface);border-radius:var(--meot-radius-lg) var(--meot-radius-lg) 0 0}
 .meot-sheet--center{border-radius:var(--meot-radius-lg)}
 @media (min-width:768px){.meot-sheet{border-radius:var(--meot-radius-lg)}}
-/* 사이트 메뉴: 소개 · 도구 · 연락 (첫 화면, /about/, /contact/). 지금 페이지 = 검정 굵게 + 아래 2px 줄. 폰은 로고 아래 둘째 줄 */
-.meot-sitehead{display:flex;align-items:center;flex-wrap:wrap}
+/* 사이트 머리줄: 로고 · About · Tools · Contact / Log in(로그인하면 Settings) · EN. 도구 화면을 뺀 모든 쪽에서 같은 자리·같은 크기.
+   한국어 화면에서도 메뉴는 영어(12/22). 화면 읽기 프로그램에는 한국어도 함께 읽어 줌. 지금 페이지 = 검정 굵게 + 아래 2px 줄. 폰은 로고 아래 둘째 줄 */
+.meot-sitehead{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;box-sizing:border-box;max-width:880px;margin:0 auto;padding:24px 24px 0}
+@media (min-width:1024px){.meot-sitehead{max-width:1200px}}
+.meot-sitehead .logo{display:inline-flex;align-items:center;min-height:44px}.meot-sitehead .logo img{display:block;height:40px}
+.meot-sitehead .top{display:flex;gap:8px;align-items:center;margin-left:auto}
+.meot-sitehead .top [aria-current="page"]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:9px}
+.meot-sitehead .lang{position:relative;margin-left:8px}.meot-sitehead .lang::before{content:"";position:absolute;left:-8px;top:15px;bottom:15px;width:1px;background:var(--meot-line)}
+@media (max-width:560px){.meot-sitehead .logo img{height:32px}}@media (max-width:340px){.meot-sitehead .logo img{height:26px}.meot-sitehead .top{gap:0}}
 .meot-nav{display:flex;gap:4px;margin:0 auto 0 24px}
 .meot-nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0 12px;color:var(--meot-caption);font:600 15px/1 var(--meot-font);text-decoration:none;white-space:nowrap}
 .meot-nav a[aria-current="page"]{color:var(--meot-ink);font-weight:700}

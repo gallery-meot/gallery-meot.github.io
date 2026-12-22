@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iHbtSf2J1/oR4JE8XlURHKgEKJtdM5hzQhh+Q7XDnqk='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VxpBbsHd8aD9xvsJifTZLhNSykID4zpOpx+WN7MaCqU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>아트페어 부스 판매 기록 — 판매노트 | gallery MEOT</title>
 <meta name="description" content="부스에서 판 작품과 받은 돈을 폰에 적어 둡니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -553,7 +553,7 @@ const EN_TEXT = {
   "계좌를 설정해 주십시오":"Add your account",
   "아직 계좌가 없습니다. 여기서 바로 넣으십시오.":"No account yet. Add it here.",
   "저장하고 보기":"Save and show",
-  "계좌번호를 넣어 주십시오":"Enter the account number",
+  "계좌번호를 넣어 주세요":"Enter the account number",
   "송금 QR 코드":"Payment QR code",
   "QR로 바로 송금하기":"Scan to pay",
   "계좌번호 복사":"Copy number",
@@ -589,17 +589,17 @@ const EN_TEXT = {
   "더하기":"Add one",
   "남은 재고보다 많이 담을 수 없습니다":"No more in stock",
   "장바구니가 비어 있습니다":"Your cart is empty",
-  "결제 수단을 선택해 주십시오":"Choose a payment method",
+  "결제 수단을 선택해 주세요":"Choose a payment method",
   "담은 상품이 없습니다":"Your cart is empty",
   "상품을 추가해 주십시오":"No products yet",
   "재고 빼기":"Decrease stock",
   "재고 더하기":"Increase stock",
   "수정":"Edit",
-  "상품명을 입력해 주십시오":"Enter a name",
-  "가격을 확인해 주십시오":"Check the price",
-  "재고 수량을 확인해 주십시오":"Check the quantity",
+  "상품명을 입력해 주세요":"Enter a name",
+  "가격을 확인해 주세요":"Check the price",
+  "재고 수량을 확인해 주세요":"Check the quantity",
   "저장됨":"Saved",
-  "이미지 파일만 골라 주십시오":"Choose an image file",
+  "이미지 파일만 골라 주세요":"Choose an image file",
   "이미지가 열리지 않습니다":"This image won't open",
   "상품 삭제":"Delete product",
   "이 상품을 목록에서 지우시겠습니까? 판매 기록은 남습니다.":"Remove this product from the list? Its sales records stay.",
@@ -617,7 +617,7 @@ const EN_TEXT = {
   "저장하지 못함":"Not saved",
   "계좌번호가 없습니다":"No account number",
   "복사됨":"Copied",
-  "복사가 안 됩니다. 번호를 길게 눌러 복사해 주십시오":"Couldn't copy. Press and hold the number to copy it",
+  "복사가 안 됩니다. 번호를 길게 눌러 복사해 주세요":"Couldn't copy. Press and hold the number to copy it",
   "QR 이미지 저장됨":"QR image saved",
   "QR 이미지 삭제":"Delete QR image",
   "QR 이미지를 지우시겠습니까?":"Delete this QR image?",
@@ -744,7 +744,7 @@ function load(k, fallback){
 }
 function save(k, v){
   try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
-  catch(e){ toast(EN ? 'Not saved: storage is full. Remove some product photos and try again.' : '저장하지 못했습니다. 저장 공간이 가득 찼습니다. 상품 사진을 몇 개 지우고 다시 해 주십시오.'); return false; }
+  catch(e){ toast(EN ? 'Not saved: storage is full. Remove some product photos and try again.' : '저장하지 못했습니다. 저장 공간이 가득 찼습니다. 상품 사진을 몇 개 지우고 다시 해 주세요.'); return false; }
 }
 const won = n => n.toLocaleString('ko-KR') + (EN ? '' : '원');   // 영어 화면은 나라마다 돈이 달라 단위를 붙이지 않음
 const cents = n => Math.round(n*100)/100;
@@ -859,7 +859,7 @@ function updatePayBtns(){
 function checkout(){
   const ids = Object.keys(cart).filter(id=>cart[id]>0);
   if(!ids.length){ toast('장바구니가 비어 있습니다'); return; }
-  if(!payMethod){ toast('결제 수단을 선택해 주십시오'); return; }
+  if(!payMethod){ toast('결제 수단을 선택해 주세요'); return; }
   let sub = 0;
   const items = [];
   for(const id of ids){
@@ -963,9 +963,9 @@ function saveProduct(){
   const name  = document.getElementById('pmName').value.trim();
   const price = cents(parseFloat(document.getElementById('pmPrice').value));
   const stock = parseInt(document.getElementById('pmStock').value);
-  if(!name){ toast('상품명을 입력해 주십시오'); return; }
-  if(isNaN(price) || price<0){ toast('가격을 확인해 주십시오'); return; }
-  if(isNaN(stock) || stock<0){ toast('재고 수량을 확인해 주십시오'); return; }
+  if(!name){ document.getElementById('pmName').focus(); toast('상품명을 입력해 주세요'); return; }
+  if(isNaN(price) || price<0){ document.getElementById('pmPrice').focus(); toast('가격을 확인해 주세요'); return; }
+  if(isNaN(stock) || stock<0){ document.getElementById('pmStock').focus(); toast('재고 수량을 확인해 주세요'); return; }
   const image = pendingProductImage || null;
   const backup = JSON.stringify(products);
   if(editingId){
@@ -984,7 +984,7 @@ function saveProduct(){
 function handleProductImageUpload(e){
   const file = e.target.files && e.target.files[0];
   if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주십시오'); return; }
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주세요'); return; }
   const reader = new FileReader();
   reader.onload = ()=>{
     const img = new Image();
@@ -1103,7 +1103,7 @@ function openAcct(){
 /* 계좌가 없을 때 '계좌번호 보기' 안에서 바로 넣기 → 재고 탭 칸과 같은 곳에 저장 */
 function quickAcct(){
   const n = document.getElementById('qAcct');
-  if(!n.value.trim()){ n.focus(); toast('계좌번호를 넣어 주십시오'); return; }
+  if(!n.value.trim()){ n.focus(); toast('계좌번호를 넣어 주세요'); return; }
   document.getElementById('setBank').value   = document.getElementById('qBank').value.trim();
   document.getElementById('setAcct').value   = n.value.trim();
   document.getElementById('setHolder').value = document.getElementById('qHolder').value.trim();
@@ -1134,14 +1134,14 @@ function fallbackCopy(text, done){
   const ta = document.createElement('textarea');
   ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
   document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 안 됩니다. 번호를 길게 눌러 복사해 주십시오'); }
+  try{ document.execCommand('copy'); done(); }catch(e){ toast('복사가 안 됩니다. 번호를 길게 눌러 복사해 주세요'); }
   document.body.removeChild(ta);
 }
 
 function handleQrUpload(e){
   const file = e.target.files && e.target.files[0];
   if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주십시오'); return; }
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주세요'); return; }
   const reader = new FileReader();
   reader.onload = ()=>{
     const img = new Image();
@@ -1218,7 +1218,7 @@ function closeSurvey(){
 function handleSurveyQrUpload(e){
   const file = e.target.files && e.target.files[0];
   if(!file) return;
-  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주십시오'); return; }
+  if(!file.type.startsWith('image/')){ toast('이미지 파일만 골라 주세요'); return; }
   const reader = new FileReader();
   reader.onload = ()=>{
     const img = new Image();

@@ -42,7 +42,7 @@ gallery MEOT 드림
 
 ---
 보관하는 정보: 이메일 주소, gallery MEOT에 저장하신 작업과 사진
-탈퇴는 로그인 후 내 페이지에서 하실 수 있습니다.
+탈퇴는 로그인 후 설정에서 하실 수 있습니다.
 이 메일은 가입 안내로 한 번만 보내드립니다.
 gallery MEOT · hello@gallerymeot.com
 개인정보 처리방침 https://gallerymeot.com/privacy/`;
@@ -105,7 +105,7 @@ const HTML = `<!doctype html>
 
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif">
 <tr><td class="pad" style="padding:22px 44px 8px;font-size:12.5px;line-height:1.7;color:#8c8c88">
-  <p style="margin:0 0 8px">보관하는 정보: 이메일 주소, gallery MEOT에 저장하신 작업과 사진<br>탈퇴는 로그인 후 내 페이지에서 하실 수 있습니다.</p>
+  <p style="margin:0 0 8px">보관하는 정보: 이메일 주소, gallery MEOT에 저장하신 작업과 사진<br>탈퇴는 로그인 후 설정에서 하실 수 있습니다.</p>
   <p style="margin:0">이 메일은 가입 안내로 한 번만 보내드립니다.<br>gallery MEOT · <a href="mailto:hello@gallerymeot.com" style="color:#8c8c88">hello@gallerymeot.com</a> · <a href="https://gallerymeot.com/privacy/" style="color:#8c8c88">개인정보 처리방침</a></p>
 </td></tr>
 </table>
@@ -134,7 +134,7 @@ gallery MEOT
 
 ---
 What we keep: your email address, and the work and photos you save on gallery MEOT.
-You can delete your account from My page after logging in.
+You can delete your account from Settings after logging in.
 We send this email only once, when you sign up.
 gallery MEOT · hello@gallerymeot.com
 Privacy policy https://gallerymeot.com/privacy/en/`;
@@ -196,7 +196,7 @@ const HTML_EN = `<!doctype html>
 
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;font-family:-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif">
 <tr><td class="pad" style="padding:22px 44px 8px;font-size:12.5px;line-height:1.7;color:#8c8c88">
-  <p style="margin:0 0 8px">What we keep: your email address, and the work and photos you save on gallery MEOT.<br>You can delete your account from My page after logging in.</p>
+  <p style="margin:0 0 8px">What we keep: your email address, and the work and photos you save on gallery MEOT.<br>You can delete your account from Settings after logging in.</p>
   <p style="margin:0">We send this email only once, when you sign up.<br>gallery MEOT · <a href="mailto:hello@gallerymeot.com" style="color:#8c8c88">hello@gallerymeot.com</a> · <a href="https://gallerymeot.com/privacy/en/" style="color:#8c8c88">Privacy policy</a></p>
 </td></tr>
 </table>

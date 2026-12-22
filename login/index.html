@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oChOJzy2UziPGZgTFeMf2xvf/vpgUg3IiqoK+d/GbKU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zcJMA44lsF7qjd/i28B6Z0tS9aX4bF73aIGNe1mHPjU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -12,10 +12,9 @@
 <style>
 :root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--err:var(--meot-danger,#b3261e);--ok:var(--meot-ink,#151515)}
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:440px;margin:0 auto;padding:24px 20px 48px}
-header a{display:inline-block}header img{height:36px;display:block}
-.box{margin-top:40px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 24px}
+body{margin:0;word-break:keep-all;overflow-wrap:anywhere;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+.wrap{max-width:448px;margin:0 auto;padding:0 24px 48px}
+.box{margin-top:32px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:28px 24px}
 h1{font-size:22px;margin:0 0 8px;letter-spacing:-.02em}
 .lead{margin:0 0 22px;color:var(--muted);font-size:15px;line-height:1.6}
 label.f{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
@@ -25,8 +24,9 @@ input[type=email]:focus{outline:2px solid var(--ink);outline-offset:1px}
 .chk{min-height:44px;padding:4px 0}.chk input{margin:2px 0 0;flex:none}
 .chk.need{background:#fbf3e6;border-radius:var(--meot-radius,8px);margin-left:-8px;padding:8px;margin-right:-8px}
 #agMsg{margin:4px 0 0}
-button.p.off{background:var(--line);color:var(--muted)}
-button.g.off{background:var(--meot-line,#e2e2dc)!important;border-color:var(--meot-line,#e2e2dc)!important;color:var(--meot-caption,#5d5d5a)!important}button.g.off svg,button.g.off img{filter:grayscale(1);opacity:.6}
+/* 꼭 할 일: 상자로. 안 하고 버튼을 누르면 테두리가 진해지고 바로 아래에 까닭을 적는다 */
+.chk.must{padding:12px 14px;border:1px solid var(--meot-stone,#8c8c88);border-radius:var(--meot-radius,8px);background:var(--meot-surface,#fff);font-size:15px;font-weight:600}.chk.must small{font-weight:400;font-size:14px}
+.chk.must.need{margin:14px 0 0;padding:12px 14px;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .chk small{display:block;color:var(--muted);font-size:13px}
 .chk a{color:var(--ink);font-weight:600}
 button.p{width:100%;min-height:50px;margin-top:22px;border:0;border-radius:var(--meot-radius,8px);background:var(--ink);color:#fff;font:inherit;font-size:16px;font-weight:700;cursor:pointer}
@@ -45,20 +45,21 @@ button.n{margin-top:10px;background:#03C75A;border-color:#03C75A;color:#fff}
 .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 .note{margin-top:18px;font-size:13px;color:var(--muted);line-height:1.6}
 .note a{color:var(--muted)}
-.lh{display:flex;justify-content:space-between;align-items:center}
+@media(max-width:560px){.box{margin-top:24px}}
 </style>
 <link rel="stylesheet" href="/meot.css">
 </head>
 <body>
+<header class="meot-sitehead"><a class="logo" href="/" aria-label="gallery MEOT 첫 화면" data-en-aria="gallery MEOT home"><img src="/logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴" data-en-aria="Site menu"><a href="/about/" aria-label="About, 소개" data-en-aria="About">About</a><a href="/" aria-label="Tools, 도구" data-en-aria="Tools">Tools</a><a href="/contact/" aria-label="Contact, 연락" data-en-aria="Contact">Contact</a></nav><nav class="top" aria-label="계정·언어" data-en-aria="Account and language"><a class="meot-hbtn" id="acct" href="/login/" aria-current="page" aria-label="Log in, 로그인" data-en-aria="Log in">Log in</a><button class="meot-hbtn lang" id="langBtn" type="button">EN</button></nav></header>
+<script src="/nav.js"></script>
 <main class="wrap">
-  <header class="lh"><a href="../"><img src="../logo.png" alt="gallery MEOT 홈" data-en-alt="gallery MEOT home"></a><button class="meot-hbtn" id="langBtn" type="button">EN</button></header>
 
   <section class="box" id="vOut" hidden>
     <h1 data-en="Log in / Sign up">로그인/가입</h1>
     <p class="lead" data-en="No password needed. If it’s your first time, you’re signed up automatically.">비밀번호는 필요 없습니다. 처음이면 자동으로 가입됩니다.</p>
     <form id="fm" novalidate>
-      <label class="chk" id="agPvRow"><input type="checkbox" class="meot-chk" id="agPv"><span data-en="(Required) I am 14 or older.">(필수) 만 14세 이상입니다.</span></label>
-      <p class="msg err" id="agMsg" role="alert" hidden data-en="Please check ‘I am 14 or older’ first.">먼저 ‘만 14세 이상입니다’에 체크해 주십시오.</p>
+      <label class="chk must" id="agPvRow"><input type="checkbox" class="meot-chk" id="agPv"><span data-en-html="(Required) I am 14 or older.&lt;small&gt;Check this, then choose how to log in.&lt;/small&gt;">(필수) 만 14세 이상입니다.<small>체크한 뒤 아래에서 로그인 방법을 고르십시오.</small></span></label>
+      <p class="msg err" id="agMsg" role="alert" hidden data-en="Please check ‘I am 14 or older’ first.">먼저 ‘만 14세 이상입니다’에 체크해 주세요.</p>
       <label class="chk"><input type="checkbox" class="meot-chk" id="agNl"><span data-en-html="(Optional) Send me promotional emails, such as new tools and open calls.&lt;small&gt;You can log in without this, and turn it off any time.&lt;/small&gt;">(선택) 새 도구·공모 소식 등 광고성 정보를 이메일로 받겠습니다.<small>안 골라도 로그인할 수 있습니다. 언제든 끌 수 있습니다.</small></span></label>
       <button class="g" id="gBtn" type="button"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.7 1.2 9.2 3.6l6.8-6.8C35.9 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.7 13.3l7.9 6.2C12.5 13.6 17.8 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.6 28.5c-.5-1.4-.8-2.9-.8-4.5s.3-3.1.8-4.5l-7.9-6.2C1 16.6 0 20.2 0 24s1 7.4 2.7 10.7l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.2 0-11.5-4.1-13.4-9.8l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg><span data-en="Continue with Google">Google로 계속하기</span></button>
       <button class="g k" id="kBtn" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#000" d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7-.2.8-.7 2.8-.8 3.2-.1.5.2.5.4.4.2-.1 2.9-2 4-2.7.6.1 1.1.1 1.7.1 5.5 0 10-3.6 10-8S17.5 3 12 3z"/></svg><span data-en="Continue with Kakao">카카오로 계속하기</span></button>
@@ -100,7 +101,7 @@ const LK='exhibit-sim-lang',EN=(()=>{try{const v=localStorage.getItem(LK);if(v==
 if(EN){document.documentElement.lang='en';document.title='Log in / Sign up · gallery MEOT';
  document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});
  document.querySelectorAll('[data-en-html]').forEach(n=>{n.innerHTML=n.dataset.enHtml;});
- document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});}
+ document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
 {const b=$('langBtn');b.textContent=EN?'KO':'EN';b.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');b.lang=EN?'ko':'en';
  b.onclick=()=>{try{localStorage.setItem(LK,EN?'ko':'en');}catch(e){}location.reload();};}
 const show=v=>{['vOut','vSent','vAsk'].forEach(k=>$(k).hidden=(k!==v));};
@@ -150,10 +151,10 @@ function readReturn(){
   history.replaceState(null,'',location.pathname);
   if(h.has('error')){
     const d=h.get('error_description')||h.get('error');
-    return {error:/expired|invalid/i.test(d)?T('링크가 만료됐거나 이미 쓰였습니다. 다시 받아 주십시오.','This link has expired or was already used. Please request a new one.'):T('로그인하지 못했습니다: '+d,'Could not log in: '+d)};
+    return {error:/expired|invalid/i.test(d)?T('링크가 만료됐거나 이미 쓰였습니다. 다시 받아 주세요.','This link has expired or was already used. Please request a new one.'):T('로그인하지 못했습니다: '+d,'Could not log in: '+d)};
   }
   const s={access_token:h.get('access_token'),refresh_token:h.get('refresh_token'),expires_at:+h.get('expires_at')||now()+(+h.get('expires_in')||3600)};
-  if(!s.access_token||!s.refresh_token)return {error:T('로그인하지 못했습니다. 링크를 다시 받아 주십시오.','Could not log in. Please request a new link.')};
+  if(!s.access_token||!s.refresh_token)return {error:T('로그인하지 못했습니다. 링크를 다시 받아 주세요.','Could not log in. Please request a new link.')};
   /* 이 기기에서 1시간 안에 링크를 보냈으면 바로 로그인. 아니면(다른 기기에서 보냈거나 남이 보낸 링크) 어느 계정인지 보여 주고 한 번 묻는다 */
   let e=null;try{e=JSON.parse(localStorage.getItem(EKEY));}catch(x){}
   localStorage.removeItem(EKEY);
@@ -179,9 +180,8 @@ async function syncUser(s){
   return {u,md};
 }
 /* 체크 상태에 맞춰 버튼 켜기. 브라우저가 뒤로 가기 등으로 체크를 되살려 둔 경우도 맞춤 */
-/* 체크 전 버튼은 흐리게만 두고 누를 수 있게 함 → 누르면 왜 안 되는지 체크 칸 옆에서 알려 줌 */
-const agUpd=()=>{const ok=$('agPv').checked;['send','gBtn','kBtn','nBtn'].forEach(i=>{$(i).classList.toggle('off',!ok);$(i).setAttribute('aria-disabled',String(!ok));});
-  if(ok){$('agMsg').hidden=true;$('agPvRow').classList.remove('need');}};
+/* 체크 전에도 버튼은 제 색 그대로 누를 수 있음 → 누르면 체크 칸으로 데려가 까닭을 알려 줌 */
+const agUpd=()=>{if($('agPv').checked){$('agMsg').hidden=true;$('agPvRow').classList.remove('need');}};
 const agNeed=()=>{$('agMsg').hidden=false;$('agPvRow').classList.add('need');$('agPv').focus();$('agPvRow').scrollIntoView({block:'center'});};
 $('agPv').addEventListener('change',agUpd);agUpd();addEventListener('pageshow',agUpd);
 const social=(btn,provider,label)=>$(btn).addEventListener('click',async()=>{
@@ -197,14 +197,14 @@ $('fm').addEventListener('submit',async e=>{
   e.preventDefault();
   const em=$('em').value.trim();
   if(!$('agPv').checked){agNeed();return;}
-  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say($('msgOut'),T('이메일 주소를 확인해 주십시오.','Please check your email address.'),'err');$('em').focus();return;}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){say($('msgOut'),T('이메일 주소를 확인해 주세요.','Please check your email address.'),'err');$('em').focus();return;}
   const nl=$('agNl').checked,t=new Date().toISOString();
   $('send').disabled=true;say($('msgOut'),T('보내는 중…','Sending…'));
   const redirect=location.origin+location.pathname;
   const r=await api('/auth/v1/otp?redirect_to='+encodeURIComponent(redirect),{method:'POST',body:{email:em,create_user:true,data:{age14_confirmed_at:t,newsletter:nl,newsletter_changed_at:t,lang:EN?'en':'ko'}}});
   $('send').disabled=false;
   if(!r.ok){
-    say($('msgOut'),r.status===429?T('잠시 뒤에 다시 시도해 주십시오. 짧은 시간에 여러 번 보낼 수 없습니다.','Please try again in a moment. Links can’t be sent many times in a row.'):T('보내지 못했습니다. 잠시 뒤에 다시 시도해 주십시오.','Could not send. Please try again in a moment.'),'err');
+    say($('msgOut'),r.status===429?T('잠시 뒤에 다시 시도해 주세요. 짧은 시간에 여러 번 보낼 수 없습니다.','Please try again in a moment. Links can’t be sent many times in a row.'):T('보내지 못했습니다. 잠시 뒤에 다시 시도해 주세요.','Could not send. Please try again in a moment.'),'err');
     return;
   }
   localStorage.setItem(PKEY,JSON.stringify({nl,age_at:t}));
@@ -224,18 +224,18 @@ function takeNext(){let n=null;try{n=JSON.parse(localStorage.getItem(NKEY));}cat
   if(ret&&ret.error){show('vOut');say($('msgOut'),ret.error,'err');return;}
   if(ret&&ret.ask){
     const u=await api('/auth/v1/user',{token:ret.ask.access_token});
-    if(!u.ok){show('vOut');say($('msgOut'),T('링크가 만료됐거나 이미 쓰였습니다. 다시 받아 주십시오.','This link has expired or was already used. Please request a new one.'),'err');return;}
+    if(!u.ok){show('vOut');say($('msgOut'),T('링크가 만료됐거나 이미 쓰였습니다. 다시 받아 주세요.','This link has expired or was already used. Please request a new one.'),'err');return;}
     $('askTo').textContent=u.data.email||'';show('vAsk');
     $('askNo').onclick=()=>{localStorage.removeItem(PKEY);show('vOut');};
     $('askYes').onclick=async()=>{$('askYes').disabled=true;save(ret.ask);const s=await session();
-      if(!s){show('vOut');say($('msgOut'),T('로그인하지 못했습니다. 링크를 다시 받아 주십시오.','Could not log in. Please request a new link.'),'err');return;}
+      if(!s){show('vOut');say($('msgOut'),T('로그인하지 못했습니다. 링크를 다시 받아 주세요.','Could not log in. Please request a new link.'),'err');return;}
       await syncUser(s);await welcome(s);location.replace(takeNext()||'/?login='+Date.now());};
     return;
   }
   const s=await session();
   /* 방금 로그인했으면 동의를 저장한 뒤, 도구에서 왔으면 그 도구로, 아니면 첫 화면으로 */
   if(s&&ret&&ret.ok){await syncUser(s);await welcome(s);location.replace(takeNext()||'/?login='+Date.now());return;}
-  /* 이미 로그인했으면 내 페이지로 */
+  /* 이미 로그인했으면 설정으로 */
   if(s){location.replace(takeNext()||'/my/');return;}
   show('vOut');
 })();

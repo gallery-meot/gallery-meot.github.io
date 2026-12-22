@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-L37MIfcBoGZj1yNyrLcGOG7XIthV6f8choL24P9Y9CU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-v+Go0fQaUL4rCazevE+bXDn/Jsdq9D7qENoT0PgqE7Y='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>연락 · gallery MEOT</title>
 <meta name="description" content="궁금한 점, 불편한 점, 바라는 점을 메일이나 인스타그램 DM, 스레드, X로 받습니다.">
 <link rel="canonical" href="https://gallerymeot.com/contact/">
@@ -18,12 +18,6 @@ html,body{overflow-x:clip}
 body{margin:0;font-family:var(--meot-font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
 .wrap{max-width:880px;margin:0 auto;padding:0 24px 40px}
 /* 머리줄: 첫 화면과 같은 폭이라 메뉴 자리가 안 움직임 */
-header{max-width:880px;margin:0 auto;padding:24px 24px 0}
-header>a{display:inline-flex;align-items:center;min-height:44px}
-@media(min-width:1024px){header{max-width:1200px}}
-header img{height:40px;display:block}
-.top{display:flex;gap:8px;align-items:center;margin-left:auto}
-@media(max-width:340px){header img{height:28px!important}}
 .intro{margin:56px 0 40px}
 .intro h1{font-size:32px;line-height:1.3;margin:0 0 10px;letter-spacing:-.02em}
 .intro p{margin:0;font-size:16px;line-height:1.6}
@@ -66,13 +60,14 @@ footer .cp{white-space:nowrap}
 
 @media (max-width:600px){
  .wrap{padding:0 24px 32px}
- .intro{margin:36px 0 32px}.intro h1{font-size:26px}header img{height:32px}
+ .intro{margin:36px 0 32px}.intro h1{font-size:26px}
  .box{padding:20px}
 }
 </style>
 </head>
 <body>
-<header class="meot-sitehead"><a href="/" aria-label="gallery MEOT 첫 화면" data-en-aria="gallery MEOT home"><img src="/logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴" data-en-aria="Site menu"><a href="/about/" data-en="About">소개</a><a href="/" data-en="Tools">도구</a><a href="/contact/" aria-current="page" data-en="Contact">연락</a></nav><nav class="top" aria-label="로그인·언어" data-en-aria="Log in · Language"><a class="meot-hbtn" id="acct" href="/login/" data-en="Log in">로그인</a><button class="meot-hbtn" id="langBtn">EN</button></nav></header>
+<header class="meot-sitehead"><a class="logo" href="/" aria-label="gallery MEOT 첫 화면" data-en-aria="gallery MEOT home"><img src="/logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴" data-en-aria="Site menu"><a href="/about/" aria-label="About, 소개" data-en-aria="About">About</a><a href="/" aria-label="Tools, 도구" data-en-aria="Tools">Tools</a><a href="/contact/" aria-current="page" aria-label="Contact, 연락" data-en-aria="Contact">Contact</a></nav><nav class="top" aria-label="계정·언어" data-en-aria="Account and language"><a class="meot-hbtn" id="acct" href="/login/" aria-label="Log in, 로그인" data-en-aria="Log in">Log in</a><button class="meot-hbtn lang" id="langBtn" type="button">EN</button></nav></header>
+<script src="/nav.js"></script>
 <main class="wrap">
 <section class="intro">
  <h1 data-en="Working toward the day you can focus fully on your art">작품에 온전히 집중할 수 있는 그날까지</h1>
@@ -137,9 +132,6 @@ if(ok){/* 된 것은 버튼 글자로 잠깐 보여 줌(화면이 밀리지 않�
  t=setTimeout(()=>{b.textContent=EN?'Copy address':'주소 복사';o.textContent='';},2500);}
 else{/* 안 된 것은 버튼 아래에 남겨 둠 */
  o.classList.remove('meot-sr');o.textContent=EN?"Couldn't copy. The address is selected — please copy it.":'복사하지 못했습니다. 주소를 선택해 두었으니 복사해 주십시오.';}};}
-/* 로그인한 사람: "내 페이지"로 (첫 화면과 같음) */
-{let s=null;try{s=JSON.parse(localStorage.getItem('meot_session'));}catch(e){}
-if(s&&s.refresh_token){const a=document.getElementById('acct');a.textContent=EN?'My page':'내 페이지';a.href='/my/';}}
 </script>
 </body>
 </html>

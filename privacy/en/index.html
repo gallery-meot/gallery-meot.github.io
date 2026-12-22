@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Privacy Policy · gallery MEOT</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
 <style>
 :root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:#e2e2dc}
 *{box-sizing:border-box}
 body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
-.wrap{max-width:720px;margin:0 auto;padding:24px 20px 56px}
-header img{height:36px;display:block}
+.wrap{max-width:768px;margin:0 auto;padding:0 24px 56px}
 h1{font-size:26px;margin:40px 0 6px;letter-spacing:-.02em}
 .meta{color:var(--muted);font-size:14px;margin:0 0 28px}
 .draft{background:#fff6d6;border:1px solid #e8d38a;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:24px}
@@ -24,14 +23,14 @@ th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-ali
 @media screen and (max-width:640px){table,tbody,tr,td{display:block}tr:first-child{display:none}tr{border:1px solid var(--line);padding:10px 12px}tr+tr+tr{border-top:0}td{border:0;padding:3px 0;overflow-wrap:anywhere}td::before{content:attr(data-th);display:block;font-size:12px;color:var(--meot-caption,#5d5d5a)}td:first-child{font-weight:700}td:first-child::before{font-weight:400}}
 th{background:#fafaf7;font-weight:700}
 a{color:var(--ink)}
-.lh{display:flex;justify-content:space-between;align-items:center}.lh a.l{font-size:14px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 .gov{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--muted)}
 </style>
 <link rel="stylesheet" href="/meot.css">
 </head>
 <body>
+<header class="meot-sitehead"><a class="logo" href="/" aria-label="gallery MEOT home"><img src="/logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="Site menu"><a href="/about/">About</a><a href="/">Tools</a><a href="/contact/">Contact</a></nav><nav class="top" aria-label="Account and language"><a class="meot-hbtn" id="acct" href="/login/">Log in</a><a class="meot-hbtn lang" href="../" lang="ko" aria-label="KO, 한국어로 보기">KO</a></nav></header>
+<script src="/nav.js"></script>
 <main class="wrap">
-  <header class="lh"><a href="../../"><img src="../../logo.png" alt="gallery MEOT home"></a><a class="l" href="../" lang="ko">한국어</a></header>
   <h1>Privacy Policy</h1>
   <p class="meta">gallery MEOT · Effective: December 10, 2026</p>
   <p class="gov">This is an English translation for convenience. If the two differ, the <a href="../" lang="ko">Korean version</a> applies.</p>
@@ -51,17 +50,17 @@ a{color:var(--ink)}
     <tr><td data-th="Item">Date and time you confirmed you are 14 or older</td><td data-th="Purpose">Preventing processing of children’s information</td><td data-th="Legal basis">Performance of contract</td><td data-th="Kept for">Until you delete your account</td></tr>
     <tr><td data-th="Item">Login records (time of access etc., created automatically by the authentication service)</td><td data-th="Purpose">Preventing misuse, security</td><td data-th="Legal basis">Performance of contract</td><td data-th="Kept for">As set by the authentication service</td></tr>
     <tr><td data-th="Item">Work saved to the cloud (show titles, wall and artwork details, notes, prices and other things you enter) and photos loaded into it</td><td data-th="Purpose">Continuing on another device</td><td data-th="Legal basis">Performance of contract</td><td data-th="Kept for">Until you delete it or your account</td></tr>
-    <tr><td data-th="Item">Artist name (only if you enter it on My page or in a tool)</td><td data-th="Purpose">Filling in your artist name in tools</td><td data-th="Legal basis">Performance of contract</td><td data-th="Kept for">Until you delete it or your account</td></tr>
+    <tr><td data-th="Item">Artist name (only if you enter it in Settings or in a tool)</td><td data-th="Purpose">Filling in your artist name in tools</td><td data-th="Legal basis">Performance of contract</td><td data-th="Kept for">Until you delete it or your account</td></tr>
     <tr><td data-th="Item">Records of notice emails sent (type, time sent)</td><td data-th="Purpose">Making sure the same notice is not sent twice</td><td data-th="Legal basis">Performance of contract</td><td data-th="Kept for">Until you delete your account</td></tr>
     <tr><td data-th="Item">Whether you agreed to promotional emails, and when you agreed or withdrew</td><td data-th="Purpose">Sending news emails, proof of consent</td><td data-th="Legal basis">Your consent (optional)</td><td data-th="Kept for">Until you withdraw or delete your account</td></tr>
   </table>
   <p><b>How we collect it:</b> You enter your email on the login screen, or, if you choose social login (Google, Kakao, etc.), that company passes on your email address with your consent. It may also send your name and profile photo address. We do not use these in the service; they are kept only as account information in the authentication service.</p>
-  <p>You can delete your account right away under ‘Delete account’ on <a href="../../my/">My page</a>, or ask us using the contact below. When you do, we destroy the information above without delay. If the law requires us to keep something, we keep it separately and only for that period.</p>
+  <p>You can delete your account right away under ‘Delete account’ in <a href="../../my/">Settings</a>, or ask us using the contact below. When you do, we destroy the information above without delay. If the law requires us to keep something, we keep it separately and only for that period.</p>
 
   <h2>3. News emails (promotional information)</h2>
   <ul>
     <li>We send promotional information, such as new tools and open calls, only to people who agreed separately. Logging in alone is not consent.</li>
-    <li>You can withdraw consent any time on <a href="../../my/">My page</a> or through the unsubscribe link in each email.</li>
+    <li>You can withdraw consent any time in <a href="../../my/">Settings</a> or through the unsubscribe link in each email.</li>
     <li>We mark the subject with “(광고)” (advertisement) and include the sender, contact details and how to unsubscribe.</li>
     <li>We check your consent again every two years from the date you agreed.</li>
   </ul>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-uRQ0lyPW226zdOdv1AkgjGMf6tPJA2YuFMQMTb3UWzg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-6bYtgS6xcToO8XYYwLlzjI3B6clN/xZ8lbBr+rqkxQc='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -139,7 +139,7 @@ footer.credit,footer.credit{font-size:12px}
   <a class="meot-hbtn" id="guideLink" href="guide/" target="_blank" rel="noopener" data-en="Guide">사용법</a>
   <button class="meot-hbtn" id="langBtn">EN</button>
 </header>
-<div class="meot-savebar" id="saveBar"><span class="meot-st" id="irSt" role="status" aria-live="polite"></span><button class="meot-savebtn" id="irSave" title="자동으로도 저장됩니다. 누르면 지금 바로 저장합니다" data-en="Save">저장</button></div>
+<div class="meot-savebar" id="saveBar"><span class="meot-st" id="irSt" role="status" aria-live="polite"></span><button class="meot-savebtn" id="irSave" title="지금 화면을 이 기기에 저장합니다. 그림 파일은 '이미지 받기'로 받습니다" data-en="Save">저장</button></div>
 <div class="main" role="main">
 <h1 class="meot-sr" data-en="InRoom">인룸</h1>
   <div class="stage">
@@ -525,9 +525,9 @@ async function setArt(file){
     if($('#lock').checked){const r=im.naturalWidth/im.naturalHeight;
       // 긴 변 길이는 그대로 두고 사진 비율에 맞춤
       const L=Math.max(S.art.w,S.art.h);if(r>=1){S.art.w=L;S.art.h=L/r;}else{S.art.h=L;S.art.w=L*r;}S.art.guess=true;}
-    syncUI();draw();}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}
+    syncUI();draw();}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주세요.','Cannot open this file. Please choose a JPG or PNG photo.'));}
 }
-async function setRoom(file){try{const im=await loadImage(file,4000);usePhoto(im);keepImg('room',im,file);}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주십시오.','Cannot open this file. Please choose a JPG or PNG photo.'));}}
+async function setRoom(file){try{const im=await loadImage(file,4000);usePhoto(im);keepImg('room',im,file);}catch(e){alert(TR('이 파일은 열 수 없습니다. JPG나 PNG 사진을 골라 주세요.','Cannot open this file. Please choose a JPG or PNG photo.'));}}
 $('#artBtn').onclick=()=>$('#artFile').click();
 $('#artFile').onchange=e=>{setArt(e.target.files[0]);e.target.value='';setSec('art',true);};
 $('#artClear').onclick=()=>{S.art.img=null;delete S.art.guess;keepImg('art',null);syncUI();draw();};
@@ -707,7 +707,7 @@ function canvasFonts(){if(!document.fonts||!document.fonts.load)return Promise.r
 canvasFonts().then(()=>{if(typeof draw==='function')draw();});
 (async function restore(){
   let st=null;try{st=JSON.parse(localStorage.getItem(SKEY));}catch(e){}
-  const done=()=>{restoring=false;if(st&&typeof st==='object'&&!$('#irSt').textContent)irSt(EN?'Saved in this browser':'이 기기에 저장됨');};
+  const done=()=>{restoring=false;if(st&&typeof st==='object'&&!$('#irSt').textContent)irSt(EN?'Saved in this browser':'이 기기에 저장됨');else if(!$('#irSt').textContent)irSt(EN?'Your room is saved in this browser automatically':'고르고 맞춘 내용은 이 기기에 자동으로 저장됩니다');};
   if(!st||typeof st!=='object'){await useRoom(ROOMS[0]);return done();}
   const get=k=>idbDo('readonly',s=>s.get(k)).catch(()=>null);
   let roomIm=null,artIm=null;

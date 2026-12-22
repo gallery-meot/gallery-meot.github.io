@@ -3,29 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-8JWnkHSk+MIsmFO+u4WV+FP2XXosrPucqyYCDd4U7ho='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dN+noMAKoKTyb5yaAuUcyfJjN4cQ1QNMhhFZx2tYPfc='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<title>내 페이지 · gallery MEOT</title>
+<title>설정 · gallery MEOT</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
 <style>
 :root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--err:var(--meot-danger,#b3261e);--ok:var(--meot-ink,#151515)}
 *{box-sizing:border-box}[hidden]{display:none!important}
 body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
-.wrap{max-width:440px;margin:0 auto;padding:24px 20px 48px}
-header a{display:inline-block}header img{height:36px;display:block}
-h1{font-size:22px;margin:32px 0 4px;letter-spacing:-.02em}
-.me{margin:0;color:var(--muted);font-size:14px;line-height:1.5;word-break:break-all}
-.me small{display:block;font-size:12px}
+.wrap{max-width:880px;margin:0 auto;padding:0 24px 56px}
+h1{font-size:32px;line-height:1.3;margin:56px 0 0;letter-spacing:-.02em}
+@media(max-width:560px){h1{font-size:26px;margin-top:36px}}
 #main{min-height:60vh}
-.sec{margin-top:28px}
-.sec h2{font-size:12px;font-weight:600;color:var(--muted);margin:0 0 8px 4px}
+/* 묶음: 폰은 이름 아래 목록, 넓으면 왼쪽 이름·오른쪽 목록 */
+.sec{margin-top:36px}
+.sec h2{font-size:17px;font-weight:700;line-height:1.4;margin:0 0 12px}
+.sec h3{font-size:14px;font-weight:600;color:var(--muted);line-height:1.5;margin:24px 0 8px}.sec h3:first-child{margin-top:0}
+@media(min-width:760px){.sec{display:grid;grid-template-columns:200px minmax(0,1fr);gap:32px;padding-top:32px;border-top:1px solid var(--line)}.sec h2{margin:0}}
+.acts{display:flex;justify-content:flex-end;gap:8px}@media(max-width:560px){.acts .meot-btn{flex:1}}
 .list{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.r{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:0 16px;margin:0;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:15px;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
+.r{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;padding:0 16px;margin:0;border:0;border-top:1px solid var(--line);background:none;font:inherit;font-size:15px;color:var(--ink);text-align:left;text-decoration:none;cursor:pointer}
 .list>.r:first-child{border-top:0}
 .r:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.r .v{margin-left:auto;color:var(--muted);font-size:14px}
+.r>span:first-child{flex:none}.r .v{margin-left:auto;color:var(--muted);font-size:14px;text-align:right;overflow-wrap:anywhere}div.r,label.r[for=an]{cursor:default}
 .r .ch{margin-left:auto;color:var(--muted);font-size:18px;line-height:1;display:inline-block;transition:transform .15s}
 .r .v+.ch{margin-left:0}
 .r.mut{color:var(--muted);font-size:14px}
@@ -42,7 +44,7 @@ label.r{cursor:pointer}
 .sw input:checked+span:after{transform:translateX(18px)}
 .sw input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
 .sw input:disabled+span{background:var(--meot-line,#e2e2dc)}.sw input:disabled+span::after{background:var(--meot-paper,#f4f4f0)}
-.drop{padding:4px 16px 18px;font-size:14px;line-height:1.6;border-top:1px dashed var(--line)}
+.drop{margin-top:12px;padding:8px 20px 20px;font-size:14px;line-height:1.6;background:var(--panel);border:1px solid var(--line);border-radius:12px}
 .drop p{margin:12px 0 0}
 .drop ul{margin:6px 0 0;padding-left:18px}
 .drop .sub{color:var(--muted);font-size:13px}
@@ -56,57 +58,65 @@ label.r{cursor:pointer}
 .note{margin-top:28px;font-size:13px;color:var(--muted);line-height:1.6}
 .note a{color:var(--muted)}
 .load{margin-top:40px;color:var(--muted);font-size:14px}
-.r input.tx{flex:1;min-width:0;margin-left:auto;border:0;background:none;font:inherit;font-size:15px;color:var(--ink);text-align:right;padding:0;outline:none}
-.r input.tx::placeholder{color:var(--muted)}
-.r:focus-within{outline:2px solid var(--ink);outline-offset:-2px}
+.r .tx{flex:0 1 280px;min-width:0;min-height:44px;margin-left:auto}.r .saved+.tx{margin-left:auto}.r .saved:not([hidden])+.tx{margin-left:0}
 .r .saved{flex:none}
-.lh{display:flex;justify-content:space-between;align-items:center}
 </style>
 <link rel="stylesheet" href="/meot.css">
 </head>
 <body>
+<header class="meot-sitehead"><a class="logo" href="/" aria-label="gallery MEOT 첫 화면" data-en-aria="gallery MEOT home"><img src="/logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴" data-en-aria="Site menu"><a href="/about/" aria-label="About, 소개" data-en-aria="About">About</a><a href="/" aria-label="Tools, 도구" data-en-aria="Tools">Tools</a><a href="/contact/" aria-label="Contact, 연락" data-en-aria="Contact">Contact</a></nav><nav class="top" aria-label="계정·언어" data-en-aria="Account and language"><a class="meot-hbtn" id="acct" href="/my/" aria-current="page" aria-label="Settings, 설정" data-en-aria="Settings">Settings</a><button class="meot-hbtn lang" id="langBtn" type="button">EN</button></nav></header>
+<script src="/nav.js"></script>
 <main class="wrap">
-  <header class="lh"><a href="../"><img src="../logo.png" alt="gallery MEOT 홈" data-en-alt="gallery MEOT home"></a><button class="meot-hbtn" id="langBtn" type="button">EN</button></header>
   <p class="load" id="load" data-en="Loading…">불러오는 중…</p>
   <section id="main" hidden>
-    <h1 data-en="My page">내 페이지</h1>
-    <p class="me"><span id="who"></span><small id="via"></small></p>
+    <h1 data-en="Settings">설정</h1>
 
     <section class="sec">
-      <h2 data-en="Work saved to my account">내 계정에 저장한 작업</h2>
-      <div class="list"><a class="r" href="/exhibition-simulator/"><span data-en="Exhibition Simulator">전시 시뮬레이터</span><span class="v" id="exCnt"></span><span class="ch" aria-hidden="true">›</span></a></div>
-      <p class="hint" data-en="Continue on your phone or computer.">폰과 컴퓨터에서 이어서 할 수 있습니다.</p>
-    </section>
-
-    <section class="sec">
-      <h2 data-en="Saved on this device only">이 기기에만 저장</h2>
-      <div class="list"><a class="r" href="/salesnote/"><span data-en="Sales Note">판매노트</span><span class="ch" aria-hidden="true">›</span></a><a class="r" href="/inroom/"><span data-en="InRoom">인룸</span><span class="ch" aria-hidden="true">›</span></a></div>
-      <p class="hint" data-en="These stay on this device. Deleting your account does not erase them.">이 기기에만 있습니다. 탈퇴해도 지워지지 않습니다.</p>
+      <h2 data-en="My details">내 정보</h2>
+      <div>
+        <div class="list">
+          <div class="r"><span data-en="Email">이메일</span><span class="v" id="who"></span></div>
+          <div class="r"><span data-en="Log-in method">로그인 방법</span><span class="v" id="via"></span></div>
+          <label class="r" for="an"><span data-en="Artist name">작가 이름</span><span class="saved" id="anSaved" hidden data-en="Saved">저장됨</span><input class="meot-field tx" id="an" maxlength="100" autocomplete="name" placeholder="예: 멋쟁이" data-en-ph="Your name" enterkeyhint="done"></label>
+        </div>
+        <p class="hint" id="anNote" role="status" aria-live="polite" data-en="Filled in for you when you start a new show in the Exhibition Simulator.">전시 시뮬레이터에서 새 전시를 만들 때 미리 채워집니다.</p>
+      </div>
     </section>
 
     <section class="sec">
       <h2 data-en="Notifications">알림</h2>
-      <div class="list"><label class="r" for="nl"><span data-en="New tools & open calls by email">새 도구·공모 소식 메일</span><span class="saved" id="saved" hidden data-en="Saved">저장됨</span><span class="sw"><input type="checkbox" id="nl" role="switch"><span></span></span></label></div>
-      <p class="hint" id="nlNote" role="status" aria-live="polite"></p>
+      <div>
+        <div class="list"><label class="r" for="nl"><span data-en="New tools & open calls by email">새 도구·공모 소식 메일</span><span class="saved" id="saved" hidden data-en="Saved">저장됨</span><span class="sw"><input type="checkbox" id="nl" role="switch"><span></span></span></label></div>
+        <p class="hint" id="nlNote" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 data-en="Saved work">저장한 작업</h2>
+      <div>
+        <h3 data-en="In my account">내 계정</h3>
+        <div class="list"><a class="r" href="/exhibition-simulator/"><span data-en="Exhibition Simulator">전시 시뮬레이터</span><span class="v" id="exCnt"></span><span class="ch" aria-hidden="true">›</span></a></div>
+        <p class="hint" data-en="Continue on your phone or computer.">폰과 컴퓨터에서 이어서 할 수 있습니다.</p>
+        <h3 data-en="On this device only">이 기기에만</h3>
+        <div class="list"><a class="r" href="/salesnote/"><span data-en="Sales Note">판매노트</span><span class="ch" aria-hidden="true">›</span></a><a class="r" href="/inroom/"><span data-en="InRoom">인룸</span><span class="ch" aria-hidden="true">›</span></a><a class="r" href="/certificate/"><span data-en="Certificate of Authenticity">작품 보증서</span><span class="ch" aria-hidden="true">›</span></a></div>
+        <p class="hint" data-en="These stay on this device. Deleting your account does not erase them.">이 기기에만 있습니다. 탈퇴해도 지워지지 않습니다.</p>
+      </div>
     </section>
 
     <section class="sec">
       <h2 data-en="Account">계정</h2>
-      <div class="list">
-        <label class="r" for="an"><span data-en="Artist name">작가 이름</span><span class="saved" id="anSaved" hidden data-en="Saved">저장됨</span><input class="tx" id="an" maxlength="100" autocomplete="name" placeholder="적어 주십시오" data-en-ph="Type your name" enterkeyhint="done"></label>
-        <button class="r" id="out" type="button" data-en="Log out">로그아웃</button>
-        <button class="r mut" id="delT" type="button" aria-expanded="false" aria-controls="delBox"><span data-en="Delete account">탈퇴하기</span><span class="ch" id="delAr" aria-hidden="true" style="transform:rotate(90deg)">›</span></button>
+      <div>
+        <div class="acts"><button class="meot-btn meot-btn--line" id="out" type="button" data-en="Log out">로그아웃</button><button class="meot-btn meot-btn--danger" id="delT" type="button" aria-expanded="false" aria-controls="delBox" data-en="Delete account">탈퇴하기</button></div>
         <div class="drop" id="delBox" hidden>
           <p><b data-en="Deleting your account erases this right away. It cannot be undone.">탈퇴하면 바로 지워지고 되돌릴 수 없습니다.</b></p>
           <ul><li data-en="Your account, email address and artist name">계정과 이메일 주소, 작가 이름</li><li id="delEx" data-en="Shows and photos saved to your account">내 계정에 저장한 전시와 사진</li></ul>
-          <p class="sub" data-en="Sales Note and InRoom records on this device stay. Logging in again the same way creates a new account.">이 기기에만 있는 판매노트·인룸 기록은 남습니다. 같은 방법으로 다시 로그인하면 새 계정이 만들어집니다.</p>
+          <p class="sub" data-en="Sales Note, InRoom and Certificate records on this device stay. Logging in again the same way creates a new account.">이 기기에만 있는 판매노트·인룸·보증서 기록은 남습니다. 같은 방법으로 다시 로그인하면 새 계정이 만들어집니다.</p>
           <label class="chk"><input type="checkbox" class="meot-chk" id="delOk"><span data-en="I understand what will be erased">지워지는 것을 확인했습니다</span></label>
           <button class="dx" id="delYes" type="button" disabled data-en="Delete account">탈퇴하기</button>
           <p class="msg" id="msgDel" role="status" aria-live="polite"></p>
           <p class="sub" data-en="To stop emails only, turn them off under ‘Notifications’ above.">메일만 끄고 싶다면 위 '알림'에서 끌 수 있습니다.</p>
         </div>
       </div>
-      <p class="hint" id="anNote" role="status" aria-live="polite" data-en="Filled in for you when you start a new show in the Exhibition Simulator.">전시 시뮬레이터에서 새 전시를 만들 때 미리 채워집니다.</p>
     </section>
   </section>
   <p class="note" data-en-html="gallery MEOT uses your email address to log you in. Only you can see your work. &lt;a href=&quot;../privacy/en/&quot;&gt;Privacy Policy&lt;/a&gt;">gallery MEOT는 로그인에 이메일 주소를 씁니다. 내 작업은 나만 볼 수 있습니다. <a href="../privacy/">개인정보 처리방침</a></p>
@@ -119,10 +129,10 @@ const SKEY='meot_session',NLKEY='meot_nl',AKEY='meot_artist';
 const $=id=>document.getElementById(id);
 /* 언어: 첫 화면에서 고른 값(exhibit-sim-lang)을 같이 씀 */
 const LK='exhibit-sim-lang',EN=(()=>{try{const v=localStorage.getItem(LK);if(v==='ko'||v==='en')return v==='en';}catch(e){}return !/^ko/i.test(navigator.language||'');})(),T=(k,e)=>EN?e:k;
-if(EN){document.documentElement.lang='en';document.title='My page · gallery MEOT';
+if(EN){document.documentElement.lang='en';document.title='Settings · gallery MEOT';
  document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});
  document.querySelectorAll('[data-en-html]').forEach(n=>{n.innerHTML=n.dataset.enHtml;});
- document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});
+ document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});
  document.querySelectorAll('[data-en-ph]').forEach(n=>{n.placeholder=n.dataset.enPh;});}
 {const b=$('langBtn');b.textContent=EN?'KO':'EN';b.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');b.lang=EN?'ko':'en';
  b.onclick=()=>{try{localStorage.setItem(LK,EN?'ko':'en');}catch(e){}location.reload();};}
@@ -218,7 +228,6 @@ $('delT').addEventListener('click',()=>{
   const open=$('delBox').hidden;
   $('delBox').hidden=!open;
   $('delT').setAttribute('aria-expanded',String(open));
-  $('delAr').style.transform=open?'rotate(-90deg)':'rotate(90deg)';
   if(!open){$('delOk').checked=false;$('delYes').disabled=true;$('msgDel').textContent='';}
 });
 $('delOk').addEventListener('change',()=>{$('delYes').disabled=!$('delOk').checked;});
@@ -237,7 +246,7 @@ $('delYes').addEventListener('click',async()=>{
   if(!r.ok){if(r.status===401||r.status===403){clear();toLogin();return;}$('load').textContent=T('불러오지 못했습니다. 새로고침해 주십시오.','Could not load. Please refresh the page.');return;}
   const u=r.data,md=u.user_metadata||{},am=u.app_metadata||{};UID=u.id;
   $('who').textContent=u.email||'';
-  const p=am.provider||'';$('via').textContent=VIA[p]?(EN?'Logged in with '+VIA[p]:VIA[p]+' 로그인'):'';
+  const p=am.provider||'';$('via').textContent=VIA[p]?(EN?VIA[p][0].toUpperCase()+VIA[p].slice(1):VIA[p]+' 로그인'):'';
   $('nl').checked=!!md.newsletter;nlNote(!!md.newsletter,md.newsletter_changed_at);
   localStorage.setItem(NLKEY,md.newsletter?'1':'0');
   $('load').hidden=true;$('main').hidden=false;

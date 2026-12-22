@@ -10,7 +10,8 @@ axe_path = os.path.join(cache, f'axe-{VER}.min.js')
 if not os.path.exists(axe_path):
     urllib.request.urlretrieve(f'https://cdn.jsdelivr.net/npm/axe-core@{VER}/axe.min.js', axe_path)
 AXE = open(axe_path, encoding='utf-8').read()
-RUN = ("axe.run(document,{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})"
+# 네이버 로그인 버튼의 글자만 뺌: 초록 바탕·흰 글자는 네이버가 정한 색(12/8 심사 통과)이라 대비 기준(4.5)에 못 미쳐도 바꾸지 않음
+RUN = ("axe.run({include:[document],exclude:['#nBtn>span']},{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})"
        ".then(r=>r.violations.map(v=>v.id+' ('+v.impact+') '+v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(' / ')))")
 PAGES = ['', 'exhibition-simulator/', 'exhibition-simulator/guide/', 'inroom/', 'inroom/guide/', 'salesnote/', 'salesnote/guide/',
          'canvas-size/', 'artwork-pouch/', 'certificate/', 'certificate/guide/', 'login/', 'my/', 'privacy/', 'terms/', '404.html']

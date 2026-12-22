@@ -3,15 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>이용약관 · gallery MEOT</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
 <style>
 :root{--bg:#f4f4f0;--ink:#151515;--muted:#5d5d5a}
 *{box-sizing:border-box}
 body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.7}
-.wrap{max-width:720px;margin:0 auto;padding:24px 20px 56px}
-header img{height:36px;display:block}
+.wrap{max-width:768px;margin:0 auto;padding:0 24px 56px}
 h1{font-size:26px;margin:40px 0 6px;letter-spacing:-.02em}
 .meta{color:var(--muted);font-size:14px;margin:0 0 28px}
 .draft{background:#fff6d6;border:1px solid #e8d38a;border-radius:10px;padding:10px 14px;font-size:14px;margin-bottom:24px}
@@ -19,13 +18,13 @@ h2{font-size:17px;margin:32px 0 8px}
 p,li{font-size:15px}
 ul{padding-left:20px;margin:6px 0}
 a{color:var(--ink)}
-.lh{display:flex;justify-content:space-between;align-items:center}.lh a.l{font-size:14px;font-weight:600;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
 </style>
 <link rel="stylesheet" href="/meot.css">
 </head>
 <body>
+<header class="meot-sitehead"><a class="logo" href="/" aria-label="gallery MEOT 첫 화면" data-en-aria="gallery MEOT home"><img src="/logo.png" alt="gallery MEOT"></a><nav class="meot-nav" aria-label="사이트 메뉴" data-en-aria="Site menu"><a href="/about/" aria-label="About, 소개" data-en-aria="About">About</a><a href="/" aria-label="Tools, 도구" data-en-aria="Tools">Tools</a><a href="/contact/" aria-label="Contact, 연락" data-en-aria="Contact">Contact</a></nav><nav class="top" aria-label="계정·언어" data-en-aria="Account and language"><a class="meot-hbtn" id="acct" href="/login/" aria-label="Log in, 로그인" data-en-aria="Log in">Log in</a><a class="meot-hbtn lang" href="en/" lang="en" aria-label="EN, View in English">EN</a></nav></header>
+<script src="/nav.js"></script>
 <main class="wrap">
-  <header class="lh"><a href="../"><img src="../logo.png" alt="gallery MEOT 홈"></a><a class="l" href="en/" lang="en">English</a></header>
   <h1>이용약관</h1>
   <p class="meta">gallery MEOT · 시행일: 2026년 12월 6일</p>
 
