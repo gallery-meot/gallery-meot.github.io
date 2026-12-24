@@ -27,7 +27,8 @@ def ok(c, m):
 
 
 def done(ignore=()):
-    real = [e for e in errs if 'goatcounter' not in e.lower() and not any(x in e for x in ignore)]
+    # 'Transition was aborted': 쪽 전환 효과(0.15초)가 끝나기 전에 검사가 다음 쪽으로 넘어가면 크롬이 남기는 알림. 화면 동작과 무관
+    real = [e for e in errs if 'goatcounter' not in e.lower() and 'Transition was aborted' not in e and not any(x in e for x in ignore)]
     if real:
         print('ERRORS:', real)
     sys.exit(1 if (fails or real) else 0)
