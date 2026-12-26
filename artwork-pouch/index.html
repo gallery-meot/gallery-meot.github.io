@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-RlLWH5jgA0KVOaIHcSQCGsXq8Jwm8g632DCJDUpiMkg='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-SLH19uFbyI7heKQaTD9phmUmcAf0j06P5WZiTB+MIJc=' 'sha256-BrAt1XkPPMMD7aFHPwqGH5sDpikWWP+MGD6nsxFRCfo=' 'sha256-usoxBp0TvqDcVAitEeAd4R0vAD+Af4NZ3pUnJcWnr3I='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>작품 포장 파우치 만들기 (캔버스 크기별 자르는 크기) | gallery MEOT</title>
 <meta name="description" content="캔버스 크기를 넣으면 작품 포장에 쓸 발포지를 자를 크기가 나옵니다. 만드는 방법은 영상과 3D로 봅니다. 누구나 쉽게, 무료.">
 <link rel="canonical" href="https://gallerymeot.com/artwork-pouch/">
@@ -383,6 +383,7 @@ function applyLang(){
  const en=LANG==='en';
  document.documentElement.lang=en?'en':'ko';
  document.title=TR('작품 포장 파우치 만들기 (캔버스 크기별 자르는 크기) | gallery MEOT','DIY Artwork Pouch | gallery MEOT');
+ document.getElementById('toSize').href=en?'/canvas-size/en/':'/canvas-size/';
  document.querySelectorAll('[data-en]').forEach(n=>{
   const v=en?n.dataset.en:n.dataset.ko;
   if(n instanceof SVGElement)n.textContent=v;else n.innerHTML=v;

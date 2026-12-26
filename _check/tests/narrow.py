@@ -5,7 +5,7 @@ from lib import ok, errs, B, done, launch
 from playwright.sync_api import sync_playwright
 
 PAGES = ['', 'exhibition-simulator/', 'exhibition-simulator/guide/', 'inroom/', 'inroom/guide/', 'salesnote/', 'salesnote/guide/',
-         'canvas-size/', 'artwork-pouch/', 'certificate/', 'certificate/guide/', 'login/', 'my/', 'privacy/', 'terms/', '404.html']
+         'canvas-size/', 'canvas-size/en/', 'artwork-pouch/', 'certificate/', 'certificate/guide/', 'login/', 'my/', 'privacy/', 'terms/', '404.html']
 W = 'document.documentElement.scrollWidth'
 
 with sync_playwright() as p:
@@ -17,7 +17,7 @@ with sync_playwright() as p:
             pg.goto(B + path); pg.wait_for_timeout(500)
             sw = pg.evaluate(W); ok(sw <= w, f'{w} {path or "홈"} 안 넘침 ({sw})')
             if pg.locator('#langBtn').count() and pg.evaluate("document.documentElement.lang") != 'en':
-                pg.evaluate("document.getElementById('langBtn').click()"); pg.wait_for_timeout(250)
+                pg.evaluate("document.getElementById('langBtn').click()"); pg.wait_for_timeout(250); pg.wait_for_load_state()
                 sw = pg.evaluate(W); ok(sw <= w, f'{w} {path or "홈"} 영어 안 넘침 ({sw})')
                 pg.evaluate("localStorage.clear()")
             pg.close()

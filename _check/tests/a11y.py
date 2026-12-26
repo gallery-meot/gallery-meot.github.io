@@ -1,4 +1,4 @@
-"""접근성 자동 검사(axe-core). 기본 화면 13쪽 × 폰·PC, 그리고 창을 연 상태."""
+"""접근성 자동 검사(axe-core). 기본 화면 × 폰·PC, 그리고 창을 연 상태."""
 import sys, os, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib import ok, errs, B, HERE, PHONE, PC, done, launch
@@ -14,7 +14,7 @@ AXE = open(axe_path, encoding='utf-8').read()
 RUN = ("axe.run({include:[document],exclude:['#nBtn>span']},{runOnly:{type:'tag',values:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa','best-practice']}})"
        ".then(r=>r.violations.map(v=>v.id+' ('+v.impact+') '+v.nodes.slice(0,3).map(n=>n.target.join(' ')).join(' / ')))")
 PAGES = ['', 'exhibition-simulator/', 'exhibition-simulator/guide/', 'inroom/', 'inroom/guide/', 'salesnote/', 'salesnote/guide/',
-         'canvas-size/', 'artwork-pouch/', 'certificate/', 'certificate/guide/', 'login/', 'my/', 'privacy/', 'terms/', '404.html']
+         'canvas-size/', 'canvas-size/en/', 'artwork-pouch/', 'certificate/', 'certificate/guide/', 'login/', 'my/', 'privacy/', 'terms/', '404.html']
 
 
 def chk(pg, label):

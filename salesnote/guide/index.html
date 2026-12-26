@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self';  base-uri 'none'; form-action 'none'; object-src 'none'">
-<title>판매노트 사용법 | gallery MEOT</title>
+<title>아트페어 부스 판매 기록하는 법 — 판매노트 사용법 | gallery MEOT</title>
 <meta name="description" content="상품 등록부터 계좌 보여주기, 결제 기록, 행사 끝난 뒤 기록을 엑셀로 받기까지. 판매노트를 순서대로 따라 해 보십시오.">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="gallery MEOT">
-<meta property="og:title" content="판매노트 사용법 | gallery MEOT">
+<meta property="og:title" content="아트페어 부스 판매 기록하는 법 — 판매노트 사용법 | gallery MEOT">
 <meta property="og:description" content="아트페어·마켓 부스 판매를 폰 하나로 기록합니다.">
 <meta property="og:url" content="https://gallerymeot.com/salesnote/guide/">
 <meta property="og:image" content="https://gallerymeot.com/salesnote/og.png">
@@ -68,6 +68,10 @@ footer a{color:var(--muted)}
 @media (max-width:560px){.phones{grid-template-columns:1fr 1fr}}
 .top .lang{font-size:var(--meot-fs-aux);margin-left:auto;margin-right:16px}
 @media (max-width:560px){h1{margin-top:32px}}
+.next{margin:32px 0 0}.next h2{font-size:var(--meot-fs-body);margin:0 0 8px}
+.next div{display:flex;flex-wrap:wrap;gap:8px}
+.next a{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 14px;background:var(--panel);border:1px solid #8c8c88;border-radius:var(--meot-radius,8px);color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--meot-fs-body);line-height:1.4}
+.next a small{font-weight:400;font-size:var(--meot-fs-aux);color:var(--muted)}.next a:hover{border-color:var(--ink)}
 </style>
 <link rel="stylesheet" href="/meot.css">
 <link rel="canonical" href="https://gallerymeot.com/salesnote/guide/">
@@ -182,6 +186,14 @@ footer a{color:var(--muted)}
     <p>이제 부스에서 써 보십시오.</p>
     <a class="btn" href="../" target="_blank" rel="noopener">판매노트 열기</a>
   </div>
+
+  <nav class="next" aria-labelledby="nextH">
+    <h2 id="nextH">함께 쓰면 좋은 도구</h2>
+    <div>
+      <a href="/certificate/" target="_blank" rel="noopener">작품 보증서<small>작품과 함께 건넬 보증서를 만듭니다</small></a>
+      <a href="/artwork-pouch/" target="_blank" rel="noopener">작품 포장 파우치<small>포장재를 자를 크기가 나옵니다</small></a>
+    </div>
+  </nav>
 
   <footer>판매노트 · made by <a href="/">gallery MEOT</a> · 화면의 상품과 계좌는 예시입니다.</footer>
 </main>
