@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-WwP4bP2SHqnsGg0hjts9RofjIEN76tk4SilZI2eYuHI='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-dJP+uJyrDgzoTw+mXRSaIthIUl0A6qS93V2bXpgTAXE='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <title>gallery MEOT | 작가를 위한 도구</title>
 <meta name="description" content="작가를 위한 무료 도구. 전시 배치도 만들기, 부스 판매 기록, 캔버스 호수 사이즈표, 작품이 걸린 모습 보여 주기, 작품 포장 파우치 만들기, 작품 보증서 만들기. 누구나 쉽게, 무료.">
@@ -172,7 +172,7 @@ footer .legal a{font-size:var(--meot-fs-aux)}
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 const KEY='exhibit-sim-lang';
-const LANG=(()=>{try{const v=localStorage.getItem(KEY);if(v==='ko'||v==='en')return v;}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en';})();
+const LANG=(()=>{try{const v=localStorage.getItem(KEY)||(/[?&]lang=en\b/.test(location.search)?(localStorage.setItem(KEY,'en'),'en'):'');if(v==='ko'||v==='en')return v;}catch(e){}return 'ko';})();
 const EN=LANG==='en';
 document.documentElement.lang=LANG;
 if(EN){document.title='gallery MEOT | Tools for artists & exhibitions';document.querySelectorAll('a[href$="privacy/"],a[href$="terms/"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'en/'));document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-src]').forEach(n=>{n.src=n.dataset.enSrc;});document.querySelectorAll('[data-en-href]').forEach(n=>{n.setAttribute('href',n.dataset.enHref);});document.querySelectorAll('[data-en-alt]').forEach(n=>{n.alt=n.dataset.enAlt;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}

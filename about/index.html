@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-lnW738kRzkWAJaxxync5Du6dHCNlMJwqA7iKGjhtK24='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-Hkm5scmE0b1rmeqPNFVACQd2OiYMiCIo2QD+zkkymdY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>gallery MEOT 소개 | 작가를 위한 도구</title>
 <meta name="description" content="작품을 기록하고, 전시를 준비하고, 판매하고, 포장해 전달하는 일까지. gallery MEOT는 작가가 이 과정을 조금 더 수월하게 해낼 수 있도록 도구를 만듭니다.">
 <link rel="canonical" href="https://gallerymeot.com/about/">
@@ -104,7 +104,7 @@ const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.rand
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 /* 언어: 첫 화면에서 고른 값(exhibit-sim-lang)을 같이 씀 */
 const LK='exhibit-sim-lang';
-const EN=(()=>{try{const v=localStorage.getItem(LK);if(v==='ko'||v==='en')return v==='en';}catch(e){}return !/^ko/i.test(navigator.language||'');})();
+const EN=(()=>{try{const v=localStorage.getItem(LK)||(/[?&]lang=en\b/.test(location.search)?(localStorage.setItem(LK,'en'),'en'):'');if(v==='ko'||v==='en')return v==='en';}catch(e){}return false;})();
 document.documentElement.lang=EN?'en':'ko';
 if(EN){document.querySelectorAll('a[href$="privacy/"],a[href$="terms/"]').forEach(a=>a.setAttribute('href',a.getAttribute('href')+'en/'));document.title='About · gallery MEOT';document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});document.querySelectorAll('[data-en-aria]').forEach(n=>{n.setAttribute('aria-label',n.dataset.enAria);});}
 {const b=document.getElementById('langBtn');b.textContent=EN?'KO':'EN';b.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');b.lang=EN?'ko':'en';

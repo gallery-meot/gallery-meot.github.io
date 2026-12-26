@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-zcJMA44lsF7qjd/i28B6Z0tS9aX4bF73aIGNe1mHPjU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-+VZ9pXoQUqFyFXnetE14XJPKEXJmgBEtImOznIUJDHc='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; connect-src https://kokvgluncbendavrhomq.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <script src="/auth.js"></script>
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
@@ -98,7 +98,7 @@ const KEY='sb_publishable_g8DCdzbS5ox3SYZjvWB9vw_BKm8p2WG';
 const SKEY='meot_session',PKEY='meot_pending_consent',VKEY='meot_pkce',NLKEY='meot_nl',EKEY='meot_email_sent';
 const $=id=>document.getElementById(id);
 /* 언어: 첫 화면에서 고른 값(exhibit-sim-lang)을 같이 씀 */
-const LK='exhibit-sim-lang',EN=(()=>{try{const v=localStorage.getItem(LK);if(v==='ko'||v==='en')return v==='en';}catch(e){}return !/^ko/i.test(navigator.language||'');})(),T=(k,e)=>EN?e:k;
+const LK='exhibit-sim-lang',EN=(()=>{try{const v=localStorage.getItem(LK)||(/[?&]lang=en\b/.test(location.search)?(localStorage.setItem(LK,'en'),'en'):'');if(v==='ko'||v==='en')return v==='en';}catch(e){}return false;})(),T=(k,e)=>EN?e:k;
 if(EN){document.documentElement.lang='en';document.title='Log in / Sign up · gallery MEOT';
  document.querySelectorAll('[data-en]').forEach(n=>{n.textContent=n.dataset.en;});
  document.querySelectorAll('[data-en-html]').forEach(n=>{n.innerHTML=n.dataset.enHtml;});

@@ -45,6 +45,9 @@ def build():
     s = re.sub(r'<[a-z][^>]* data-en-(?:aria|tip|href|dl)="[^>]*>', tag, s)
     s = s.replace('id="langBtn" type="button">EN', 'id="langBtn" type="button">KO')
 
+    # 처음 온 사람도 이어서 영어로 보게
+    s = re.sub(r'href="/((?:exhibition-simulator/|inroom/|artwork-pouch/)?)"', r'href="/\1?lang=en"', s)
+
     # 표·그림·한 줄 목록
     s = re.sub(r'(<th scope="row">\d+)호', r'\1', s)
     s = re.sub(r'(<text [^>]*>\d+)호</text>', r'\1 ho</text>', s)

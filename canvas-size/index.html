@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3jTVmgQ75SDfCupiJnORL4KugUd1niIwwHCgqdG8pPw=' 'sha256-iTRnM6z2e/JjThkBSKzNosA7/Jh7KpSZm+6XluWZ/OY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3jTVmgQ75SDfCupiJnORL4KugUd1niIwwHCgqdG8pPw=' 'sha256-4eqL6nL/whlMOB6pjPFdGVUZhqJAH3HMH3NJM3ePxkE='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' https://gallerymeot.goatcounter.com;  base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>캔버스 호수 사이즈표 (0호~500호, cm) | gallery MEOT</title>
 <meta name="description" content="캔버스 호수별 사이즈를 cm로 정리했습니다. 10호는 세로 53 × 가로 45.5cm, 30호는 세로 90.9 × 가로 72.7cm. 0호부터 500호까지 F·P·M·S형을 한 표로 보고 이미지로 저장할 수 있습니다.">
 <link rel="canonical" href="https://gallerymeot.com/canvas-size/">
@@ -219,7 +219,7 @@ function pick(k,n,keep){SEL=[k,n];
   draw(k,A.slice(s,s+3),a);
   document.querySelectorAll('td button').forEach(b=>b.setAttribute('aria-pressed',b===a.b));
   $('#cmpNote').textContent=EN?`${k} ${NAME[k]} · ${HO(n)} · ${pair(a.t)} ${U()}`:`${k} ${NAME[k]} ${n}호 · ${pair(a.t)}${IN?' inch':'cm'}`;$('#back').hidden=false;$('#back').href='#h'+n;
-  const q='?ho='+k+n;$('#toSim').href='/exhibition-simulator/'+q;$('#toRoom').href='/inroom/'+q;$('#toPouch').href='/artwork-pouch/'+q;$('#to').hidden=false;
+  const q='?ho='+k+n+(EN?'&lang=en':'');$('#toSim').href='/exhibition-simulator/'+q;$('#toRoom').href='/inroom/'+q;$('#toPouch').href='/artwork-pouch/'+q;$('#to').hidden=false;
 }
 /* 단위: cm 기본, inch 전환. 고른 값은 이 기기에 기억 */
 const UK='canvas-size-unit';let IN=false;try{IN=localStorage.getItem(UK)==='in';}catch(e){}

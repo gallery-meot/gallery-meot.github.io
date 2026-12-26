@@ -59,6 +59,10 @@ for p in PAGES:
     bad = [m for m in re.findall(r'font(?:-size)?:\s*([^;}]*)', css) if re.search(r'\d(?:px|rem|em)\b', re.sub(r'var\([^)]*\)|clamp\(10\.5px[^)]*\)', '', m))]
     ok(not bad, f'글자 크기는 기준 이름표만: {rel}' + (f' ({bad[:3]})' if bad else ''))
     ok('var(--meot-w-' in css, f'본문 폭은 기준 이름표: {rel}')
+# 처음 언어는 늘 한국어: 브라우저 언어로 고르면 구글 로봇이 한국어 주소를 영어로 읽는다(12/26 확인)
+for p in PAGES + [os.path.join(ROOT, x, 'index.html') for x in ('inroom', 'salesnote', 'certificate')] + [os.path.join(SIM, 'index.html')]:
+    s = open(p, encoding='utf-8').read()
+    ok(not re.search(r"\^ko/i\.test\(navigator\.language", s), '처음 언어가 한국어: ' + os.path.relpath(p, os.path.dirname(ROOT)).replace('\\', '/'))
 import make_canvas_en
 ok(make_canvas_en.same(), '크기표 영어판이 한국어판과 맞음 (다르면 python _check/make_canvas_en.py)')
 print('정적 검사 끝')

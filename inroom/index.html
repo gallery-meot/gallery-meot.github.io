@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-6bYtgS6xcToO8XYYwLlzjI3B6clN/xZ8lbBr+rqkxQc='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-DJ3tkNLQ/yK/ZbrmC2P8Fu95d9FBP2otrjtC643tDvc=' 'sha256-LUWCR7fTtclaTYGTwzs72bvpFcEWhpl4nJRVCBHiRbw='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>인룸 InRoom — 작품이 걸린 모습 보여 주기 · gallery MEOT</title>
 <meta name="description" content="내 작품이 집 벽에 걸린 모습을 실제 크기로 만들어 이미지로 저장합니다. 컬렉터와 관람객에게 보여 주십시오. Show collectors how your art looks on a real wall.">
 <meta property="og:type" content="website">
@@ -242,7 +242,7 @@ go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.t
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const KEY='exhibit-sim-lang';
-const LANG=(()=>{try{const v=localStorage.getItem(KEY);if(v==='ko'||v==='en')return v;}catch(e){}return /^ko/i.test(navigator.language||'')?'ko':'en';})();
+const LANG=(()=>{try{const v=localStorage.getItem(KEY)||(/[?&]lang=en\b/.test(location.search)?(localStorage.setItem(KEY,'en'),'en'):'');if(v==='ko'||v==='en')return v;}catch(e){}return 'ko';})();
 const EN=LANG==='en';
 const TR=(ko,en)=>EN?en:ko;
 document.documentElement.lang=LANG;
