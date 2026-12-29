@@ -25,6 +25,7 @@ CHECKS = [  # (이름, 파일, 브라우저 필요)
     ('로그인', 'tests/login.py', True),
     ('글꼴', 'tests/fonts.py', True),
     ('작품 보증서', 'tests/certificate.py', True),
+    ('전시 캡션', 'tests/caption.py', True),
     ('좁은 폰 넘침', 'tests/narrow.py', True),
     ('접근성', 'tests/a11y.py', True),
 ]

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self'; media-src 'self';  base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>전시 작품 캡션 만드는 법 | gallery MEOT</title>
+<meta name="description" content="빈 캡션 채우기부터 배치 고르기, A4로 인쇄해 붙이기까지. 전시장에 붙이는 작품 캡션을 순서대로 따라 해 보십시오.">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="gallery MEOT">
+<meta property="og:title" content="전시 작품 캡션 만드는 법 | gallery MEOT">
+<meta property="og:description" content="작품 정보를 넣으면 A4에 모아 인쇄하는 작품 캡션이 됩니다.">
+<meta property="og:url" content="https://gallerymeot.com/caption/guide/">
+<meta property="og:image" content="https://gallerymeot.com/caption/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" integrity="sha384-V1aeodcjJTo8c7lEQKPTnsMG6Yk8y6O/1kzqU/BCXw78Yw1W8XYFJGgjYa3oInYZ" crossorigin="anonymous">
+<style>
+:root{--bg:#f4f4f0;--panel:#fff;--ink:#151515;--muted:#5d5d5a;--line:var(--meot-line,#e2e2dc);--teal:var(--meot-ink,#151515)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Pretendard,system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6;word-break:keep-all}
+.wrap{max-width:var(--meot-w-read);margin:0 auto;padding:20px var(--meot-side) 64px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:var(--meot-fs-aux)}
+.top a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.brand{font-weight:700;letter-spacing:-.02em}
+h1{font-size:var(--meot-fs-display);margin:48px 0 10px;letter-spacing:-.02em;line-height:1.3}
+.lead{font-size:var(--meot-fs-sub);color:var(--ink);margin:0 0 6px}
+.lead2{font-size:var(--meot-fs-body);color:var(--muted);margin:0 0 24px}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:var(--meot-radius,8px);font-size:var(--meot-fs-body)}
+.btn:hover{background:#000}
+.toc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin:32px 0 8px}
+.toc ol{margin:0;padding-left:20px}
+.toc li{font-size:var(--meot-fs-body);margin:2px 0}
+.toc a{color:var(--ink)}
+.layout{font-size:var(--meot-fs-aux);color:var(--muted);margin:14px 0 0}
+section.step{margin:48px 0 0;scroll-margin-top:16px}
+.num{display:inline-block;font-size:var(--meot-fs-aux);font-weight:700;color:var(--teal);margin-bottom:2px}
+h2{font-size:var(--meot-fs-title);margin:0 0 6px;letter-spacing:-.02em;line-height:1.4}
+.why{color:var(--muted);margin:0 0 14px;font-size:var(--meot-fs-body)}
+ol.do{margin:0 0 12px;padding-left:22px}
+ol.do li{font-size:var(--meot-fs-body);margin:6px 0}
+b{font-weight:700;background:#fff;border:1px solid var(--line);border-radius:6px;padding:0 5px;white-space:nowrap}
+.tip{background:#eaeae4;border-radius:10px;padding:10px 14px;font-size:var(--meot-fs-body);margin:10px 0 16px}
+.tip::before{content:"팁  ";font-weight:700;color:var(--teal)}
+figure{margin:14px 0 6px}
+figcaption{font-size:var(--meot-fs-aux);color:var(--muted);margin-top:5px}
+.faq{margin:48px 0 0}
+.faq h3{font-size:var(--meot-fs-body);margin:20px 0 4px}
+.faq p{margin:0;font-size:var(--meot-fs-body);color:#333}
+.end{text-align:center;margin:48px 0 0;padding:32px 20px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.end p{margin:0 0 14px;font-size:var(--meot-fs-body)}
+footer{margin-top:48px;font-size:var(--meot-fs-aux);color:var(--muted);text-align:center}
+footer a{color:var(--muted)}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0 18px;max-width:560px}
+.phones.one{grid-template-columns:1fr;max-width:280px}
+.phones img,.phones video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#fff}
+@media (max-width:560px){.phones{grid-template-columns:1fr 1fr}}
+.top .lang{font-size:var(--meot-fs-aux);margin-left:auto;margin-right:16px}.top a{white-space:nowrap}@media (max-width:420px){.top>a[href="../"]{display:none}.top .lang{margin-right:0}}
+@media (max-width:560px){h1{margin-top:32px}}
+.next{margin:32px 0 0}.next h2{font-size:var(--meot-fs-body);margin:0 0 8px}
+.next div{display:flex;flex-wrap:wrap;gap:8px}
+.next a{flex:1 1 220px;display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:8px 14px;background:var(--panel);border:1px solid #8c8c88;border-radius:var(--meot-radius,8px);color:var(--ink);text-decoration:none;font-weight:600;font-size:var(--meot-fs-body);line-height:1.4}
+.next a small{font-weight:400;font-size:var(--meot-fs-aux);color:var(--muted)}.next a:hover{border-color:var(--ink)}
+</style>
+<link rel="stylesheet" href="/meot.css">
+<link rel="canonical" href="https://gallerymeot.com/caption/guide/">
+<link rel="alternate" hreflang="ko" href="https://gallerymeot.com/caption/guide/">
+<link rel="alternate" hreflang="en" href="https://gallerymeot.com/caption/guide/en/">
+<link rel="alternate" hreflang="x-default" href="https://gallerymeot.com/caption/guide/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "전시 작품 캡션은 어떻게 만드나요?", "acceptedAnswer": {"@type": "Answer", "text": "빈 캡션의 칸을 눌러 작가명, 작품명, 재료·기법, 크기, 제작연도, 가격을 채웁니다. 다 채우면 인쇄될 모습이 보이고, A4 PDF나 이미지(JPG)로 받습니다."}}, {"@type": "Question", "name": "작품 캡션에는 무엇을 적나요?", "acceptedAnswer": {"@type": "Answer", "text": "보통 작가명, 작품명, 재료·기법, 크기, 제작연도를 적습니다. 가격은 전시에 따라 넣거나 뺍니다. 정해진 한 가지 순서는 없으니 전시장이 쓰는 방식이 있으면 거기에 맞추십시오."}}, {"@type": "Question", "name": "캡션 크기는 몇 cm가 좋나요?", "acceptedAnswer": {"@type": "Answer", "text": "기본은 가로 10 × 세로 6cm입니다. 정해진 규칙은 아니니 바꿔도 됩니다. 9 × 5cm, 11 × 6cm, 7.6 × 5cm를 고르거나 직접 넣을 수 있습니다."}}, {"@type": "Question", "name": "로그인하지 않아도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 로그인하지 않아도 바로 쓸 수 있습니다."}}, {"@type": "Question", "name": "작품 정보는 어디에 저장되나요?", "acceptedAnswer": {"@type": "Answer", "text": "이 기기의 인터넷 창(브라우저)에만 저장되고 gallery MEOT로 보내지 않습니다. 인터넷 기록을 지우면 함께 지워지니 캡션은 파일로 받아 두십시오."}}, {"@type": "Question", "name": "폰에서도 쓸 수 있나요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 폰과 컴퓨터에서 모두 쓸 수 있습니다. 폰에서 받은 PDF는 집이나 인쇄소에서 A4로 인쇄하면 됩니다."}}, {"@type": "Question", "name": "무료인가요?", "acceptedAnswer": {"@type": "Answer", "text": "네. 누구나 무료로 쓸 수 있습니다."}}]}</script>
+</head>
+<body>
+<main class="wrap">
+  <div class="top meot-head meot-head--doc"><a class="brand meot-brand" href="/" aria-label="gallery MEOT 첫 화면"><svg class="brand-mark" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><rect width="100" height="100" rx="18" fill="#151515"/><g fill="#F4F4F0" transform="translate(18 25.9) scale(.1744)"><polygon points="186,0 163,0 92.5,92 21.5,0 0,0 0,277 24,277 24,42 86,122.5 98,122.5 162,38.5 162,141 186,141"/><rect x="216" y="0" width="151" height="22"/><rect x="279" y="0" width="24" height="277"/><path fill-rule="evenodd" d="M54,170h92v107h-92z M75,191v65h50v-65z"/><polygon points="203.2,167.8 202.7,168.5 202.1,185.7 200.8,193.1 197.7,204.2 192.6,216.1 183.8,230.2 177.8,238.0 169.7,245.8 155.3,257.1 154.6,258.2 155.0,259.1 168.1,275.0 169.5,275.2 183.0,264.5 194.5,252.7 204.6,239.5 209.6,231.2 213.0,224.2 214.0,223.7 221.1,236.3 228.1,246.3 234.1,253.7 242.6,262.6 248.6,268.0 258.1,275.5 258.9,275.5 269.7,261.1 271.9,257.7 271.7,257.0 256.0,243.8 249.3,237.1 241.0,226.2 235.0,216.2 230.1,204.7 227.0,193.8 225.1,182.2 224.8,168.2 224.3,167.8"/></g></svg><span>전시 캡션 사용법</span></a><a class="lang" href="en/" lang="en" hreflang="en">English</a><a href="../" target="_blank" rel="noopener">전시 캡션 열기 →</a></div>
+
+  <h1>전시 캡션 사용법</h1>
+  <p class="lead">전시장에서 작품 옆에 붙이는 캡션을 만들어 A4로 인쇄합니다.</p>
+  <p class="lead2">빈 캡션의 칸을 차례로 누르면 됩니다. 누구나 쉽게, 무료.</p>
+  <a class="btn" href="../" target="_blank" rel="noopener">전시 캡션 열기</a>
+
+  <nav class="toc" aria-label="차례">
+    <ol>
+      <li><a href="#blank">빈 캡션 채우기</a></li>
+      <li><a href="#bring">내 작품 가져오기</a></li>
+      <li><a href="#layout">배치 고르기</a></li>
+      <li><a href="#check">확인하고 고치기</a></li>
+      <li><a href="#print">인쇄해서 붙이기</a></li>
+    </ol>
+  </nav>
+  <p class="layout">화면 아래 검정 버튼이 늘 다음에 할 일을 알려 줍니다. 그림은 폰 화면입니다. 컴퓨터에서도 순서는 같습니다.</p>
+
+  <section class="step" id="blank">
+    <span class="num">1단계</span>
+    <h2>빈 캡션 채우기</h2>
+    <p class="why">화면의 캡션이 그대로 인쇄됩니다. 칸을 누르면 바로 적을 수 있습니다.</p>
+    <ol class="do">
+      <li><b>작가명 입력</b> 칸이나 아래 검정 버튼을 누릅니다.</li>
+      <li>적고 <b>다음</b>을 누르면 다음 칸으로 넘어갑니다.</li>
+      <li>크기는 세로와 가로를 cm로 넣습니다. 조각은 <b>입체</b>, 영상이나 여러 점은 <b>직접 쓰기</b>를 고릅니다.</li>
+    </ol>
+    <div class="phones"><figure><img src="img/s1-blank.jpg" width="780" height="1560" loading="lazy" alt="빈 캡션과 화면 아래 작가명 입력 버튼"><figcaption>처음 열었을 때</figcaption></figure><figure><img src="img/s1-size.jpg" width="780" height="1560" loading="lazy" alt="크기 입력창에 세로 90, 가로 120을 넣은 화면"><figcaption>크기 · 세로와 가로</figcaption></figure></div>
+    <p class="tip">모르는 칸은 비워 두어도 됩니다. <b>비워 두고 완성</b>을 누르면 빈 칸은 인쇄되지 않습니다.</p>
+  </section>
+
+  <section class="step" id="bring">
+    <span class="num">2단계</span>
+    <h2>내 작품 가져오기</h2>
+    <p class="why">이 기기의 전시 시뮬레이터, 작품 보증서, 판매노트에 넣은 작품은 다시 적지 않아도 됩니다.</p>
+    <ol class="do">
+      <li>처음 화면에서는 <b>내 작품 가져오기</b>를 누릅니다. 캡션이 이미 있으면 <b>작품 넣기</b>를 먼저 누릅니다.</li>
+      <li>캡션을 만들 작품을 고릅니다.</li>
+      <li>아래 <b>넣기</b> 버튼을 누르면 캡션이 한꺼번에 만들어집니다.</li>
+    </ol>
+    <div class="phones"><figure><img src="img/s2-add.jpg" width="780" height="1560" loading="lazy" alt="작품 넣기 창의 내 작품 가져오기 버튼"><figcaption>작품 넣기</figcaption></figure><figure><img src="img/s2-pick.jpg" width="780" height="1560" loading="lazy" alt="전시 시뮬레이터의 작품 네 점을 고른 화면"><figcaption>작품 고르기</figcaption></figure></div>
+    <p class="tip">시뮬레이터나 판매노트에서 작품 정보를 고치면 캡션을 다시 열 때 따라 바뀝니다. 캡션에서 직접 고친 칸은 그대로 둡니다.</p>
+  </section>
+
+  <section class="step" id="layout">
+    <span class="num">3단계</span>
+    <h2>배치 고르기</h2>
+    <p class="why">배치 네 가지 중에서 고르면 모든 캡션에 같이 적용됩니다.</p>
+    <ol class="do">
+      <li><b>모양 바꾸기</b>를 누릅니다.</li>
+      <li><b>기본</b> <b>구분선</b> <b>미술관 순서</b> <b>개인전</b> 중에서 고릅니다.</li>
+      <li>넣을 것에서 가격, 에디션, 소장처, 작품 설명을 켜고 끕니다.</li>
+      <li>캡션 크기도 여기에서 바꿉니다.</li>
+    </ol>
+    <div class="phones"><figure><img src="img/s3-layout.jpg" width="780" height="1560" loading="lazy" alt="기본, 구분선, 미술관 순서, 개인전 네 가지 배치"><figcaption>배치 네 가지</figcaption></figure><figure><img src="img/s3-show.jpg" width="780" height="1560" loading="lazy" alt="작가명, 가격, 에디션 등 캡션에 넣을 것을 고르는 칸"><figcaption>넣을 것</figcaption></figure></div>
+    <p class="tip">제목이 길면 글자 크기는 그대로 두고 줄을 바꿉니다. 다 들어가지 않으면 화면에 알려 줍니다.</p>
+  </section>
+
+  <section class="step" id="check">
+    <span class="num">4단계</span>
+    <h2>확인하고 고치기</h2>
+    <p class="why">화면의 캡션이 인쇄될 모습입니다. 오타가 없는지 여기에서 봅니다.</p>
+    <ol class="do">
+      <li>고칠 캡션을 누르면 작품 정보가 열립니다.</li>
+      <li>한 점만 필요하면 그 캡션 아래 <b>이미지 받기</b>를 누릅니다.</li>
+      <li>여러 점을 골라 받으려면 작품명 앞 네모를 누릅니다.</li>
+    </ol>
+    <div class="phones"><figure><img src="img/s4-list.jpg" width="780" height="1560" loading="lazy" alt="완성된 캡션과 그 아래 이미지 받기 버튼"><figcaption>누르면 고치기</figcaption></figure><figure><img src="img/s4-edit.jpg" width="780" height="1560" loading="lazy" alt="작품명, 재료·기법, 크기를 고치는 화면"><figcaption>작품 정보</figcaption></figure></div>
+  </section>
+
+  <section class="step" id="print">
+    <span class="num">5단계</span>
+    <h2>인쇄해서 붙이기</h2>
+    <p class="why">여러 점을 A4에 모아 실제 크기로 인쇄합니다.</p>
+    <ol class="do">
+      <li>아래 <b>모두 받기</b> 버튼(한 점이면 <b>캡션 받기</b>)을 누르고 <b>인쇄용 (PDF)</b>를 고릅니다.</li>
+      <li>인쇄 창에서 배율을 실제 크기(100%)로 고릅니다.</li>
+      <li>종이에 있는 선이 10cm인지 자로 재어 봅니다.</li>
+      <li>폼보드에 붙인 뒤 선을 따라 자릅니다.</li>
+    </ol>
+    <div class="phones one"><figure><img src="img/s5-get.jpg" width="780" height="1560" loading="lazy" alt="A4 미리 보기와 인쇄용 PDF, 이미지 JPG 버튼"><figcaption>A4에 모아 받기</figcaption></figure></div>
+    <p class="tip">인쇄소나 디자인 프로그램에 넣을 때는 <b>이미지 (JPG)</b>가 편합니다. 작품마다 한 장씩 받습니다.</p>
+  </section>
+
+  <section class="faq" aria-labelledby="faq">
+    <h2 id="faq">자주 묻는 질문</h2>
+    <h3>전시 작품 캡션은 어떻게 만드나요?</h3>
+    <p>빈 캡션의 칸을 눌러 작가명, 작품명, 재료·기법, 크기, 제작연도, 가격을 채웁니다. 다 채우면 인쇄될 모습이 보이고, A4 PDF나 이미지(JPG)로 받습니다.</p>
+    <h3>작품 캡션에는 무엇을 적나요?</h3>
+    <p>보통 작가명, 작품명, 재료·기법, 크기, 제작연도를 적습니다. 가격은 전시에 따라 넣거나 뺍니다. 정해진 한 가지 순서는 없으니 전시장이 쓰는 방식이 있으면 거기에 맞추십시오.</p>
+    <h3>캡션 크기는 몇 cm가 좋나요?</h3>
+    <p>기본은 가로 10 × 세로 6cm입니다. 정해진 규칙은 아니니 바꿔도 됩니다. 9 × 5cm, 11 × 6cm, 7.6 × 5cm를 고르거나 직접 넣을 수 있습니다.</p>
+    <h3>로그인하지 않아도 쓸 수 있나요?</h3>
+    <p>네. 로그인하지 않아도 바로 쓸 수 있습니다.</p>
+    <h3>작품 정보는 어디에 저장되나요?</h3>
+    <p>이 기기의 인터넷 창(브라우저)에만 저장되고 gallery MEOT로 보내지 않습니다. 인터넷 기록을 지우면 함께 지워지니 캡션은 파일로 받아 두십시오.</p>
+    <h3>폰에서도 쓸 수 있나요?</h3>
+    <p>네. 폰과 컴퓨터에서 모두 쓸 수 있습니다. 폰에서 받은 PDF는 집이나 인쇄소에서 A4로 인쇄하면 됩니다.</p>
+    <h3>무료인가요?</h3>
+    <p>네. 누구나 무료로 쓸 수 있습니다.</p>
+  </section>
+
+  <div class="end">
+    <p>이제 첫 캡션을 만들어 보십시오.</p>
+    <a class="btn" href="../" target="_blank" rel="noopener">전시 캡션 열기</a>
+  </div>
+
+  <nav class="next" aria-labelledby="nextH">
+    <h2 id="nextH">함께 쓰면 좋은 도구</h2>
+    <div>
+      <a href="/exhibition-simulator/" target="_blank" rel="noopener">전시 시뮬레이터<small>작품을 벽에 걸어 보고 배치도로 인쇄합니다</small></a>
+      <a href="/certificate/" target="_blank" rel="noopener">작품 보증서<small>빈칸을 채우면 A4 보증서가 됩니다</small></a>
+    </div>
+  </nav>
+
+  <footer>전시 캡션 · made by <a href="/">gallery MEOT</a> · 화면의 작품과 작가 정보는 예시입니다.</footer>
+</main>
+</body>
+</html>

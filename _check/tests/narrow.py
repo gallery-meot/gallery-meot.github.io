@@ -5,7 +5,7 @@ from lib import ok, errs, B, done, launch
 from playwright.sync_api import sync_playwright
 
 PAGES = ['', 'exhibition-simulator/', 'exhibition-simulator/guide/', 'inroom/', 'inroom/guide/', 'salesnote/', 'salesnote/guide/',
-         'canvas-size/', 'canvas-size/en/', 'artwork-pouch/', 'certificate/', 'certificate/guide/', 'login/', 'my/', 'privacy/', 'terms/', '404.html']
+         'canvas-size/', 'canvas-size/en/', 'artwork-pouch/', 'certificate/', 'certificate/guide/', 'caption/', 'caption/guide/', 'caption/guide/en/', 'login/', 'my/', 'privacy/', 'terms/', '404.html']
 W = 'document.documentElement.scrollWidth'
 
 with sync_playwright() as p:

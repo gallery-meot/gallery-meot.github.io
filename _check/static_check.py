@@ -49,7 +49,7 @@ for root in (ROOT, SIM):
             if m:
                 ok(False, f'비밀 키 의심({label}): {rel} "{m.group(0)[:12]}…"')
 # 글자·폭 기준(meot.css v1.2): 도구 작업 화면을 뺀 쪽은 글자 크기와 본문 폭을 숫자로 적지 않는다
-PAGES = [os.path.join(ROOT, *x.split('/'), 'index.html') for x in ('', 'about', 'contact', 'login', 'my', 'privacy', 'privacy/en', 'terms', 'terms/en', 'canvas-size', 'canvas-size/en', 'artwork-pouch', 'certificate/guide', 'certificate/guide/en', 'inroom/guide', 'inroom/guide/en', 'salesnote/guide', 'salesnote/guide/en')]
+PAGES = [os.path.join(ROOT, *x.split('/'), 'index.html') for x in ('', 'about', 'contact', 'login', 'my', 'privacy', 'privacy/en', 'terms', 'terms/en', 'canvas-size', 'canvas-size/en', 'artwork-pouch', 'certificate/guide', 'certificate/guide/en', 'caption/guide', 'caption/guide/en', 'inroom/guide', 'inroom/guide/en', 'salesnote/guide', 'salesnote/guide/en')]
 PAGES += [os.path.join(ROOT, '404.html'), os.path.join(SIM, 'guide', 'index.html'), os.path.join(SIM, 'guide', 'en', 'index.html')]
 for p in PAGES:
     rel = os.path.relpath(p, os.path.dirname(ROOT)).replace('\\', '/')
@@ -60,7 +60,7 @@ for p in PAGES:
     ok(not bad, f'글자 크기는 기준 이름표만: {rel}' + (f' ({bad[:3]})' if bad else ''))
     ok('var(--meot-w-' in css, f'본문 폭은 기준 이름표: {rel}')
 # 처음 언어는 늘 한국어: 브라우저 언어로 고르면 구글 로봇이 한국어 주소를 영어로 읽는다(12/26 확인)
-for p in PAGES + [os.path.join(ROOT, x, 'index.html') for x in ('inroom', 'salesnote', 'certificate')] + [os.path.join(SIM, 'index.html')]:
+for p in PAGES + [os.path.join(ROOT, x, 'index.html') for x in ('inroom', 'salesnote', 'certificate', 'caption')] + [os.path.join(SIM, 'index.html')]:
     s = open(p, encoding='utf-8').read()
     ok(not re.search(r"\^ko/i\.test\(navigator\.language", s), '처음 언어가 한국어: ' + os.path.relpath(p, os.path.dirname(ROOT)).replace('\\', '/'))
 import make_canvas_en
