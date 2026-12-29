@@ -11,6 +11,13 @@ SEED = """async()=>{const d=await new Promise((r,j)=>{const q=indexedDB.open('ex
 FAKE = """window.__db=[{id:'w1',title:'예시 작품 3',year:'2025',medium:'캔버스에 유채',price:'600000',cur:'KRW',h:'50',w:'50'}];window.__sent=[];
 window.MEOT_WORKS={on:()=>true,uid:()=>'u1',list:async()=>window.__db.map(x=>({...x})),patch:async(id,f)=>{window.__sent.push([id,f]);Object.assign(window.__db.find(x=>x.id===id),f)}};"""
 
+def till(pg, js):   # wait_for_function은 사파리 엔진에서 CSP에 막힐 때가 있어 직접 기다린다
+    for _ in range(50):
+        if pg.evaluate(js): return
+        pg.wait_for_timeout(100)
+    raise Exception('기다리다 끝남: ' + js)
+
+
 with sync_playwright() as p:
     b = launch(p)
     for name, kw in (('phone', PHONE), ('pc', PC)):
@@ -45,14 +52,14 @@ with sync_playwright() as p:
         pg.goto(U + '?from=sim'); pg.wait_for_selector('#pickBox [data-p]')
         ok('from' not in pg.url and pg.locator('#pickBox [data-p]').count() == 4 and pg.locator('#pickBox [data-p]:checked').count() == 2, name + ' 세 도구의 작품 4점, 시뮬레이터 2점은 골라 둠'); shot('pick')
         for i in (2, 3): pg.check(f'#pickBox [data-p="{i}"]')
-        pg.click('#pickOk'); pg.wait_for_function('S.works.length===5'); shot('list')
+        pg.click('#pickOk'); till(pg, 'S.works.length===5'); shot('list')
         ok('90 × 120 cm, 2026, 1,200,000원' in cap(1), name + ' 시뮬레이터 ' + cap(1))
         ok('cm' not in cap(2) and '가격 문의' in cap(2), name + ' 크기 확인 전 작품은 크기를 비움 ' + cap(2))
         ok('ed. 1/7' in cap(3) and '800,000원' in cap(4), name + ' 보증서·판매노트 ' + cap(3))
         # 시뮬레이터에서 고치면 따라오고, 여기서 고친 칸은 그대로
         pg.evaluate("S.works[1].t='내가 고친 제목';saveNow()")
         pg.goto(B + 'exhibition-simulator/'); pg.wait_for_timeout(800); pg.evaluate(SEED.replace("title:'예시 작품 1',year:'2026'", "title:'바뀐 제목',year:'2024'"))
-        pg.goto(U); pg.wait_for_function("S.works[1].y==='2024'"); ok(pg.evaluate('S.works[1].t') == '내가 고친 제목', name + ' 바뀐 칸만 따라오고 고친 칸은 지킴')
+        pg.goto(U); till(pg, "S.works[1].y==='2024'"); ok(pg.evaluate('S.works[1].t') == '내가 고친 제목', name + ' 바뀐 칸만 따라오고 고친 칸은 지킴')
         pg.add_init_script("if(!localStorage.__x){localStorage.__x=1;localStorage.meot_caption_v1='{\"works\":[null,{\"t\":5,\"id\":\"<b>\"}],\"fmt\":{\"order\":[1]}}'}")
         pg.reload(); pg.wait_for_timeout(300); ok(pg.is_visible('#foot'), name + ' 저장값이 깨져도 열림')
         # 이름 없는 작품 둘은 둘 다 나오고 '무제'를 저절로 쓰지 않음
@@ -77,8 +84,8 @@ with sync_playwright() as p:
         c.close()
         # 작품함(아직 공개 전)을 흉내 내어 연동만 확인
         c = b.new_context(**kw); c.add_init_script(FAKE); pg = c.new_page(); pg.on('pageerror', lambda e: errs.append(str(e)))
-        pg.goto(U); pg.wait_for_function('S.works.length===1'); ok('50 × 50 cm, 2025, 600,000원' in cap(), name + ' 작품함 작품은 캡션이 바로 보임')
-        pg.click('.cp'); pg.fill('#i-y', '2026'); pg.click('#editLayer .xbtn'); pg.wait_for_function('__sent.length>0')
+        pg.goto(U); till(pg, 'S.works.length===1'); ok('50 × 50 cm, 2025, 600,000원' in cap(), name + ' 작품함 작품은 캡션이 바로 보임')
+        pg.click('.cp'); pg.fill('#i-y', '2026'); pg.click('#editLayer .xbtn'); till(pg, '__sent.length>0')
         ok(pg.evaluate('JSON.stringify(__sent)') == '[["w1",{"year":"2026"}]]', name + ' 고친 칸만 작품함으로 보냄')
         pg.click('.cp'); pg.click('#delBtn'); pg.wait_for_timeout(600); pg.reload(); pg.wait_for_timeout(700); ok(pg.evaluate('S.works.length') == 0, name + ' 뺀 작품은 다시 들어오지 않음')
         c.close()
