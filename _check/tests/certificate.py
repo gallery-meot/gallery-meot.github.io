@@ -19,6 +19,7 @@ with sync_playwright() as p:
         pg.keyboard.type('여름의 편지'); nx()
         pg.locator('#yearChips button').first.click(); nx()
         pg.locator('#medChips button').first.click(); nx()
+        x=pg.evaluate("[document.querySelector('#sizeMode').getBoundingClientRect().right,document.querySelector('#editLayer .xbtn').getBoundingClientRect().left]"); ok(x[0]+4<=x[1], name+f' 호수와 닫기 버튼이 안 겹침 {x}')
         pg.fill('#i-h','90'); nx(); ok('가로' in pg.inner_text('#m-size'), name+' half size warns')
         pg.fill('#i-w','120'); nx()
         pg.fill('#i-artist','멋쟁이'); nx()
