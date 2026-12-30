@@ -46,8 +46,12 @@ with sync_playwright() as p:
     ok(r == ['50x62', '1500000', '1000000', '1000000'], f'크기는 한 쌍으로, 가격은 못 읽으면 그대로 {r}')
     g.evaluate("clearTimeout(saveT);saveT=0"); c.close()
     # 예시
-    c, g = new(); g.click('#demoBtn')
-    for _ in range(5): g.click('#grid .cp >> nth=0'); g.click('#delBtn')
+    c, g = new(); g.click('#demoBtn'); g.wait_for_timeout(300)
+    LY = "[...document.querySelectorAll('#grid .chk span')].map(x=>x.textContent).join()"
+    ok(g.evaluate(LY) == '기본,구분선,왼쪽 정렬,개인전' and '멋쟁이' not in g.get_attribute('#grid li:nth-child(4) canvas', 'aria-label') and g.evaluate('S.fmt.align+S.fmt.line') == 'splitfalse', '예시는 배치 네 가지를 하나씩')
+    g.click('#fmtBtn'); g.wait_for_timeout(200); g.click('#fmtLayer .xbtn'); ok(g.evaluate(LY).startswith('기본,구분선'), '모양 바꾸기를 열었다 닫아도 그대로')
+    g.click('#fmtBtn'); g.click('[data-pre=base]'); g.click('#fmtLayer .xbtn'); ok(g.evaluate(LY) == '예시 작품 1,예시 작품 2,예시 작품 3,예시 작품 4' and '멋쟁이' in g.get_attribute('#grid li:nth-child(4) canvas', 'aria-label'), '배치를 고르면 모두 그 모양')
+    for _ in range(4): g.click('#grid .cp >> nth=0'); g.click('#delBtn')
     ok(g.evaluate('S.demo') is False and g.locator('#toast.on').count() == 0, '예시를 다 빼면 예시가 끝남'); c.close()
     # 되돌리기
     c, g = new([{'t': '가'}, {'t': '나'}]); g.click('.cp >> nth=0'); g.click('#delBtn'); g.evaluate("S.works.push({...blank(),t:'다'});main()"); g.click('#toast button'); ok(g.evaluate("S.works.map(o=>o.t).join()") == '가,나,다', '되돌려도 그사이 넣은 작품이 남음')

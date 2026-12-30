@@ -67,7 +67,7 @@ with sync_playwright() as p:
         pg.goto(U); pg.wait_for_timeout(400); r = pg.evaluate("sources().then(g=>g.find(x=>x[0]==='sim')[1].map(x=>x.t))"); ok(r == ['', ''], name + f' 이름 없는 작품 {r}')
         # 예시는 저장하지 않음
         pg.evaluate("localStorage.removeItem('meot_caption_v1');clearTimeout(saveT);saveT=0"); pg.reload(); pg.click('#demoBtn'); pg.wait_for_timeout(700); shot('demo')
-        ok(pg.locator('#grid canvas').count() == 5 and '예시 작품' not in (pg.evaluate('localStorage.meot_caption_v1') or ''), name + ' 예시는 저장 안 함')
+        ok(pg.locator('#grid canvas').count() == 4 and '예시 작품' not in (pg.evaluate('localStorage.meot_caption_v1') or ''), name + ' 예시는 저장 안 함')
         pg.click('#mainBtn'); shot('download')
         with pg.expect_download(timeout=60000) as d: pg.click('#dlPdf')
         ok(open(d.value.path(), 'rb').read(5) == b'%PDF-', name + ' PDF')
