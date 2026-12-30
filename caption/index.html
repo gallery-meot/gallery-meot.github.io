@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mtse4Xqh8/jUIeUu7u1JHoWnuP+9SR3KgFBec8TqjmQ='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-65X51uw8LIlxAAoiHuY7o0Qm8664vNSbf0WzrhldU24='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 작품 캡션 만들기 | gallery MEOT</title>
 <meta name="description" content="작품 정보를 넣으면 전시장 벽에 붙이는 작품 캡션(이름표)이 됩니다. 여러 점을 A4에 모아 실제 크기 PDF로 인쇄하거나 이미지로 받습니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -682,7 +682,7 @@ const canF=(n,type)=>{try{return matchMedia('(pointer:coarse)').matches&&!!navig
 let shareF=null,shareN=0,shareImg=!SHPDF;
 async function shareFiles(){if(!shareImg)return[new File([await makePdf()],T('전시캡션.pdf','artwork-labels.pdf'),{type:'application/pdf'})];
   await fonts();const L=plan(),out=[];for(const [i,x] of pagesOf(chosen(),L).entries()){const c=pageCanvas(x,L,DPM);out.push(new File([await jpg300(c)],T(`전시캡션_${i+1}.jpg`,`artwork-labels_${i+1}.jpg`),{type:'image/jpeg'}));c.width=c.height=0}return out}
-async function prep(){$('#after').hidden=true;$('#pre').hidden=false;if(!SHARE)return;const b=$('#dlShare'),k=++shareN;b.hidden=false;b.disabled=true;b.textContent=shareImg?T('이미지로 공유하기','Share as image'):T('공유하기','Share');shareF=null;
+async function prep(){jpgReset();$('#after').hidden=true;$('#pre').hidden=false;if(!SHARE)return;const b=$('#dlShare'),k=++shareN;b.hidden=false;b.disabled=true;b.textContent=shareImg?T('이미지로 공유하기','Share as image'):T('공유하기','Share');shareF=null;
   try{const f=await shareFiles();if(k===shareN){shareF=f;b.disabled=false}}catch(e){if(k===shareN)b.hidden=true}}
 /* 오류도 없이 공유 창이 안 뜨는 경우: 2.5초가 지나도 이 화면이 그대로 앞에 있으면 안 된 것으로 본다 */
 function noSheet(){return new Promise(r=>{let left=false;const f=()=>{left=true};addEventListener('blur',f,{once:true});document.addEventListener('visibilitychange',f,{once:true});setTimeout(()=>{removeEventListener('blur',f);document.removeEventListener('visibilitychange',f);if(!left&&document.hasFocus())r('none')},2500)})}
@@ -715,7 +715,15 @@ $('#dlShare').onclick=async()=>{if(!shareF)return;const b=$('#dlShare'),t0=Date.
   /* 취소도 AbortError지만, 창이 뜨지도 않고 곧바로 끝난 것은 실패로 본다 */
   catch(e){b.disabled=false;if(!e||e.name!=='AbortError'||Date.now()-t0<400)await shareFail()}};
 $('#dlPdf').onclick=async()=>{const b=$('#dlPdf'),t=b.textContent;b.disabled=true;b.textContent=T('만드는 중…','Preparing…');await new Promise(r=>setTimeout(r,30));try{save(await makePdf(),T('전시캡션.pdf','artwork-labels.pdf'));toast(T('PDF 저장됨','PDF downloaded'));after()}catch(e){toast(T('PDF를 만들지 못했습니다. 다시 눌러 주세요','Could not make the PDF. Please try again'))}finally{b.disabled=false;b.textContent=t}};
-$('#dlJpg').onclick=async()=>{const a=chosen(),b=$('#dlJpg'),t=b.textContent,z=String(a.length).length;b.disabled=true;
+/* 폰 브라우저는 한 번 누를 때 파일 하나만 받게 막는 일이 많다. 여러 장이면 한 번에 한 장씩, 누를 때마다 다음 장을 저장한다 */
+let jpgI=0;
+function jpgReset(){jpgI=0;$('#dlJpg').textContent=T('작품별 이미지 (JPG)','One image per label (JPG)')}
+async function jpgStep(){const a=chosen(),n=a.length,b=$('#dlJpg'),z=Math.max(2,String(n).length);b.disabled=true;
+  try{await saveJpg(a[jpgI],String(jpgI+1).padStart(z,'0'));jpgI++;
+    if(jpgI<n){b.textContent=T(`다음 이미지 저장 (${jpgI+1}/${n})`,`Save next image (${jpgI+1}/${n})`);toast(T(`${n}장 중 ${jpgI}장 저장됨 · 한 번 더 눌러 주세요`,`${jpgI} of ${n} downloaded. Tap again for the next`))}
+    else{jpgReset();toast(T(`이미지 ${n}장 저장됨`,`${n} images downloaded`))}}
+  catch(e){toast(T('이미지를 만들지 못했습니다. 다시 눌러 주세요','Could not make the image. Please try again'))}finally{b.disabled=false}}
+$('#dlJpg').onclick=async()=>{if(chosen().length>1&&matchMedia('(pointer:coarse)').matches)return jpgStep();const a=chosen(),b=$('#dlJpg'),t=b.textContent,z=String(a.length).length;b.disabled=true;
   try{for(let i=0;i<a.length;i++){if(a.length>1)b.textContent=`${i+1} / ${a.length}`;await saveJpg(a[i],a.length>1?String(i+1).padStart(Math.max(2,z),'0'):'');await new Promise(r=>setTimeout(r,250))}toast(T(`이미지 ${a.length}장 저장됨`,`${a.length} image${a.length>1?'s':''} downloaded`))}catch(e){toast(T('이미지를 만들지 못했습니다. 다시 눌러 주세요','Could not make the image. Please try again'))}finally{b.disabled=false;b.textContent=t}};
 /* 카톡·인스타 안 브라우저 */
 if(/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|; wv\)|Line\//i.test(navigator.userAgent))$('#inapp').hidden=false;

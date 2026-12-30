@@ -51,7 +51,8 @@ with sync_playwright() as p:
     ok(g.evaluate('S.demo') is False and g.locator('#toast.on').count() == 0, '예시를 다 빼면 예시가 끝남'); c.close()
     # 되돌리기
     c, g = new([{'t': '가'}, {'t': '나'}]); g.click('.cp >> nth=0'); g.click('#delBtn'); g.evaluate("S.works.push({...blank(),t:'다'});main()"); g.click('#toast button'); ok(g.evaluate("S.works.map(o=>o.t).join()") == '가,나,다', '되돌려도 그사이 넣은 작품이 남음')
-    g.click('#mainBtn'); n = []; g.on('download', lambda d: n.append(d)); g.click('#dlJpg'); g.click('#dlJpg', force=True); g.wait_for_timeout(2500); ok(len(n) == 3 and n[0].suggested_filename == '캡션_01_가.jpg', f'이미지는 한 번씩, 번호 붙임 {len(n)}')
+    g.click('#mainBtn'); n = []; g.on('download', lambda d: n.append(d)); [(g.click('#dlJpg:not([disabled])'), g.wait_for_timeout(700)) for _ in range(3)]; ok([d.suggested_filename[:5] for d in n] == ['캡션_01', '캡션_02', '캡션_03'], f'폰: 세 번 누르면 세 장, 번호 붙임 {len(n)}')
+    pc = b.new_context(viewport={'width': 1280, 'height': 800}, accept_downloads=True); q = pc.new_page(); q.on('pageerror', lambda e: errs.append(str(e))); q.goto(U); q.wait_for_timeout(300); q.evaluate(SEED, [{'t': '가'}, {'t': '나'}, {'t': '다'}]); q.click('#mainBtn'); m = []; q.on('download', lambda d: m.append(d.suggested_filename)); q.click('#dlJpg'); q.click('#dlJpg', force=True); q.wait_for_timeout(2500); ok(m == ['캡션_01_가.jpg', '캡션_02_나.jpg', '캡션_03_다.jpg'], f'PC: 한 번에 모두, 두 번 눌러도 한 벌 {len(m)}'); pc.close()
     ok(list(open(n[0].path(), 'rb').read()[13:18]) == [1, 1, 44, 1, 44], '이미지에 300dpi'); r = g.evaluate("(()=>{const t=document.querySelector('#toast').getBoundingClientRect();return [...document.querySelectorAll('#dlLayer .sh-btns button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().top>t.bottom)})()"); ok(r, '알림이 받기 버튼을 안 가림'); c.close()
     # 한 점 더 · 순서 · 인쇄 방법 · 공유하기
     c = b.new_context(**PHONE, accept_downloads=True); c.add_init_script("navigator.canShare=()=>true;navigator.share=async d=>{window.__f=d.files[0]}")
@@ -62,6 +63,12 @@ with sync_playwright() as p:
     g.click('#nextOne'); ok(g.evaluate("S.works.length+S.works[2].m+document.activeElement.id") == '3유화i-t', '빈 캡션 자리를 누르면 바로 이어서 적음'); g.click('#editLayer .xbtn'); ok(g.locator('#grid .cp').count() == 2 and g.inner_text('#subBtn') == '작품 추가', '적지 않고 닫으면 그대로')
     g.click('#ordBtn'); g.click('[data-sq="0,1"]'); g.click('#seqLayer .two button'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(g.evaluate(SAVED) == ['나', '가'] and '나' in g.inner_text('#grid li >> nth=0'), '바꾼 순서가 남음')
     g.click('#mainBtn'); ok(g.inner_text('#dlShare') == '공유하기', '폰에 공유하기'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate("__f.name+(__f.size>1000)") == '전시캡션.pdftrue' and g.is_visible('#after'), '공유하면 PDF가 가고 인쇄 방법이 나옴'); c.close()
+    # 폰: 이미지는 한 번 누를 때 한 장씩
+    c = b.new_context(**PHONE, accept_downloads=True); g = c.new_page(); g.set_default_timeout(8000); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(U); g.wait_for_timeout(300); g.evaluate(SEED, [{'t': '가'}, {'t': '나'}]); g.click('#mainBtn'); n = []; g.on('download', lambda d: n.append(d.suggested_filename))
+    g.click('#dlJpg'); g.wait_for_selector('#dlJpg:has-text("(2/2)"):not([disabled])'); g.wait_for_timeout(600); ok(len(n) == 1 and '2장 중 1장' in g.inner_text('#toast'), f'폰: 한 번에 한 장 {n}')
+    g.screenshot(path=os.path.join(os.environ.get('CHECK_OUT', '.'), 'jpgstep.png'))
+    g.click('#dlJpg'); g.wait_for_selector('#dlJpg:has-text("작품별 이미지")'); g.wait_for_timeout(600); ok(n == ['캡션_01_가.jpg', '캡션_02_나.jpg'], f'폰: 다시 누르면 다음 장 {n}')
+    g.click('#dlJpg'); g.wait_for_selector('#dlJpg:has-text("(2/2)"):not([disabled])'); g.click('#dlLayer .xbtn'); g.click('#mainBtn'); ok('작품별 이미지' in g.inner_text('#dlJpg'), '폰: 닫았다 열면 처음부터'); c.close()
     # 공유가 안 되는 폰: PDF → 이미지 → PDF 저장
     BAD = {'오류': "d=>Promise.reject(new DOMException('x','NotAllowedError'))", '바로 끝남': "d=>Promise.reject(new DOMException('x','AbortError'))", '아무 일 없음': 'd=>new Promise(()=>{})'}
     for why, js in BAD.items():
