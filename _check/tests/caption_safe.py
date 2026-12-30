@@ -58,6 +58,7 @@ with sync_playwright() as p:
     g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(U); g.wait_for_timeout(400); g.evaluate(SEED, [{'t': '가', 'm': '유화', 'y': '2024'}])
     g.click('.cp'); g.click('#moreOne'); ok(g.evaluate("S.works[1].m+S.works[1].y+document.activeElement.id") == '유화2024i-t', '한 점 더: 재료·연도를 이어받음')
     g.click('#moreOne'); ok(g.evaluate('S.works.length') == 2, '작품명이 비면 늘어나지 않음'); g.fill('#i-t', '나'); g.click('#moreOne'); g.click('#editLayer .xbtn'); g.wait_for_timeout(500); ok(g.evaluate(SAVED) == ['가', '나'], '적지 않고 닫으면 남지 않음')
+    g.click('#nextOne'); ok(g.evaluate("S.works.length+S.works[2].m+document.activeElement.id") == '3유화i-t', '빈 캡션 자리를 누르면 바로 이어서 적음'); g.click('#editLayer .xbtn'); ok(g.locator('#grid .cp').count() == 2 and g.inner_text('#subBtn') == '작품 추가', '적지 않고 닫으면 그대로')
     g.click('#ordBtn'); g.click('[data-sq="0,1"]'); g.click('#seqLayer .two button'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(g.evaluate(SAVED) == ['나', '가'] and '나' in g.inner_text('#grid li >> nth=0'), '바꾼 순서가 남음')
     g.click('#mainBtn'); ok(g.inner_text('#dlShare') == '공유하기', '폰에 공유하기'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate("__f.name+(__f.size>1000)") == '전시캡션.pdftrue' and g.is_visible('#after'), '공유하면 PDF가 가고 인쇄 방법이 나옴'); c.close()
     # 저장값이 깨졌을 때, 작가명 지우기, 영어 화면

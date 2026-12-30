@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-h0LyccXJzIwWiVUukNapzwWhJsc5UnEtce1faA2+jMY='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VyMrfdx/SkVJzWnib0Jl1BCVXp3SRcAbQIEbk840ab4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 작품 캡션 만들기 | gallery MEOT</title>
 <meta name="description" content="작품 정보를 넣으면 전시장 벽에 붙이는 작품 캡션(이름표)이 됩니다. 여러 점을 A4에 모아 실제 크기 PDF로 인쇄하거나 이미지로 받습니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -45,6 +45,8 @@ body.slotting{padding-bottom:90vh}
 @media (max-width:699px){.grid{grid-template-columns:minmax(0,1fr);gap:16px}}
 .cp{display:block;width:100%;padding:0;border:0;background:#fff;box-shadow:0 2px 14px rgba(0,0,0,.1);cursor:pointer}
 .cp+.hint{margin-top:10px}
+.add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;border:1.5px dashed #8a8a84;border-radius:6px;background:none;color:var(--ink);font-size:15px;font-weight:600;cursor:pointer}.add span{font-size:28px;font-weight:400;line-height:1}
+@media (hover:hover){.add:hover{background:var(--soft)}}
 .cp canvas,.pv canvas{display:block;width:100%;height:auto}
 @media (hover:hover){.cp:hover{box-shadow:0 0 0 2px var(--ink)}}
 .on .cp{box-shadow:0 0 0 2px var(--ink)}
@@ -189,7 +191,7 @@ textarea.meot-field{height:auto;padding-top:10px;padding-bottom:10px;line-height
     <div class="two"><button type="button" class="meot-btn" data-close data-en="Done">완료</button></div></div></div>
 <!-- 작품 넣기 -->
 <div class="layer" id="addLayer" hidden><div class="meot-scrim" data-close></div>
-  <div class="meot-sheet" role="dialog" aria-modal="true" aria-labelledby="addH" tabindex="-1"><div class="sh-h"><h2 id="addH" data-en="Add artwork">작품 넣기</h2><button type="button" class="xbtn" data-close data-en="Close">닫기</button></div>
+  <div class="meot-sheet" role="dialog" aria-modal="true" aria-labelledby="addH" tabindex="-1"><div class="sh-h"><h2 id="addH" data-en="Add artwork">작품 추가</h2><button type="button" class="xbtn" data-close data-en="Close">닫기</button></div>
     <div class="sh-btns"><button type="button" class="meot-btn" id="addNew" data-en="Type it in">직접 넣기</button><button type="button" class="meot-btn meot-btn--line" id="addSim" data-en="Bring in my artworks">내 작품 가져오기</button></div></div></div>
 <!-- 다른 도구에서 가져오기 -->
 <div class="layer" id="pickLayer" hidden><div class="meot-scrim" data-close></div>
@@ -508,13 +510,15 @@ function main(){
   $('#ordBtn').hidden=n<2||sel>0;$('#allBtn').hidden=n<2||S.demo;$('#allBtn').textContent=sel===n?T('모두 풀기','Deselect all'):T('모두 고르기','Select all');
   const miss=missing(),any=steps().some(k=>k!=='artist'&&VAL[k](S.draft)),part=!n&&filled(S.draft)&&miss.length;
   if(!n)slots();$('#first').hidden=n>0;$('.wrap').classList.toggle('new',n<2);$('#grid').hidden=!n;$('#demoBtn').hidden=any;
-  const sb=$('#subBtn');sb.hidden=!n&&!part;sb.textContent=S.demo?T('예시 지우기','Clear example'):sel?T(`${sel}점 빼기`,`Remove ${sel}`):n?T('작품 넣기','Add artwork'):T('비워 두고 완성','Finish with blanks');sb.classList.toggle('wide',!n||S.demo);
+  const sb=$('#subBtn');sb.hidden=!n&&!part;sb.textContent=S.demo?T('예시 지우기','Clear example'):sel?T(`${sel}점 빼기`,`Remove ${sel}`):n?T('작품 추가','Add artwork'):T('비워 두고 완성','Finish with blanks');sb.classList.toggle('wide',!n||S.demo);
   const G=$('#grid');G.innerHTML='';
   S.works.forEach((o,i)=>{const li=document.createElement('li'),nm=esc(o.t.trim()||NONAME);li.className=o.on?'on':'';
     li.innerHTML=`<button type="button" class="cp" aria-label="${T(nm+' 캡션 고치기','Edit label: '+nm)}"></button><div class="cf"><label class="chk"><input type="checkbox" class="meot-chk" aria-label="${T(nm+' 고르기','Select '+nm)}" ${o.on?'checked':''}><span>${nm}</span></label><button type="button" class="linkbtn one" aria-label="${T(nm+' 캡션 이미지 받기','Download label image: '+nm)}">${T('이미지 받기','Download image')}</button></div>`;
     const cv=capCanvas(o,Math.min(8,800/cs()[0])*(n>40?.6:1)),bad=[WARN(o),cv._r.over?OVER:''].filter(Boolean).join(' ')||(o.src&&!o.t.trim()?T('작품명이 비어 있습니다.','The title is empty.'):'');li.querySelector('.cp').append(cv);if(bad)li.querySelector('.cf').insertAdjacentHTML('beforebegin',`<p class="hint err">${bad}</p>`);li.querySelector('.cp').onclick=()=>openEdit(i);
     li.querySelector('input').onchange=e=>{o.on=e.target.checked;main();G.children[i].querySelector('input').focus()};
     li.querySelector('.linkbtn').onclick=async()=>{try{await saveJpg(o);toast(T('이미지 저장됨','Image downloaded'))}catch(e){toast(T('이미지를 만들지 못했습니다. 다시 눌러 주세요','Could not make the image. Please try again'))}};G.append(li)});
+  /* 다음 자리의 빈 캡션: 누르면 바로 이어서 적는다 */
+  if(n&&!S.demo){const li=document.createElement('li');li.innerHTML=`<button type="button" class="add" id="nextOne" style="aspect-ratio:${cs()[0]}/${cs()[1]}"><span aria-hidden="true">+</span>${T('캡션 추가','Add label')}</button>`;li.firstChild.onclick=()=>addAfter(S.works[S.works.length-1]);G.append(li)}
   $('#mainBtn').textContent=!n?(miss.length?T(`${ROWS[miss[0]]} 입력 · 남은 칸 ${miss.length}`,`${ROWS[miss[0]]} · ${miss.length} left`):T('완성 모습 보기','See finished label')):sel?T(`고른 ${chosen().length}점 받기`,`Get ${chosen().length} selected`):ok>1?T(`모두 받기 (${ok}점)`,`Get all (${ok})`):T('캡션 받기','Get label');
 }
 /* ── 처음 화면: 보증서처럼 빈 캡션의 칸을 눌러 채운다 ── */
@@ -613,12 +617,13 @@ function openEdit(i){
   $('#delBtn').onclick=()=>{o.on=false;drop([o])};
   $('#prevBtn').hidden=i===0;$('#prevBtn').onclick=()=>{if(!stop_())openEdit(i-1)};
   $('#nextBtn').textContent=i<n-1?T('다음 작품','Next artwork'):T('완료','Done');$('#nextBtn').onclick=()=>{if(!stop_())i<n-1?openEdit(i+1):close_()};
-  $('#moreOne').hidden=!!slot||i<0||i<n-1;$('#moreOne').onclick=()=>{if(stop_())return;if(!kept(o)||!filled(o)){$('#i-t').focus();return}
-    const w={...blank(),m:o.m,me:o.me,y:o.y,c:o.c==='ask'?lastCur:o.c,on:S.works.some(x=>x.on)};S.works.push(w);fresh=w.m||w.y?{o:w,j:J(w)}:null;openEdit(S.works.length-1);$('#i-t').focus({preventScroll:true})};
+  $('#moreOne').hidden=!!slot||i<0||i<n-1;$('#moreOne').onclick=()=>{if(stop_())return;if(!kept(o)||!filled(o)){$('#i-t').focus();return}addAfter(o)};
   if(fresh&&fresh.o===o)$('#editBody').insertAdjacentHTML('afterbegin',`<p class="hint">${T('재료와 제작연도는 앞 작품과 같게 넣었습니다.','Medium and year are copied from the previous artwork.')}</p>`);
   pvEdit();open_('editLayer');
 }
 /* 빼기: 작품함에서 온 것은 다시 저절로 들어오지 않게 적어 둔다 */
+/* 이어서 한 점 더: 재료·연도·돈 단위는 앞 작품 것을 물려받는다 */
+function addAfter(o){const w={...blank(),m:o.m,me:o.me,y:o.y,c:o.c==='ask'?lastCur:o.c,on:S.works.some(x=>x.on)};S.works.push(w);fresh=w.m||w.y?{o:w,j:J(w)}:null;openEdit(S.works.length-1);$('#i-t').focus({preventScroll:true})}
 function drop(L){const at=S.works.map((o,i)=>[i,o]).filter(x=>L.includes(x[1])),had=L.some(kept),demo=S.demo;S.works=S.works.filter(o=>!L.includes(o));L.forEach(o=>{if(o.src&&o.src.k==='works')S.hid.push(o.src.id)});close_();
   if(had&&S.demo===demo)toast(T(L.length>1?`캡션 ${L.length}점 뺌`:'캡션 뺌',L.length>1?`${L.length} labels removed`:'Label removed'),()=>{for(const [i,o] of at)if(!S.works.includes(o))S.works.splice(Math.min(i,S.works.length),0,o);S.hid=S.hid.filter(id=>!L.some(o=>o.src&&o.src.id===id));main()})}
 const addNew=()=>{S.works.push({...blank(),on:S.works.some(o=>o.on)});openEdit(S.works.length-1);$('#editBody input').focus()};
