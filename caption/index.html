@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qG+JlBpGWeBWwrsemo8ssclODBJRqoh+lKXsVmmanVk='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mtse4Xqh8/jUIeUu7u1JHoWnuP+9SR3KgFBec8TqjmQ='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 작품 캡션 만들기 | gallery MEOT</title>
 <meta name="description" content="작품 정보를 넣으면 전시장 벽에 붙이는 작품 캡션(이름표)이 됩니다. 여러 점을 A4에 모아 실제 크기 PDF로 인쇄하거나 이미지로 받습니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -482,7 +482,8 @@ const pagesOf=(a,L)=>Array.from({length:Math.ceil(a.length/L.per)},(_,i)=>a.slic
 /* ── 받기 ── */
 const DPM=300/25.4, blobOf=(c,q)=>new Promise((r,j)=>c.toBlob(b=>b?r(b):j(new Error('blob')),'image/jpeg',q));
 /* 이미지에 300dpi를 적어 둔다. 없으면 인쇄 프로그램이 크기를 짐작해 몇 배로 연다 */
-async function jpgOf(o){const a=new Uint8Array(await (await blobOf(capCanvas(o,DPM),.95)).arrayBuffer());if(String.fromCharCode(...a.slice(6,10))==='JFIF')a.set([1,1,44,1,44],13);return new Blob([a],{type:'image/jpeg'})}
+const jpgOf=o=>jpg300(capCanvas(o,DPM));
+async function jpg300(c){const a=new Uint8Array(await (await blobOf(c,.95)).arrayBuffer());if(String.fromCharCode(...a.slice(6,10))==='JFIF')a.set([1,1,44,1,44],13);return new Blob([a],{type:'image/jpeg'})}
 function save(b,name){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
 const fname=(o,n)=>`${T('캡션','label')}_${n?n+'_':''}${(o.t.trim()||NONAME).replace(/[\\/:*?"<>|]/g,'').slice(0,60)}.jpg`;
 async function saveJpg(o,n){await fonts();save(await jpgOf(o),fname(o,n))}
@@ -508,7 +509,7 @@ function main(){
   $('#alignSeg').innerHTML=ALIGNS.map(([k,t])=>`<button type="button" data-a="${k}" aria-pressed="${S.fmt.align===k}">${t}</button>`).join('');
   $$('#alignSeg button').forEach(b=>b.onclick=()=>{S.fmt.align=b.dataset.a;main();if(!$('#fmtLayer').hidden)fmt();$(`[data-a=${b.dataset.a}]`).focus()});
   $('#underT').textContent=S.demo?T('예시입니다. 고쳐도 남지 않습니다','Example only. Changes are not saved'):n?(sel?T(`${n}점 중 ${sel}점 고름`,`${sel} of ${n} selected`):T('캡션을 누르면 고칩니다','Tap a label to edit')):csT();
-  $('#ordBtn').hidden=n<2||sel>0;$('#allBtn').hidden=n<2||S.demo;$('#allBtn').textContent=sel===n?T('모두 풀기','Deselect all'):T('모두 고르기','Select all');
+  $('#ordBtn').hidden=n<2||sel>0;$('#allBtn').hidden=n<2||S.demo;$('#allBtn').textContent=sel===n?T('모두 해제','Deselect all'):T('모두 고르기','Select all');
   const miss=missing(),any=steps().some(k=>k!=='artist'&&VAL[k](S.draft)),part=!n&&filled(S.draft)&&miss.length;
   if(!n)slots();$('#first').hidden=n>0;$('.wrap').classList.toggle('new',n<2);$('#grid').hidden=!n;$('#demoBtn').hidden=any;
   const sb=$('#subBtn');sb.hidden=!n&&!part;sb.textContent=S.demo?T('예시 지우기','Clear example'):sel?T(`${sel}점 빼기`,`Remove ${sel}`):n?T('작품 추가','Add artwork'):T('비워 두고 완성','Finish with blanks');sb.classList.toggle('wide',!n||S.demo);
@@ -676,10 +677,17 @@ function dl(){const a=chosen(),L=plan(),pg=pagesOf(a,L);
   const ov=a.filter(o=>compose(o,...cs()).over).length;const hs=a.filter(sizeBad).length;$('#overT').textContent=[ov?T(`글이 길어 아래쪽이 잘리는 캡션이 ${ov}점 있습니다. 닫고 고쳐 주십시오.`,`Text is cut off on ${ov} label${ov>1?'s':''}. Close and fix.`):'',hs?T(`크기를 덜 적은 작품이 ${hs}점 있습니다.`,`Size is incomplete on ${hs} artwork${hs>1?'s':''}.`):''].filter(Boolean).join(' ');
   $('#rulerT').textContent=L.ruler?T('인쇄한 종이의 눈금선이 10cm인지 자로 재어 보십시오.','Check that the ruler line on the printed page measures 10 cm.'):T(`인쇄한 캡션의 가로가 ${L.w/10}cm인지 자로 재어 보십시오.`,`Check that a printed label is ${L.w/10} cm wide.`)}
 /* 공유하기는 누르는 순간 파일이 있어야 해서 받기 창을 열 때 미리 만든다 */
-const SHARE=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]});
-let shareF=null,shareN=0;
-async function prep(){$('#after').hidden=true;$('#pre').hidden=false;if(!SHARE)return;const b=$('#dlShare'),k=++shareN;b.hidden=false;b.disabled=true;shareF=null;
-  try{const f=new File([await makePdf()],T('전시캡션.pdf','artwork-labels.pdf'),{type:'application/pdf'});if(k===shareN){shareF=f;b.disabled=false}}catch(e){if(k===shareN)b.hidden=true}}
+const canF=(n,type)=>{try{return matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],n,{type})]})}catch(e){return false}},SHPDF=canF('x.pdf','application/pdf'),SHIMG=canF('x.jpg','image/jpeg'),SHARE=SHPDF||SHIMG;
+/* PDF 공유가 안 되는 브라우저(삼성 인터넷 신고 있음)에서는 A4 쪽 이미지로 바꿔 보낸다 */
+let shareF=null,shareN=0,shareImg=!SHPDF;
+async function shareFiles(){if(!shareImg)return[new File([await makePdf()],T('전시캡션.pdf','artwork-labels.pdf'),{type:'application/pdf'})];
+  await fonts();const L=plan(),out=[];for(const [i,x] of pagesOf(chosen(),L).entries()){const c=pageCanvas(x,L,DPM);out.push(new File([await jpg300(c)],T(`전시캡션_${i+1}.jpg`,`artwork-labels_${i+1}.jpg`),{type:'image/jpeg'}));c.width=c.height=0}return out}
+async function prep(){$('#after').hidden=true;$('#pre').hidden=false;if(!SHARE)return;const b=$('#dlShare'),k=++shareN;b.hidden=false;b.disabled=true;b.textContent=shareImg?T('이미지로 공유하기','Share as image'):T('공유하기','Share');shareF=null;
+  try{const f=await shareFiles();if(k===shareN){shareF=f;b.disabled=false}}catch(e){if(k===shareN)b.hidden=true}}
+/* 오류도 없이 공유 창이 안 뜨는 경우: 2.5초가 지나도 이 화면이 그대로 앞에 있으면 안 된 것으로 본다 */
+function noSheet(){return new Promise(r=>{let left=false;const f=()=>{left=true};addEventListener('blur',f,{once:true});document.addEventListener('visibilitychange',f,{once:true});setTimeout(()=>{removeEventListener('blur',f);document.removeEventListener('visibilitychange',f);if(!left&&document.hasFocus())r('none')},2500)})}
+async function shareFail(){if(!shareImg&&SHIMG&&pagesOf(chosen(),plan()).length<=10){shareImg=true;await prep();return toast(T('PDF가 공유되지 않아 이미지로 바꿈 · 한 번 더 눌러 주세요','PDF sharing is blocked here. Tap again to share as an image'))}
+  try{save(await makePdf(),T('전시캡션.pdf','artwork-labels.pdf'));toast(T('공유가 막혀 PDF로 저장됨 · 받은 파일에서 보내 주세요','Sharing is blocked here. PDF downloaded instead'));after()}catch(e){toast(T('보내지 못했습니다. PDF로 받아 주세요','Could not share. Please download the PDF'))}}
 function after(){const L=plan(),li=[T('받은 PDF를 열고 인쇄를 누릅니다.','Open the PDF and choose Print.'),T('크기는 <b>실제 크기(100%)</b>로 고릅니다. 용지에 맞춤으로 두면 작게 나옵니다.','Choose <b>Actual size (100%)</b>. Fit to page prints smaller.'),L.ruler?T('인쇄한 종이의 눈금선이 10cm인지 자로 재어 봅니다.','Check that the ruler line measures 10 cm.'):T(`인쇄한 캡션의 가로가 ${L.w/10}cm인지 자로 재어 봅니다.`,`Check that a label is ${L.w/10} cm wide.`),S.cut?T('폼보드에 붙인 뒤 점선을 따라 자릅니다.','Mount on foam board, then cut along the dotted lines.'):T('폼보드에 붙인 뒤 자릅니다.','Mount on foam board, then cut.')];
   $('#after').innerHTML=`<h3>${T('이렇게 인쇄합니다','How to print')}</h3><ol>${li.map(t=>`<li>${t}</li>`).join('')}</ol>${SHARE?`<p class="hint">${T('인쇄소나 컴퓨터로 보내려면 공유하기를 누르십시오.','To send it to a print shop or a computer, tap Share.')}</p>`:''}`;$('#after').hidden=false;$('#pre').hidden=true;$('#after').scrollIntoView({block:'nearest'})}
 /* 알림: 3초, 되돌리기가 있으면 6초 (디자인 기준) */
@@ -702,8 +710,10 @@ $('#subBtn').onclick=()=>{if(S.demo){endDemo();main();return}const L=S.works.fil
 $('#addNew').onclick=addNew;$('#addSim').onclick=$('#simBtn0').onclick=()=>openPick();
 $('#mainBtn').onclick=()=>{if(!S.works.length){const m=missing();return m.length?openSlot(m[0],true):commit()}if(!chosen().length)return openEdit(S.works.findIndex(o=>!filled(o)));dl();open_('dlLayer');prep()};
 $('#optCut').onchange=e=>{S.cut=e.target.checked;keep();dl();prep()};
-$('#dlShare').onclick=async()=>{if(!shareF)return;
-  try{await navigator.share({files:[shareF]});after()}catch(e){if(e&&e.name!=='AbortError')toast(T('보내지 못했습니다. PDF로 받아 주세요','Could not share. Please download the PDF'))}};
+$('#dlShare').onclick=async()=>{if(!shareF)return;const b=$('#dlShare'),t0=Date.now(),img=shareImg;b.disabled=true;
+  try{const x=await Promise.race([navigator.share({files:shareF}),noSheet()]);b.disabled=false;if(x==='none')await shareFail();else if(!img)after()}
+  /* 취소도 AbortError지만, 창이 뜨지도 않고 곧바로 끝난 것은 실패로 본다 */
+  catch(e){b.disabled=false;if(!e||e.name!=='AbortError'||Date.now()-t0<400)await shareFail()}};
 $('#dlPdf').onclick=async()=>{const b=$('#dlPdf'),t=b.textContent;b.disabled=true;b.textContent=T('만드는 중…','Preparing…');await new Promise(r=>setTimeout(r,30));try{save(await makePdf(),T('전시캡션.pdf','artwork-labels.pdf'));toast(T('PDF 저장됨','PDF downloaded'));after()}catch(e){toast(T('PDF를 만들지 못했습니다. 다시 눌러 주세요','Could not make the PDF. Please try again'))}finally{b.disabled=false;b.textContent=t}};
 $('#dlJpg').onclick=async()=>{const a=chosen(),b=$('#dlJpg'),t=b.textContent,z=String(a.length).length;b.disabled=true;
   try{for(let i=0;i<a.length;i++){if(a.length>1)b.textContent=`${i+1} / ${a.length}`;await saveJpg(a[i],a.length>1?String(i+1).padStart(Math.max(2,z),'0'):'');await new Promise(r=>setTimeout(r,250))}toast(T(`이미지 ${a.length}장 저장됨`,`${a.length} image${a.length>1?'s':''} downloaded`))}catch(e){toast(T('이미지를 만들지 못했습니다. 다시 눌러 주세요','Could not make the image. Please try again'))}finally{b.disabled=false;b.textContent=t}};

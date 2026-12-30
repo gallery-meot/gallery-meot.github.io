@@ -62,6 +62,18 @@ with sync_playwright() as p:
     g.click('#nextOne'); ok(g.evaluate("S.works.length+S.works[2].m+document.activeElement.id") == '3유화i-t', '빈 캡션 자리를 누르면 바로 이어서 적음'); g.click('#editLayer .xbtn'); ok(g.locator('#grid .cp').count() == 2 and g.inner_text('#subBtn') == '작품 추가', '적지 않고 닫으면 그대로')
     g.click('#ordBtn'); g.click('[data-sq="0,1"]'); g.click('#seqLayer .two button'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(g.evaluate(SAVED) == ['나', '가'] and '나' in g.inner_text('#grid li >> nth=0'), '바꾼 순서가 남음')
     g.click('#mainBtn'); ok(g.inner_text('#dlShare') == '공유하기', '폰에 공유하기'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate("__f.name+(__f.size>1000)") == '전시캡션.pdftrue' and g.is_visible('#after'), '공유하면 PDF가 가고 인쇄 방법이 나옴'); c.close()
+    # 공유가 안 되는 폰: PDF → 이미지 → PDF 저장
+    BAD = {'오류': "d=>Promise.reject(new DOMException('x','NotAllowedError'))", '바로 끝남': "d=>Promise.reject(new DOMException('x','AbortError'))", '아무 일 없음': 'd=>new Promise(()=>{})'}
+    for why, js in BAD.items():
+        c = b.new_context(**PHONE, accept_downloads=True); c.add_init_script("navigator.canShare=()=>true;window.__n=[];navigator.share=d=>{__n.push(d.files.map(f=>f.name).join());return d.files[0].type==='application/pdf'?(%s)(d):window.__all?Promise.reject(new DOMException('x','NotAllowedError')):Promise.resolve()}" % js)
+        g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(U); g.wait_for_timeout(300); g.evaluate(SEED, [{'t': '가'}]); g.click('#mainBtn'); g.click('#dlShare')
+        g.wait_for_selector('#dlShare:has-text("이미지로")'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate('__n') == ['전시캡션.pdf', '전시캡션_1.jpg'], f'PDF 공유가 안 되면({why}) 이미지로')
+        if why == '오류':
+            g.evaluate('__all=1')
+            with g.expect_download() as d: g.click('#dlShare:not([disabled])')
+            ok(d.value.suggested_filename == '전시캡션.pdf' and '저장됨' in g.inner_text('#toast'), '이미지도 안 되면 PDF로 저장')
+        c.close()
+    c = b.new_context(**PHONE); c.add_init_script("navigator.canShare=()=>true;navigator.share=d=>new Promise((a,b)=>setTimeout(()=>b(new DOMException('x','AbortError')),900))"); g = c.new_page(); g.goto(U); g.wait_for_timeout(300); g.evaluate(SEED, [{'t': '가'}]); g.click('#mainBtn'); g.click('#dlShare'); g.wait_for_timeout(1300); ok(g.inner_text('#dlShare') == '공유하기' and g.locator('#toast.on').count() == 0, '직접 취소하면 그대로'); c.close()
     # 저장값이 깨졌을 때, 작가명 지우기, 영어 화면
     c, g = new(); g.evaluate("localStorage.meot_caption_v1='{깨짐'"); g.reload(); g.wait_for_timeout(400); ok(g.evaluate("localStorage.meot_caption_v1_bad") == '{깨짐', '깨진 저장값을 따로 남김')
     g.evaluate("localStorage.meot_artist=JSON.stringify({n:'멋쟁이'});localStorage.removeItem('meot_caption_v1')"); g.reload(); g.click('[data-s=artist]'); g.fill('#i-artist', ''); g.click('#editLayer .xbtn'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(g.evaluate('S.artist') == '', '지운 작가명이 되살아나지 않음')
