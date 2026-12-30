@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-eK5A/UzckuJHp0xnEeoknreV9s+8O67MipYSP7V50gU='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-PzdeTwyozbi2ST/ZUJADisO61OZhZuXN/78TyZMiBXE='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 작품 캡션 만들기 | gallery MEOT</title>
 <meta name="description" content="작품 정보를 넣으면 전시장 벽에 붙이는 작품 캡션(이름표)이 됩니다. 여러 점을 A4에 모아 실제 크기 PDF로 인쇄하거나 이미지로 받습니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -121,6 +121,13 @@ textarea.meot-field{height:auto;padding-top:10px;padding-bottom:10px;line-height
 #toast.on{opacity:1;pointer-events:auto}
 /* 창이 열려 있으면 알림은 위에: 창 안의 버튼을 가리지 않게 */
 .layer #toast{bottom:auto;top:8px}
+#alignIn .seg3{max-width:none;margin:0}
+#moreOne{width:100%;margin-top:20px}#moreOne+.two{margin-top:10px}
+#seq b{width:28px;font-weight:600;color:var(--muted)}#seq span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.after{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}.after h3{font-size:15px;font-weight:700;margin-bottom:8px}.after ol{padding-left:20px;font-size:15px;line-height:1.55;display:flex;flex-direction:column;gap:6px}.after .hint{margin-top:10px}
+#fmtLayer .meot-sheet{display:flex;flex-direction:column;overflow:hidden}#fmtLayer .meot-sheet>*{flex:none}
+#fmtLayer #fmtStack{flex:0 1 auto;min-height:0;overflow-y:auto;margin:0 -20px;padding:0 20px 4px}#fmtPv canvas{max-width:230px}#fmtLayer .two{margin-top:12px}#preBox{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.pre{padding:6px 4px}.pre b{font-size:14px;line-height:1.3;letter-spacing:-.03em}
+.more{border-top:1px solid var(--line)}.more summary{display:flex;align-items:center;justify-content:space-between;min-height:48px;font-size:15px;font-weight:600;cursor:pointer;list-style:none}.more summary::-webkit-details-marker{display:none}.more summary::after{content:'';width:8px;height:8px;margin-right:6px;border:solid var(--ink);border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}.more[open] summary::after{transform:translateY(2px) rotate(-135deg)}.more .stack{padding:8px 0 4px}
 @media (prefers-reduced-motion:reduce){#toast{transition:none}}
 @media (max-width:359px){.meot-st{font-size:0;gap:0}}
 .layer{padding-bottom:var(--kb,0px)}.layer .meot-sheet{max-height:min(92vh,calc(100vh - 12px - var(--kb,0px)))}
@@ -143,8 +150,7 @@ textarea.meot-field{height:auto;padding-top:10px;padding-bottom:10px;line-height
 </div>
 <main class="wrap">
   <h1 class="meot-sr" data-en="Artwork label maker">전시 작품 캡션 만들기</h1>
-  <div class="meot-seg seg3" id="alignSeg" role="group" aria-label="글자 정렬" data-en-aria="Text alignment"></div>
-  <div class="under"><span id="underT" role="status"></span><button type="button" class="linkbtn" id="allBtn"></button><button type="button" class="linkbtn" id="fmtBtn" data-en="Layout">모양 바꾸기</button></div>
+  <div class="under"><span id="underT" role="status"></span><button type="button" class="linkbtn" id="allBtn"></button><button type="button" class="linkbtn" id="ordBtn" hidden data-en="Order">순서</button><button type="button" class="linkbtn" id="fmtBtn" data-en="Layout">모양 바꾸기</button></div>
   <ul class="grid" id="grid"></ul>
   <div class="first" id="first" hidden>
     <section id="paper" aria-label="캡션 채우기" data-en-aria="Fill in the label"></section>
@@ -157,21 +163,30 @@ textarea.meot-field{height:auto;padding-top:10px;padding-bottom:10px;line-height
 <!-- 작품 정보 -->
 <div class="layer" id="editLayer" hidden><div class="meot-scrim" data-close></div>
   <div class="meot-sheet" role="dialog" aria-modal="true" aria-labelledby="editH" tabindex="-1"><div class="sh-h"><h2 id="editH" data-en="Artwork details">작품 정보</h2><button type="button" class="xbtn" data-close data-en="Close">닫기</button></div>
-    <div class="pv" id="editPv"></div><div class="stack" id="editBody"></div>
+    <div class="pv" id="editPv"></div><div class="stack" id="editBody"></div><button type="button" class="meot-btn meot-btn--line" id="moreOne" hidden data-en="Add another artwork">한 점 더 넣기</button>
     <div class="two"><button type="button" class="meot-btn meot-btn--line" id="prevBtn" data-en="Back">이전</button><button type="button" class="meot-btn" id="nextBtn"></button></div></div></div>
 <!-- 모양 -->
 <div class="layer" id="fmtLayer" hidden><div class="meot-scrim" data-close></div>
   <div class="meot-sheet" role="dialog" aria-modal="true" aria-labelledby="fmtH" tabindex="-1"><div class="sh-h"><h2 id="fmtH" data-en="Layout">모양 바꾸기</h2><button type="button" class="xbtn" data-close data-en="Close">닫기</button></div>
     <div class="pv" id="fmtPv"></div>
-    <div class="stack">
+    <div class="stack" id="fmtStack">
       <div class="f" role="group" aria-labelledby="lb-pre"><span class="lb" id="lb-pre" data-en="Choose a layout">배치 고르기</span><div id="preBox"></div></div>
+      <div class="f"><label class="chk"><input type="checkbox" class="meot-chk" id="priceIn"><span data-en="Show price">가격 넣기</span></label></div>
+      <div class="f" role="group" aria-labelledby="lb-sz"><span class="lb" id="lb-sz" data-en="Label size (W × H)">캡션 크기</span><div class="chips" id="sizeChips"></div>
+        <div class="pair" id="customBox" hidden><span data-en="W">가로</span><input class="meot-field" id="cw" inputmode="decimal" value="12" aria-label="캡션 가로 cm" data-en-aria="Label width in cm"><span>×</span><span data-en="H">세로</span><input class="meot-field" id="ch" inputmode="decimal" value="7" aria-label="캡션 세로 cm" data-en-aria="Label height in cm"><span>cm</span></div><p class="hint err" id="m-custom" role="alert"></p></div>
+      <details class="more" id="more"><summary data-en="More options">더 바꾸기</summary><div class="stack">
+      <div class="f" id="alignIn"><span class="lb" data-en="Text alignment">글자 정렬</span><div class="meot-seg seg3" id="alignSeg" role="group" aria-label="글자 정렬" data-en-aria="Text alignment"></div></div>
       <div class="f" role="group" aria-labelledby="lb-on"><span class="lb" id="lb-on" data-en="Show">넣을 것</span><div id="onBox"></div></div>
       <div class="f" role="group" aria-labelledby="lb-yr"><span class="lb" id="lb-yr" data-en="Year position">제작연도 자리</span><div class="chips" id="yearChips"></div></div>
       <div class="f"><span class="lb" data-en="Order">순서 직접 바꾸기</span><ol class="ord" id="ord"></ol></div>
-      <div class="f" role="group" aria-labelledby="lb-sz"><span class="lb" id="lb-sz" data-en="Label size (W × H)">캡션 크기</span><div class="chips" id="sizeChips"></div>
-        <div class="pair" id="customBox" hidden><span data-en="W">가로</span><input class="meot-field" id="cw" inputmode="decimal" value="12" aria-label="캡션 가로 cm" data-en-aria="Label width in cm"><span>×</span><span data-en="H">세로</span><input class="meot-field" id="ch" inputmode="decimal" value="7" aria-label="캡션 세로 cm" data-en-aria="Label height in cm"><span>cm</span></div><p class="hint err" id="m-custom" role="alert"></p></div>
+      </div></details>
     </div>
     <div class="two"><button type="button" class="meot-btn meot-btn--line" id="resetBtn" style="flex-basis:140px;padding:0 8px" data-en="Reset">처음 모양으로</button><button type="button" class="meot-btn" data-close data-en="Done">완료</button></div></div></div>
+<!-- 작품 순서 -->
+<div class="layer" id="seqLayer" hidden><div class="meot-scrim" data-close></div>
+  <div class="meot-sheet" role="dialog" aria-modal="true" aria-labelledby="seqH" tabindex="-1"><div class="sh-h"><h2 id="seqH" data-en="Artwork order">작품 순서</h2><button type="button" class="xbtn" data-close data-en="Close">닫기</button></div>
+    <p class="hint" style="margin-bottom:12px" data-en="Labels print in this order.">이 순서대로 인쇄됩니다.</p><ol class="ord" id="seq"></ol>
+    <div class="two"><button type="button" class="meot-btn" data-close data-en="Done">완료</button></div></div></div>
 <!-- 작품 넣기 -->
 <div class="layer" id="addLayer" hidden><div class="meot-scrim" data-close></div>
   <div class="meot-sheet" role="dialog" aria-modal="true" aria-labelledby="addH" tabindex="-1"><div class="sh-h"><h2 id="addH" data-en="Add artwork">작품 넣기</h2><button type="button" class="xbtn" data-close data-en="Close">닫기</button></div>
@@ -185,9 +200,10 @@ textarea.meot-field{height:auto;padding-top:10px;padding-bottom:10px;line-height
   <div class="meot-sheet" role="dialog" aria-modal="true" aria-labelledby="dlH" tabindex="-1"><div class="sh-h"><h2 id="dlH" data-en="Get labels">캡션 받기</h2><button type="button" class="xbtn" data-close data-en="Close">닫기</button></div>
     <div class="pages" id="pages" tabindex="0" role="group" aria-label="인쇄 미리 보기" data-en-aria="Print preview"></div><p class="hint" id="dlSum" style="text-align:center"></p><p class="hint err" id="overT" style="text-align:center"></p>
     <label class="chk"><input type="checkbox" class="meot-chk" id="optCut" checked><span data-en="Add cut lines (PDF only)">자르는 선 넣기 (PDF만)</span></label>
-    <div class="sh-btns" style="margin-top:8px"><button type="button" class="meot-btn" id="dlPdf" data-en="For printing (PDF)">인쇄용 (PDF)</button><button type="button" class="meot-btn meot-btn--line" id="dlJpg" data-en="One image per label (JPG)">작품별 이미지 (JPG)</button></div>
-    <p class="hint" style="margin-top:14px"><b style="color:var(--ink)" data-en="When printing, choose “Actual size (100%)”, not “Fit to page”. The PDF is A4, so edges may be cut off on US Letter paper.">인쇄할 때 ‘용지에 맞춤’이 아니라 ‘실제 크기(100%)’를 골라 주십시오.</b> <span id="rulerT"></span></p>
-    <p class="hint" style="margin-top:6px" data-en="Mount on foam board first, then cut.">폼보드에 붙인 뒤 자르면 깔끔합니다.</p></div></div>
+    <div class="sh-btns" style="margin-top:8px"><button type="button" class="meot-btn" id="dlPdf" data-en="For printing (PDF)">인쇄용 (PDF)</button><button type="button" class="meot-btn meot-btn--line" id="dlJpg" data-en="One image per label (JPG)">작품별 이미지 (JPG)</button><button type="button" class="meot-btn meot-btn--line" id="dlShare" hidden data-en="Share">공유하기</button></div>
+    <div class="after" id="after" hidden></div>
+    <div id="pre"><p class="hint" style="margin-top:14px"><b style="color:var(--ink)" data-en="When printing, choose “Actual size (100%)”, not “Fit to page”. The PDF is A4, so edges may be cut off on US Letter paper.">인쇄할 때 ‘용지에 맞춤’이 아니라 ‘실제 크기(100%)’를 골라 주십시오.</b> <span id="rulerT"></span></p>
+    <p class="hint" style="margin-top:6px" data-en="Mount on foam board first, then cut.">폼보드에 붙인 뒤 자르면 깔끔합니다.</p></div></div></div>
 
 <div id="toast" class="meot-toast" role="status"></div>
 <script>
@@ -199,7 +215,7 @@ if(EN){document.documentElement.lang='en';document.title='Artwork label maker | 
 {const b=document.getElementById('langBtn');b.textContent=EN?'KO':'EN';b.lang=EN?'ko':'en';b.setAttribute('aria-label',EN?'KO, 한국어로 보기':'EN, View in English');b.onclick=()=>{try{localStorage.setItem(LK,EN?'ko':'en')}catch(e){}const u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');location.replace(u.href)}else location.reload()};}
 
 /* 방문 수 세기 (GoatCounter): 페이지 주소, 들어온 곳, 누른 버튼 이름만 보냅니다. 입력한 내용은 보내지 않습니다. */
-(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#dlPdf":"캡션: PDF 받기","#dlJpg":"캡션: JPG 받기",".one":"캡션: 한 점 이미지 받기","#pickOk":"캡션: 다른 도구에서 가져오기","#demoBtn":"캡션: 예시 보기","[data-pre]":"캡션: 배치 바꾸기"};
+(()=>{if(location.hostname!=='gallerymeot.com')return;const ev={"#dlPdf":"캡션: PDF 받기","#dlJpg":"캡션: JPG 받기","#dlShare":"캡션: 공유하기",".one":"캡션: 한 점 이미지 받기","#pickOk":"캡션: 다른 도구에서 가져오기","#demoBtn":"캡션: 예시 보기","[data-pre]":"캡션: 배치 바꾸기"};
 const go=(p,e)=>{const u=new URLSearchParams({p,e:e?'true':'false',rnd:Math.random().toString(36).slice(2)});if(e)u.set('t',p);else{const s=new URLSearchParams(location.search),q=['ref','utm_source','utm_campaign','source','src','campaign'].filter(k=>s.get(k)).map(k=>k+'='+encodeURIComponent(s.get(k))).join('&');u.set('t',document.title);u.set('r',document.referrer);u.set('s',[screen.width,screen.height,devicePixelRatio||1].join(','));if(q)u.set('q','?'+q);}if(navigator.webdriver)u.set('b','153');new Image().src='https://gallerymeot.goatcounter.com/count?'+u;};
 go(location.pathname);addEventListener('click',x=>{const t=x.target.closest&&x.target.closest('button,a,[role=button]');if(t)for(const k in ev)if(t.matches(k)){go(ev[k],1);break;}},true);})();
 'use strict';
@@ -214,7 +230,7 @@ const NODATE=T('연도 미상','Undated'), VARY=T('가변크기','Dimensions var
 const TAIL=['edition','owner','price'];
 const PRESETS=[['base',T('기본','Standard'),{align:'split',line:false,order:['artist','title','medium','size','year',...TAIL],year:'size',artist:true}],
   ['line',T('구분선','Divider'),{align:'left',line:true,order:['artist','title','medium','size','year',...TAIL],year:'size',artist:true}],
-  ['kr',T('미술관 순서','Museum order'),{align:'left',line:false,order:['artist','title','year','medium','size',...TAIL],year:'line',artist:true}],
+  ['kr',T('왼쪽 정렬','Left-aligned'),{align:'left',line:false,order:['artist','title','year','medium','size',...TAIL],year:'line',artist:true}],
   ['solo',T('개인전','Solo show'),{align:'split',line:false,order:['artist','title','medium','size','year',...TAIL],year:'size',artist:false}]];
 const first=()=>({...PRESETS[0][2],order:[...PRESETS[0][2].order],price:true,en:false,br:false,edition:false,owner:false,desc:false,size:'0'});
 let lastCur=EN?'usd':'krw', lastCustom=[120,70];
@@ -357,7 +373,9 @@ const hangul=o=>/[가-힣]/.test(S.artist+o.t+o.m);
 const titleT=o=>{const t=o.t.trim();return t&&S.fmt.br&&!/^[〈<《「『]/.test(t)?`〈${t}〉`:t};
 /* 영어 화면에서도 한국어 캡션의 가격은 한국어로 적는다 */
 const won=o=>{const ko=!EN||hangul(o);if(o.c==='ask')return ko?'가격 문의':'Price on request';if(!o.p)return '';return o.c==='usd'?'$'+fp(o.p):ko?fp(Math.round(o.p))+'원':'₩'+fp(Math.round(o.p))};
-const filled=o=>TXT.some(k=>o[k].trim())||o.c==='ask',kept=o=>filled(o)||!!o.src;
+/* '한 점 더 넣기'로 막 만든 작품: 재료·연도만 물려받은 채 닫으면 남기지 않는다 */
+let fresh=null;
+const filled=o=>TXT.some(k=>o[k].trim())||o.c==='ask',kept=o=>(filled(o)||!!o.src)&&!(fresh&&fresh.o===o&&J(o)===fresh.j);
 const customOk=()=>{const w=deci($('#cw').value),h=deci($('#ch').value);return isNum(w)&&isNum(h)&&+w>=4&&+w<=20&&+h>=3&&+h<=20};
 const cs=()=>S.fmt.size!=='c'?SIZES[+S.fmt.size]:lastCustom;
 const csT=()=>{const [w,h]=cs();return T(`가로 ${w/10} × 세로 ${h/10}cm`,`${w/10} × ${h/10} cm (W × H)`)};
@@ -485,9 +503,9 @@ const OVER=T('글이 길어 아래쪽이 잘립니다. 글을 줄이거나 모�
 function main(){
   const n=S.works.length,sel=S.works.filter(o=>o.on).length,ok=S.works.filter(filled).length;keep();
   $('#alignSeg').innerHTML=ALIGNS.map(([k,t])=>`<button type="button" data-a="${k}" aria-pressed="${S.fmt.align===k}">${t}</button>`).join('');
-  $$('#alignSeg button').forEach(b=>b.onclick=()=>{S.fmt.align=b.dataset.a;main();$(`[data-a=${b.dataset.a}]`).focus()});
+  $$('#alignSeg button').forEach(b=>b.onclick=()=>{S.fmt.align=b.dataset.a;main();if(!$('#fmtLayer').hidden)fmt();$(`[data-a=${b.dataset.a}]`).focus()});
   $('#underT').textContent=S.demo?T('예시입니다. 고쳐도 남지 않습니다','Example only. Changes are not saved'):n?(sel?T(`${n}점 중 ${sel}점 고름`,`${sel} of ${n} selected`):T('캡션을 누르면 고칩니다','Tap a label to edit')):csT();
-  $('#allBtn').hidden=n<2||S.demo;$('#allBtn').textContent=sel===n?T('모두 풀기','Deselect all'):T('모두 고르기','Select all');
+  $('#ordBtn').hidden=n<2||sel>0;$('#allBtn').hidden=n<2||S.demo;$('#allBtn').textContent=sel===n?T('모두 풀기','Deselect all'):T('모두 고르기','Select all');
   const miss=missing(),any=steps().some(k=>k!=='artist'&&VAL[k](S.draft)),part=!n&&filled(S.draft)&&miss.length;
   if(!n)slots();$('#first').hidden=n>0;$('.wrap').classList.toggle('new',n<2);$('#grid').hidden=!n;$('#demoBtn').hidden=any;
   const sb=$('#subBtn');sb.hidden=!n&&!part;sb.textContent=S.demo?T('예시 끝내기','Close example'):sel?T(`${sel}점 빼기`,`Remove ${sel}`):n?T('작품 넣기','Add artwork'):T('비워 두고 완성','Finish with blanks');sb.classList.toggle('wide',!n||S.demo);
@@ -540,7 +558,7 @@ addEventListener('popstate',()=>{const was=pushed;pushed=false;if($('.layer:not(
 function open_(id){back=back||document.activeElement;if(!pushed){pushed=true;try{history.pushState({sheet:1},'')}catch(e){}}$$('.layer').forEach(l=>l.hidden=l.id!==id);$('#'+id).append($('#toast'));document.body.classList.add('lock');const s=$('#'+id+' .meot-sheet');s.scrollTop=0;s.focus()}
 function close_(){
   const ed=!$('#editLayer').hidden&&!slot,at=S.cur,was=slot;if(!$('#fmtLayer').hidden)resetCustom();
-  $$('.layer').forEach(l=>l.hidden=true);document.body.append($('#toast'));document.body.classList.remove('lock');S.works=S.works.filter(kept);slot=null;document.body.classList.remove('slotting');$('#editPv').hidden=false;$('#editLayer').classList.remove('slot-on');$('#editBody').oninput=$('#editBody').onclick=null;
+  $$('.layer').forEach(l=>l.hidden=true);document.body.append($('#toast'));document.body.classList.remove('lock');S.works=S.works.filter(kept);fresh=null;slot=null;document.body.classList.remove('slotting');$('#editPv').hidden=false;$('#editLayer').classList.remove('slot-on');$('#editBody').oninput=$('#editBody').onclick=null;
   if(S.demo&&!S.works.length)endDemo();if(was&&!missing().length)commit();else main();
   if(priceBad){priceBad=false;toast(T('가격을 읽지 못해 비워 두었습니다','The price could not be read and was left empty'))}
   /* 목록을 새로 그려도 보던 캡션으로 돌아간다 */
@@ -595,6 +613,9 @@ function openEdit(i){
   $('#delBtn').onclick=()=>{o.on=false;drop([o])};
   $('#prevBtn').hidden=i===0;$('#prevBtn').onclick=()=>{if(!stop_())openEdit(i-1)};
   $('#nextBtn').textContent=i<n-1?T('다음 작품','Next artwork'):T('완료','Done');$('#nextBtn').onclick=()=>{if(!stop_())i<n-1?openEdit(i+1):close_()};
+  $('#moreOne').hidden=!!slot||i<0||i<n-1;$('#moreOne').onclick=()=>{if(stop_())return;if(!kept(o)||!filled(o)){$('#i-t').focus();return}
+    const w={...blank(),m:o.m,me:o.me,y:o.y,c:o.c==='ask'?lastCur:o.c,on:S.works.some(x=>x.on)};S.works.push(w);fresh=w.m||w.y?{o:w,j:J(w)}:null;openEdit(S.works.length-1);$('#i-t').focus({preventScroll:true})};
+  if(fresh&&fresh.o===o)$('#editBody').insertAdjacentHTML('afterbegin',`<p class="hint">${T('재료와 제작연도는 앞 작품과 같게 넣었습니다.','Medium and year are copied from the previous artwork.')}</p>`);
   pvEdit();open_('editLayer');
 }
 /* 빼기: 작품함에서 온 것은 다시 저절로 들어오지 않게 적어 둔다 */
@@ -618,7 +639,8 @@ async function openPick(only){
 const UP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>',DN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>';
 function fmt(){
   const f=S.fmt,ks=shown();keep();$('#fmtPv').replaceChildren(capCanvas(S.works.find(filled)||(filled(S.draft)?S.draft:DEMO()[0]),8));
-  $('#onBox').innerHTML=[['artist',ROWS.artist],['price',ROWS.price],...(EN&&!f.en?[]:[['en',T('영어도 함께 적기','English line too')]]),...(EN&&!f.br?[]:[['br',T('작품명을 〈 〉로 묶기','〈 〉 around titles')]]),['edition',ROWS.edition],['owner',ROWS.owner],['desc',ROWS.desc],['line',T('구분선','Divider line')]].map(([k,t])=>`<label class="chk"><input type="checkbox" class="meot-chk" data-on="${k}" ${f[k]?'checked':''}><span>${t}</span></label>`).join('');
+  $('#onBox').innerHTML=[['artist',ROWS.artist],...(EN&&!f.en?[]:[['en',T('영어도 함께 적기','English line too')]]),...(EN&&!f.br?[]:[['br',T('작품명을 〈 〉로 묶기','〈 〉 around titles')]]),['edition',ROWS.edition],['owner',ROWS.owner],['desc',ROWS.desc],['line',T('구분선','Divider line')]].map(([k,t])=>`<label class="chk"><input type="checkbox" class="meot-chk" data-on="${k}" ${f[k]?'checked':''}><span>${t}</span></label>`).join('');
+  $('#priceIn').checked=f.price;
   const eq=P=>['align','line','year','artist'].every(k=>f[k]===P[k])&&shown().join()===P.order.filter(k=>ks.includes(k)).join();
   $('#preBox').innerHTML=PRESETS.map(([k,t,P])=>`<button type="button" class="pre" data-pre="${k}" aria-pressed="${eq(P)}"><span class="pc"></span><b>${t}</b></button>`).join('');
   /* 견본은 늘 같은 예시 글과 10 × 6cm로 그린다 */
@@ -638,12 +660,22 @@ function fmt(){
 }
 const resetCustom=()=>{$('#cw').value=lastCustom[0]/10;$('#ch').value=lastCustom[1]/10};
 ['#cw','#ch'].forEach(s=>$(s).oninput=()=>{if(customOk())lastCustom=[+deci($('#cw').value)*10,+deci($('#ch').value)*10];fmt()});
+/* 작품 순서 */
+function seq_(){const W=S.works;$('#seq').innerHTML=W.map((o,i)=>{const nm=esc(o.t.trim()||NONAME);return`<li><b>${i+1}</b><span>${nm}</span><button type="button" data-sq="${i},-1" aria-label="${T(nm+' 위로','Move '+nm+' up')}" ${i?'':'disabled'}>${UP}</button><button type="button" data-sq="${i},1" aria-label="${T(nm+' 아래로','Move '+nm+' down')}" ${i<W.length-1?'':'disabled'}>${DN}</button></li>`}).join('');
+  $$('[data-sq]').forEach(b=>b.onclick=()=>{const [i,d]=b.dataset.sq.split(',').map(Number);[W[i],W[i+d]]=[W[i+d],W[i]];keep();seq_();const t=$(`[data-sq="${i+d},${d}"]`);(t.disabled?$(`[data-sq="${i+d},${-d}"]`):t).focus()})}
 /* 받기 창 */
 function dl(){const a=chosen(),L=plan(),pg=pagesOf(a,L);
   $('#pages').replaceChildren(...pg.map((x,i)=>{const c=pageCanvas(x,L,3);c.setAttribute('role','img');c.setAttribute('aria-label',T(`A4 ${i+1}쪽 미리 보기, 캡션 ${x.length}점`,`A4 page ${i+1} preview, ${x.length} labels`));return c}));
   $('#dlSum').textContent=T(`캡션 ${a.length}점 · A4 ${pg.length}장 · ${csT()}`,`${a.length} label${a.length>1?'s':''} · ${pg.length} A4 page${pg.length>1?'s':''} · ${csT()}`);
   const ov=a.filter(o=>compose(o,...cs()).over).length;const hs=a.filter(sizeBad).length;$('#overT').textContent=[ov?T(`글이 길어 아래쪽이 잘리는 캡션이 ${ov}점 있습니다. 닫고 고쳐 주십시오.`,`Text is cut off on ${ov} label${ov>1?'s':''}. Close and fix.`):'',hs?T(`크기를 덜 적은 작품이 ${hs}점 있습니다.`,`Size is incomplete on ${hs} artwork${hs>1?'s':''}.`):''].filter(Boolean).join(' ');
   $('#rulerT').textContent=L.ruler?T('인쇄한 종이의 눈금선이 10cm인지 자로 재어 보십시오.','Check that the ruler line on the printed page measures 10 cm.'):T(`인쇄한 캡션의 가로가 ${L.w/10}cm인지 자로 재어 보십시오.`,`Check that a printed label is ${L.w/10} cm wide.`)}
+/* 공유하기는 누르는 순간 파일이 있어야 해서 받기 창을 열 때 미리 만든다 */
+const SHARE=matchMedia('(pointer:coarse)').matches&&!!navigator.canShare&&navigator.canShare({files:[new File(['x'],'x.pdf',{type:'application/pdf'})]});
+let shareF=null,shareN=0;
+async function prep(){$('#after').hidden=true;$('#pre').hidden=false;if(!SHARE)return;const b=$('#dlShare'),k=++shareN;b.hidden=false;b.disabled=true;shareF=null;
+  try{const f=new File([await makePdf()],T('전시캡션.pdf','artwork-labels.pdf'),{type:'application/pdf'});if(k===shareN){shareF=f;b.disabled=false}}catch(e){if(k===shareN)b.hidden=true}}
+function after(){const L=plan(),li=[T('받은 PDF를 열고 인쇄를 누릅니다.','Open the PDF and choose Print.'),T('크기는 <b>실제 크기(100%)</b>로 고릅니다. 용지에 맞춤으로 두면 작게 나옵니다.','Choose <b>Actual size (100%)</b>. Fit to page prints smaller.'),L.ruler?T('인쇄한 종이의 눈금선이 10cm인지 자로 재어 봅니다.','Check that the ruler line measures 10 cm.'):T(`인쇄한 캡션의 가로가 ${L.w/10}cm인지 자로 재어 봅니다.`,`Check that a label is ${L.w/10} cm wide.`),S.cut?T('폼보드에 붙인 뒤 점선을 따라 자릅니다.','Mount on foam board, then cut along the dotted lines.'):T('폼보드에 붙인 뒤 자릅니다.','Mount on foam board, then cut.')];
+  $('#after').innerHTML=`<h3>${T('이렇게 인쇄합니다','How to print')}</h3><ol>${li.map(t=>`<li>${t}</li>`).join('')}</ol>${SHARE?`<p class="hint">${T('인쇄소나 컴퓨터로 보내려면 공유하기를 누르십시오.','To send it to a print shop or a computer, tap Share.')}</p>`:''}`;$('#after').hidden=false;$('#pre').hidden=true;$('#after').scrollIntoView({block:'nearest'})}
 /* 알림: 3초, 되돌리기가 있으면 6초 (디자인 기준) */
 const hush=()=>{clearTimeout(tt);$('#toast').classList.remove('on');$('#toast').textContent=''};
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.type='button';b.textContent=T('되돌리기','Undo');b.onclick=()=>{undo();hush()};t.append(' ',b)}t.classList.add('on');clearTimeout(tt);tt=setTimeout(hush,undo?6000:3000)}
@@ -656,13 +688,17 @@ let bak=null;
 function endDemo(){if(!S.demo)return;hush();S.demo=false;Object.assign(S,bak);bak=null}
 $('#demoBtn').onclick=()=>{if(saveT)saveNow();st('');bak={artist:S.artist,artistEn:S.artistEn,works:S.works,draft:S.draft};S.demo=true;S.artist=T('멋쟁이','Meotjaengi');S.artistEn='Meotjaengi';S.works=DEMO();main();fonts().then(main);scrollTo(0,0)};
 $('#allBtn').onclick=()=>{const v=!S.works.every(o=>o.on);S.works.forEach(o=>o.on=v);main()};
-$('#fmtBtn').onclick=()=>{fmt();open_('fmtLayer')};
+$('#ordBtn').onclick=()=>{seq_();open_('seqLayer')};
+$('#priceIn').onchange=e=>{S.fmt.price=e.target.checked;fmt()};
+$('#fmtBtn').onclick=()=>{fmt();$('#more').open=false;open_('fmtLayer');$('#fmtStack').scrollTop=0};
 $('#resetBtn').onclick=()=>{const old=S.fmt;S.fmt=first();fmt();toast(T('처음 모양으로 바꿈','Layout reset'),()=>{S.fmt=old;fmt();main()})};
 $('#subBtn').onclick=()=>{if(S.demo){endDemo();main();return}const L=S.works.filter(o=>o.on);if(L.length)return drop(L);S.works.length?open_('addLayer'):commit()};
 $('#addNew').onclick=addNew;$('#addSim').onclick=$('#simBtn0').onclick=()=>openPick();
-$('#mainBtn').onclick=()=>{if(!S.works.length){const m=missing();return m.length?openSlot(m[0],true):commit()}if(!chosen().length)return openEdit(S.works.findIndex(o=>!filled(o)));dl();open_('dlLayer')};
-$('#optCut').onchange=e=>{S.cut=e.target.checked;keep();dl()};
-$('#dlPdf').onclick=async()=>{const b=$('#dlPdf'),t=b.textContent;b.disabled=true;b.textContent=T('만드는 중…','Preparing…');await new Promise(r=>setTimeout(r,30));try{save(await makePdf(),T('전시캡션.pdf','artwork-labels.pdf'));toast(T('PDF 저장됨','PDF saved'))}catch(e){toast(T('PDF를 만들지 못했습니다. 다시 눌러 주십시오','Could not make the PDF. Please try again'))}finally{b.disabled=false;b.textContent=t}};
+$('#mainBtn').onclick=()=>{if(!S.works.length){const m=missing();return m.length?openSlot(m[0],true):commit()}if(!chosen().length)return openEdit(S.works.findIndex(o=>!filled(o)));dl();open_('dlLayer');prep()};
+$('#optCut').onchange=e=>{S.cut=e.target.checked;keep();dl();prep()};
+$('#dlShare').onclick=async()=>{if(!shareF)return;
+  try{await navigator.share({files:[shareF]});after()}catch(e){if(e&&e.name!=='AbortError')toast(T('보내지 못했습니다. PDF로 받아 주십시오','Could not share. Please save the PDF'))}};
+$('#dlPdf').onclick=async()=>{const b=$('#dlPdf'),t=b.textContent;b.disabled=true;b.textContent=T('만드는 중…','Preparing…');await new Promise(r=>setTimeout(r,30));try{save(await makePdf(),T('전시캡션.pdf','artwork-labels.pdf'));toast(T('PDF 저장됨','PDF saved'));after()}catch(e){toast(T('PDF를 만들지 못했습니다. 다시 눌러 주십시오','Could not make the PDF. Please try again'))}finally{b.disabled=false;b.textContent=t}};
 $('#dlJpg').onclick=async()=>{const a=chosen(),b=$('#dlJpg'),t=b.textContent,z=String(a.length).length;b.disabled=true;
   try{for(let i=0;i<a.length;i++){if(a.length>1)b.textContent=`${i+1} / ${a.length}`;await saveJpg(a[i],a.length>1?String(i+1).padStart(Math.max(2,z),'0'):'');await new Promise(r=>setTimeout(r,250))}toast(T(`이미지 ${a.length}장 저장됨`,`${a.length} image${a.length>1?'s':''} saved`))}catch(e){toast(T('이미지를 만들지 못했습니다. 다시 눌러 주십시오','Could not make the image. Please try again'))}finally{b.disabled=false;b.textContent=t}};
 /* 카톡·인스타 안 브라우저 */

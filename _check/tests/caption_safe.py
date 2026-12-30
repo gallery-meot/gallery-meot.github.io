@@ -52,7 +52,14 @@ with sync_playwright() as p:
     # 되돌리기
     c, g = new([{'t': '가'}, {'t': '나'}]); g.click('.cp >> nth=0'); g.click('#delBtn'); g.evaluate("S.works.push({...blank(),t:'다'});main()"); g.click('#toast button'); ok(g.evaluate("S.works.map(o=>o.t).join()") == '가,나,다', '되돌려도 그사이 넣은 작품이 남음')
     g.click('#mainBtn'); n = []; g.on('download', lambda d: n.append(d)); g.click('#dlJpg'); g.click('#dlJpg', force=True); g.wait_for_timeout(2500); ok(len(n) == 3 and n[0].suggested_filename == '캡션_01_가.jpg', f'이미지는 한 번씩, 번호 붙임 {len(n)}')
-    ok(list(open(n[0].path(), 'rb').read()[13:18]) == [1, 1, 44, 1, 44], '이미지에 300dpi'); r = g.evaluate("(()=>{const t=document.querySelector('#toast').getBoundingClientRect();return [...document.querySelectorAll('#dlLayer .sh-btns button')].every(b=>b.getBoundingClientRect().top>t.bottom)})()"); ok(r, '알림이 받기 버튼을 안 가림'); c.close()
+    ok(list(open(n[0].path(), 'rb').read()[13:18]) == [1, 1, 44, 1, 44], '이미지에 300dpi'); r = g.evaluate("(()=>{const t=document.querySelector('#toast').getBoundingClientRect();return [...document.querySelectorAll('#dlLayer .sh-btns button')].filter(b=>b.offsetParent).every(b=>b.getBoundingClientRect().top>t.bottom)})()"); ok(r, '알림이 받기 버튼을 안 가림'); c.close()
+    # 한 점 더 · 순서 · 인쇄 방법 · 공유하기
+    c = b.new_context(**PHONE, accept_downloads=True); c.add_init_script("navigator.canShare=()=>true;navigator.share=async d=>{window.__f=d.files[0]}")
+    g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(U); g.wait_for_timeout(400); g.evaluate(SEED, [{'t': '가', 'm': '유화', 'y': '2024'}])
+    g.click('.cp'); g.click('#moreOne'); ok(g.evaluate("S.works[1].m+S.works[1].y+document.activeElement.id") == '유화2024i-t', '한 점 더: 재료·연도를 이어받음')
+    g.click('#moreOne'); ok(g.evaluate('S.works.length') == 2, '작품명이 비면 늘어나지 않음'); g.fill('#i-t', '나'); g.click('#moreOne'); g.click('#editLayer .xbtn'); g.wait_for_timeout(500); ok(g.evaluate(SAVED) == ['가', '나'], '적지 않고 닫으면 남지 않음')
+    g.click('#ordBtn'); g.click('[data-sq="0,1"]'); g.click('#seqLayer .two button'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(g.evaluate(SAVED) == ['나', '가'] and '나' in g.inner_text('#grid li >> nth=0'), '바꾼 순서가 남음')
+    g.click('#mainBtn'); ok(g.inner_text('#dlShare') == '공유하기', '폰에 공유하기'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate("__f.name+(__f.size>1000)") == '전시캡션.pdftrue' and g.is_visible('#after'), '공유하면 PDF가 가고 인쇄 방법이 나옴'); c.close()
     # 저장값이 깨졌을 때, 작가명 지우기, 영어 화면
     c, g = new(); g.evaluate("localStorage.meot_caption_v1='{깨짐'"); g.reload(); g.wait_for_timeout(400); ok(g.evaluate("localStorage.meot_caption_v1_bad") == '{깨짐', '깨진 저장값을 따로 남김')
     g.evaluate("localStorage.meot_artist=JSON.stringify({n:'멋쟁이'});localStorage.removeItem('meot_caption_v1')"); g.reload(); g.click('[data-s=artist]'); g.fill('#i-artist', ''); g.click('#editLayer .xbtn'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(g.evaluate('S.artist') == '', '지운 작가명이 되살아나지 않음')

@@ -38,8 +38,8 @@ with sync_playwright() as p:
         pg.click('#mainBtn'); pg.fill('#i-p', '1200000'); nx(); pg.wait_for_selector('#grid canvas')
         ok(cap() == '멋쟁이, 여름의 편지, 캔버스에 유채, 90 × 120 cm, 2026, 1,200,000원', name + ' 캡션 글 ' + cap())
         ok(pg.evaluate("JSON.parse(localStorage.meot_artist).n") == '멋쟁이', name + ' 작가명을 다른 도구와 나눔')
-        pg.click('#fmtBtn'); shot('layout'); ok(pg.locator('#onBox [data-on]').count() == 8 and '스티커' not in pg.inner_text('#fmtLayer'), name + ' 스티커 항목 없음')
-        pg.uncheck('[data-on=price]'); ok('1,200,000' not in cap(), name + ' 가격 끔'); pg.check('[data-on=price]')
+        pg.click('#fmtBtn'); shot('layout'); ok(pg.locator('#onBox [data-on]').count() == 7 and '스티커' not in pg.inner_text('#fmtLayer'), name + ' 스티커 항목 없음')
+        pg.uncheck('#priceIn'); ok('1,200,000' not in cap(), name + ' 가격 끔'); pg.check('#priceIn')
         for k in ('line', 'kr', 'solo', 'base'):
             pg.click(f'[data-pre={k}]'); ok(pg.get_attribute(f'[data-pre={k}]', 'aria-pressed') == 'true', name + ' 배치 ' + k)
         pg.click('#fmtLayer .xbtn')
