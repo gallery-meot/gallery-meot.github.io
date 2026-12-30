@@ -1,4 +1,4 @@
-"""전시 캡션: 값이 틀리거나 작품이 사라지지 않는지 (12/30 점검에서 나온 것들)."""
+"""작품 캡션: 값이 틀리거나 작품이 사라지지 않는지 (12/30 점검에서 나온 것들)."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib import ok, errs, B, OUT, done, PHONE, launch
@@ -66,7 +66,7 @@ with sync_playwright() as p:
     g.click('#moreOne'); ok(g.evaluate('S.works.length') == 2, '작품명이 비면 늘어나지 않음'); g.fill('#i-t', '나'); g.click('#moreOne'); g.click('#editLayer .xbtn'); g.wait_for_timeout(500); ok(g.evaluate(SAVED) == ['가', '나'], '적지 않고 닫으면 남지 않음')
     g.click('#nextOne'); ok(g.evaluate("S.works.length+S.works[2].m+document.activeElement.id") == '3유화i-t', '빈 캡션 자리를 누르면 바로 이어서 적음'); g.click('#editLayer .xbtn'); ok(g.locator('#grid .cp').count() == 2 and g.inner_text('#subBtn') == '작품 추가', '적지 않고 닫으면 그대로')
     g.click('#ordBtn'); g.click('[data-sq="0,1"]'); g.click('#seqLayer .two button'); g.wait_for_timeout(500); g.reload(); g.wait_for_timeout(300); ok(g.evaluate(SAVED) == ['나', '가'] and '나' in g.inner_text('#grid li >> nth=0'), '바꾼 순서가 남음')
-    g.click('#mainBtn'); ok(g.inner_text('#dlShare') == '공유하기', '폰에 공유하기'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate("__f.name+(__f.size>1000)") == '전시캡션.pdftrue' and g.is_visible('#after'), '공유하면 PDF가 가고 인쇄 방법이 나옴'); c.close()
+    g.click('#mainBtn'); ok(g.inner_text('#dlShare') == '공유하기', '폰에 공유하기'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate("__f.name+(__f.size>1000)") == '작품캡션.pdftrue' and g.is_visible('#after'), '공유하면 PDF가 가고 인쇄 방법이 나옴'); c.close()
     # 폰: 이미지는 한 번 누를 때 한 장씩
     c = b.new_context(**PHONE, accept_downloads=True); g = c.new_page(); g.set_default_timeout(8000); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(U); g.wait_for_timeout(300); g.evaluate(SEED, [{'t': '가'}, {'t': '나'}]); g.click('#mainBtn'); n = []; g.on('download', lambda d: n.append(d.suggested_filename))
     g.click('#dlJpg'); g.wait_for_selector('#dlJpg:has-text("(2/2)"):not([disabled])'); g.wait_for_timeout(600); ok(len(n) == 1 and '2장 중 1장' in g.inner_text('#toast'), f'폰: 한 번에 한 장 {n}')
@@ -78,11 +78,11 @@ with sync_playwright() as p:
     for why, js in BAD.items():
         c = b.new_context(**PHONE, accept_downloads=True); c.add_init_script("navigator.canShare=()=>true;window.__n=[];navigator.share=d=>{__n.push(d.files.map(f=>f.name).join());return d.files[0].type==='application/pdf'?(%s)(d):window.__all?Promise.reject(new DOMException('x','NotAllowedError')):Promise.resolve()}" % js)
         g = c.new_page(); g.set_default_timeout(6000); g.on('pageerror', lambda e: errs.append(str(e))); g.goto(U); g.wait_for_timeout(300); g.evaluate(SEED, [{'t': '가'}]); g.click('#mainBtn'); g.click('#dlShare')
-        g.wait_for_selector('#dlShare:has-text("이미지로")'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate('__n') == ['전시캡션.pdf', '전시캡션_1.jpg'], f'PDF 공유가 안 되면({why}) 이미지로')
+        g.wait_for_selector('#dlShare:has-text("이미지로")'); g.click('#dlShare'); g.wait_for_timeout(300); ok(g.evaluate('__n') == ['작품캡션.pdf', '작품캡션_1.jpg'], f'PDF 공유가 안 되면({why}) 이미지로')
         if why == '오류':
             g.evaluate('__all=1')
             with g.expect_download() as d: g.click('#dlShare:not([disabled])')
-            ok(d.value.suggested_filename == '전시캡션.pdf' and '저장됨' in g.inner_text('#toast'), '이미지도 안 되면 PDF로 저장')
+            ok(d.value.suggested_filename == '작품캡션.pdf' and '저장됨' in g.inner_text('#toast'), '이미지도 안 되면 PDF로 저장')
         c.close()
     c = b.new_context(**PHONE); c.add_init_script("navigator.canShare=()=>true;navigator.share=d=>new Promise((a,b)=>setTimeout(()=>b(new DOMException('x','AbortError')),900))"); g = c.new_page(); g.goto(U); g.wait_for_timeout(300); g.evaluate(SEED, [{'t': '가'}]); g.click('#mainBtn'); g.click('#dlShare'); g.wait_for_timeout(1300); ok(g.inner_text('#dlShare') == '공유하기' and g.locator('#toast.on').count() == 0, '직접 취소하면 그대로'); c.close()
     # 저장값이 깨졌을 때, 작가명 지우기, 영어 화면

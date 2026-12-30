@@ -1,4 +1,4 @@
-"""전시 캡션: 처음 채우기 → 저장 → 받기, 다른 도구에서 가져오기, 작품함 연동(흉내)."""
+"""작품 캡션: 처음 채우기 → 저장 → 받기, 다른 도구에서 가져오기, 작품함 연동(흉내)."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from lib import ok, errs, B, OUT, done, PHONE, PC, launch
