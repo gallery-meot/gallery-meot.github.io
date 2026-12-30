@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-VyMrfdx/SkVJzWnib0Jl1BCVXp3SRcAbQIEbk840ab4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-qG+JlBpGWeBWwrsemo8ssclODBJRqoh+lKXsVmmanVk='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 작품 캡션 만들기 | gallery MEOT</title>
 <meta name="description" content="작품 정보를 넣으면 전시장 벽에 붙이는 작품 캡션(이름표)이 됩니다. 여러 점을 A4에 모아 실제 크기 PDF로 인쇄하거나 이미지로 받습니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -26,6 +26,7 @@
 [hidden]{display:none!important}
 body{font-family:var(--meot-font);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;word-break:keep-all;padding-bottom:calc(96px + var(--safe))}
 body.lock{overflow:hidden}
+html{touch-action:manipulation} /* 빨리 두 번 눌러도 확대되지 않게. 손가락으로 벌리는 확대는 그대로 */
 button,input{font:inherit;color:inherit}
 .top{position:sticky;top:0;z-index:50}
 .meot-head{justify-content:space-between}
@@ -165,7 +166,7 @@ textarea.meot-field{height:auto;padding-top:10px;padding-bottom:10px;line-height
 <!-- 작품 정보 -->
 <div class="layer" id="editLayer" hidden><div class="meot-scrim" data-close></div>
   <div class="meot-sheet" role="dialog" aria-modal="true" aria-labelledby="editH" tabindex="-1"><div class="sh-h"><h2 id="editH" data-en="Artwork details">작품 정보</h2><button type="button" class="xbtn" data-close data-en="Close">닫기</button></div>
-    <div class="pv" id="editPv"></div><div class="stack" id="editBody"></div><button type="button" class="meot-btn meot-btn--line" id="moreOne" hidden data-en="Add another artwork">한 점 더 넣기</button>
+    <div class="pv" id="editPv"></div><div class="stack" id="editBody"></div><button type="button" class="meot-btn meot-btn--line" id="moreOne" hidden data-en="Add new label">새 캡션 추가하기</button>
     <div class="two"><button type="button" class="meot-btn meot-btn--line" id="prevBtn" data-en="Back">이전</button><button type="button" class="meot-btn" id="nextBtn"></button></div></div></div>
 <!-- 모양 -->
 <div class="layer" id="fmtLayer" hidden><div class="meot-scrim" data-close></div>
@@ -375,7 +376,7 @@ const hangul=o=>/[가-힣]/.test(S.artist+o.t+o.m);
 const titleT=o=>{const t=o.t.trim();return t&&S.fmt.br&&!/^[〈<《「『]/.test(t)?`〈${t}〉`:t};
 /* 영어 화면에서도 한국어 캡션의 가격은 한국어로 적는다 */
 const won=o=>{const ko=!EN||hangul(o);if(o.c==='ask')return ko?'가격 문의':'Price on request';if(!o.p)return '';return o.c==='usd'?'$'+fp(o.p):ko?fp(Math.round(o.p))+'원':'₩'+fp(Math.round(o.p))};
-/* '한 점 더 넣기'로 막 만든 작품: 재료·연도만 물려받은 채 닫으면 남기지 않는다 */
+/* '새 캡션 추가하기'로 막 만든 작품: 재료·연도만 물려받은 채 닫으면 남기지 않는다 */
 let fresh=null;
 const filled=o=>TXT.some(k=>o[k].trim())||o.c==='ask',kept=o=>(filled(o)||!!o.src)&&!(fresh&&fresh.o===o&&J(o)===fresh.j);
 const customOk=()=>{const w=deci($('#cw').value),h=deci($('#ch').value);return isNum(w)&&isNum(h)&&+w>=4&&+w<=20&&+h>=3&&+h<=20};
@@ -711,7 +712,7 @@ if(/KAKAOTALK|Instagram|FBAN|FBAV|NAVER\(inapp|; wv\)|Line\//i.test(navigator.us
 $('#copyUrl').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast(T('주소 복사됨','Link copied'))}catch(e){toast(location.href)}};
 
 /* 폰 자판이 뜨면 창을 그 위로 올린다 (보증서와 같음) */
-if(window.visualViewport){const vv=visualViewport,k=()=>document.documentElement.style.setProperty('--kb',Math.max(0,innerHeight-vv.height-vv.offsetTop)+'px');vv.addEventListener('resize',k);vv.addEventListener('scroll',k)}
+if(window.visualViewport){const vv=visualViewport,k=()=>document.documentElement.style.setProperty('--kb',Math.max(0,Math.round(innerHeight-vv.height*vv.scale-(vv.scale>1.01?0:vv.offsetTop)))+'px');vv.addEventListener('resize',k);vv.addEventListener('scroll',k)}
 /* ── 시작 ── */
 {let raw=null;try{raw=localStorage.getItem(KEY)}catch(e){}const d=spare(raw);
   adopt(norm(d));lastRaw=raw;base=norm(ser())}
