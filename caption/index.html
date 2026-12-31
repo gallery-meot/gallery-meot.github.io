@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V8iRZo6cs20V64rOBDJyGqXlvKst30iZz7wHG5Hqm5Y='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-5nSEFxoKsZ8fr57jm0PKgY9uD4VYoiH9cG45voTAQY4='; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; font-src https://cdn.jsdelivr.net; img-src 'self' data: blob: https://gallerymeot.goatcounter.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>전시 작품 캡션 만들기 | gallery MEOT</title>
 <meta name="description" content="작품 정보를 넣으면 전시장 벽에 붙이는 작품 캡션(이름표)이 됩니다. 여러 점을 A4에 모아 실제 크기 PDF로 인쇄하거나 이미지로 받습니다. 누구나 쉽게, 무료.">
 <meta property="og:type" content="website">
@@ -140,6 +140,7 @@ textarea.meot-field{height:auto;padding-top:10px;padding-bottom:10px;line-height
 .grp{border:0;margin:0 0 20px}.grp legend{font-size:15px;font-weight:700;margin-bottom:4px}.grp legend small,.pk small{font-size:14px;font-weight:400;color:var(--muted)}
 .pk{padding:8px 0;border-top:1px solid var(--line)}.pk>span{display:flex;flex-direction:column;min-width:0;line-height:1.45}.pk b{font-weight:600;overflow-wrap:anywhere}.pk small{overflow-wrap:anywhere}
 .hint.empty{padding:20px 0}
+#artBox{display:flex;flex-direction:column}#arRow{margin-top:6px;min-height:0}#arRow[hidden]{display:none}#artBox .f+.f{margin-top:16px}
 #pickLayer .meot-sheet{display:flex;flex-direction:column}#pickBox{overflow-y:auto;min-height:0}#pickOk{flex:none;width:100%;margin-top:12px}
 .meot-btn:disabled{opacity:.45;cursor:default}
 </style>
@@ -237,7 +238,7 @@ const PRESETS=[['base',T('기본','Standard'),{align:'split',line:false,order:['
   ['solo',T('개인전','Solo show'),{align:'split',line:false,order:['artist','title','medium','size','year',...TAIL],year:'size',artist:false}]];
 const first=()=>({...PRESETS[0][2],order:[...PRESETS[0][2].order],price:true,en:false,br:false,edition:false,owner:false,desc:false,size:'0'});
 let lastCur=EN?'usd':'krw', lastCustom=[120,70];
-const TXT=['t','te','y','m','me','h','w','d','s','p','ed','ow','ds'];
+const TXT=['a','ae','t','te','y','m','me','h','w','d','s','p','ed','ow','ds'];
 const blank=()=>({id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),...Object.fromEntries(TXT.map(k=>[k,''])),k:'flat',c:lastCur,on:false});
 const S={draft:blank(),fmt:first(),artist:'',artistEn:'',na:false,works:[],cur:0,cut:true,hid:[],demo:false};
 const DEMO=()=>[['2026','90','120','1200000'],['2026','100','100','1500000'],['2025','50','50','600000'],['2025','100','60','900000'],['2026','60','90','800000']]
@@ -372,13 +373,15 @@ function artistShare(){if(S.demo||!S.artist.trim()||artistKnown())return;try{loc
 const sizeOk=o=>o.k==='free'?!!o.s.trim():isNum(o.h)&&isNum(o.w)&&(o.k!=='solid'||isNum(o.d));
 const sizeBad=o=>o.k!=='free'&&!!(o.h||o.w||(o.k==='solid'&&o.d))&&!sizeOk(o);
 const sizeT=o=>!sizeOk(o)?'':o.k==='free'?o.s.trim():[o.h,o.w,...(o.k==='solid'?[o.d]:[])].map(dim).join(' × ')+' cm';
-const hangul=o=>/[가-힣]/.test(S.artist+o.t+o.m);
+/* 작가명: 모든 캡션이 S.artist를 같이 쓰고, 한 캡션에서 고친 이름만 그 캡션의 a에 둔다. a가 빈칸 하나(' ')면 그 캡션만 작가명을 비운 것 */
+const artistT=o=>(o.a?o.a:S.artist).trim(),artistE=o=>(o.a?o.ae:S.artistEn).trim(),nameKey=o=>J([artistT(o),S.fmt.en?artistE(o):'']);
+const hangul=o=>/[가-힣]/.test(artistT(o)+o.t+o.m);
 const titleT=o=>{const t=o.t.trim();return t&&S.fmt.br&&!/^[〈<《「『]/.test(t)?`〈${t}〉`:t};
 /* 영어 화면에서도 한국어 캡션의 가격은 한국어로 적는다 */
 const won=o=>{const ko=!EN||hangul(o);if(o.c==='ask')return ko?'가격 문의':'Price on request';if(!o.p)return '';return o.c==='usd'?'$'+fp(o.p):ko?fp(Math.round(o.p))+'원':'₩'+fp(Math.round(o.p))};
 /* '새 캡션 추가하기'로 막 만든 작품: 재료·연도만 물려받은 채 닫으면 남기지 않는다 */
 let fresh=null;
-const filled=o=>TXT.some(k=>o[k].trim())||o.c==='ask',kept=o=>(filled(o)||!!o.src)&&!(fresh&&fresh.o===o&&J(o)===fresh.j);
+const filled=o=>TXT.some(k=>k!=='a'&&k!=='ae'&&o[k].trim())||o.c==='ask',kept=o=>(filled(o)||!!o.src)&&!(fresh&&fresh.o===o&&J(o)===fresh.j);
 const customOk=()=>{const w=deci($('#cw').value),h=deci($('#ch').value);return isNum(w)&&isNum(h)&&+w>=4&&+w<=20&&+h>=3&&+h<=20};
 const cs=()=>S.fmt.size!=='c'?SIZES[+S.fmt.size]:lastCustom;
 const csT=()=>{const [w,h]=cs();return T(`가로 ${w/10} × 세로 ${h/10}cm`,`${w/10} × ${h/10} cm (W × H)`)};
@@ -406,7 +409,7 @@ function wrap(t,sz,wt,max){
 }
 function rowText(k,o){
   const f=S.fmt,en=f.en,y=o.y.trim(),j=a=>a.filter(Boolean).join(', ');
-  if(k==='artist')return [...(S.artist.trim()?[['ar',S.artist.trim()]]:[]),...(en&&S.artistEn.trim()?[['ar2',S.artistEn.trim()]]:[])];
+  if(k==='artist')return [...(artistT(o)?[['ar',artistT(o)]]:[]),...(en&&artistE(o)?[['ar2',artistE(o)]]:[])];
   if(k==='title'){const t=j([titleT(o),f.year==='title'?y:'']);return [...(t?[['ti',t]]:[]),...(en&&o.te.trim()?[['en',o.te.trim()]]:[])]}
   if(k==='medium')return [...(o.m.trim()?[['sm',o.m.trim()]]:[]),...(en&&o.me.trim()?[['en',o.me.trim()]]:[])];
   const t=k==='year'?y:k==='size'?j([sizeT(o),f.year==='size'?y:'']):k==='edition'?o.ed.trim():k==='owner'?o.ow.trim():k==='desc'?o.ds.trim():won(o);
@@ -586,7 +589,9 @@ function openEdit(i){
   const R={artistEn:'artist',t:'title',te:'title',y:'year',m:'medium',me:'medium',ed:'edition',ow:'owner'};
   const F=(k,l,x='',h='')=>`<div class="f" data-r="${R[k]||k}"><label for="i-${k}">${l}</label><input class="meot-field" id="i-${k}" data-k="${k}" autocomplete="off" ${x}>${h}</div>`;
   const chipBox=(l,a)=>`<div class="chips" role="group" aria-label="${l}">${a}</div>`,chip=(d,v)=>`<button type="button" class="meot-chip" data-${d}="${v}">${v}</button>`,seg=(l,d,a)=>`<div class="meot-seg sm" role="group" aria-label="${l}">${a.map(([v,t])=>`<button type="button" data-${d}="${v}">${t}</button>`).join('')}</div>`;
-  const art=!f.artist?'':F('artist',ROWS.artist,'maxlength="100"',`<p class="hint">${T('모든 캡션에 같이 들어갑니다.','Shown on every label.')}</p>`)+(en?F('artistEn',T('작가명 (영어)','Artist (English)'),'maxlength="100"'):'');
+  /* 첫 이름은 모든 캡션에 넣는다. 이미 이름이 있는 캡션이 여럿이면 고친 캡션만 바뀐다 */
+  const every=!!slot||n<2||!S.works.some(w=>artistT(w)||artistE(w)),name=[artistT(o),artistE(o)];
+  const art=!f.artist?'':'<div class="f" id="artBox" data-r="artist">'+F('artist',ROWS.artist,'maxlength="100" aria-describedby="m-ar"')+(en?F('artistEn',T('작가명 (영어)','Artist (English)'),'maxlength="100"'):'')+`<div class="lrow" id="arRow"><p class="hint" id="m-ar" role="status"></p><button type="button" class="linkbtn" id="arAll">${T('모든 캡션에 적용','Apply to all')}</button></div></div>`;
   const body=F('t',ROWS.title,`maxlength="300" placeholder="${T('예: 여름의 편지','e.g. Letter in Summer')}"`)+(en?F('te',T('작품명 (영어)','Title (English)'),'maxlength="300"'):'')
     +F('m',ROWS.medium,`maxlength="300" placeholder="${T('직접 쓰거나 아래에서 고릅니다','Type or choose below')}"`,chipBox(T('재료·기법 고르기','Choose medium'),MEDS.map(m=>chip('m',m)).join('')))+(en?F('me',T('재료·기법 (영어)','Medium (English)'),'maxlength="300"'):'')
     +`<div class="f" data-r="size" role="group" aria-labelledby="lb-hw"><div class="lrow"><span class="lb" id="lb-hw">${ROWS.size}</span>${seg(T('크기 넣는 방법','How to enter size'),'kd',[['flat',T('평면','2D')],['solid',T('입체','3D')],['free',T('직접 쓰기','Custom')]])}</div>
@@ -596,7 +601,7 @@ function openEdit(i){
     +(f.edition?F('ed',ROWS.edition,`maxlength="60" placeholder="${T('예:','e.g.')} ed. 1/7, A.P."`):'')+(f.owner?F('ow',ROWS.owner,`maxlength="120" placeholder="${T('예: 작가 소장','e.g. Courtesy of the artist')}"`):'')
     +(f.price?`<div class="f" data-r="price"><div class="lrow"><label for="i-p">${ROWS.price}</label>${seg(T('가격 적는 방법','Price type'),'c',[['krw',T('원화','KRW')],['usd',T('달러','USD')],['ask',T('가격 문의','On request')]])}</div><div class="pair" id="bx-p"><span id="u-usd">$</span><input class="meot-field" id="i-p" data-k="p" inputmode="numeric" autocomplete="off" aria-describedby="m-p"><span id="u-krw">${T('원','KRW')}</span></div><p class="hint" id="m-p" role="alert"></p></div>`:'')
     +(f.desc?`<div class="f" data-r="desc"><label for="i-ds">${ROWS.desc}</label><textarea class="meot-field" id="i-ds" data-k="ds" rows="3" maxlength="1000" placeholder="${T('한두 문장이 알맞습니다','One or two sentences')}"></textarea></div>`:'');
-  $('#editBody').innerHTML=(o.src&&!slot?`<p class="hint from">${T(`${SRC[o.src.k]}에서 가져온 작품입니다.`,`From ${SRC[o.src.k]}.`)}${o.src.k==='works'?'':T(' 여기서 고쳐도 그쪽은 바뀌지 않습니다.',' Changes here do not change it there.')}</p>`:'')+(S.artist&&!slot?body+art:art+body)+`<div><button type="button" class="linkbtn d" id="delBtn">${T('이 캡션 빼기','Remove this label')}</button></div>`;
+  $('#editBody').innerHTML=(o.src&&!slot?`<p class="hint from">${T(`${SRC[o.src.k]}에서 가져온 작품입니다.`,`From ${SRC[o.src.k]}.`)}${o.src.k==='works'?'':T(' 여기서 고쳐도 그쪽은 바뀌지 않습니다.',' Changes here do not change it there.')}</p>`:'')+art+body+`<div><button type="button" class="linkbtn d" id="delBtn">${T('이 캡션 빼기','Remove this label')}</button></div>`;
   const chips=()=>{const P=(q,f)=>$$(q).forEach(b=>b.setAttribute('aria-pressed',f(b.dataset)));P('[data-m]',d=>o.m===d.m);P('[data-yr]',d=>o.y===d.yr);P('[data-kd]',d=>o.k===d.kd);P('[data-c]',d=>o.c===d.c);
     const sol=o.k==='solid',fr=o.k==='free';$('#bx-n').hidden=fr;$('#bx-s').hidden=!fr;$('#bx-d').hidden=!sol;$('#l-h').textContent=sol?T('높이','Height'):T('세로','Height');$('#l-w').textContent=sol?T('폭','Width'):T('가로','Width');$('#l-d').textContent=T('깊이','Depth');$('#varBtn').setAttribute('aria-pressed',o.s===VARY);
     if($('#bx-p')){const usd=o.c==='usd';$('#bx-p').hidden=o.c==='ask';$('#u-usd').hidden=!usd;$('#u-krw').hidden=usd}};
@@ -606,33 +611,45 @@ function openEdit(i){
   const split=()=>{for(const k of ['h','w']){const m=/^(\d+(?:\.\d+)?)\s*(?:cm)?\s*[x×*X]\s*(\d+(?:\.\d+)?)(?:\s*(?:cm)?\s*[x×*X]\s*(\d+(?:\.\d+)?))?$/.exec(o[k]);if(!m)continue;o.h=m[1];o.w=m[2];if(m[3]){o.k='solid';o.d=m[3]}for(const q of ['h','w','d'])$('#i-'+q).value=o[q];chips();sizeMsg();pvEdit();return}};
   /* 잘못 적은 칸이 있으면 넘어가지 않고 그 칸을 보여 준다 */
   stop_=()=>{split();if((!slot||slot.k==='size')&&sizeBad(o)){sizeMsg();const b=['h','w','d'].map(q=>$('#i-'+q)).find(x=>x.offsetParent&&!isNum(x.value.replace(',','.')));if(b)b.focus();return true}if(priceBad){$('#i-p').focus();return true}return false};
-  $$('#editBody [data-k]').forEach(x=>{const k=x.dataset.k,g=k.startsWith('artist')?S:o;x.value=k==='p'&&o.p?fp(o.p):g[k]||'';
-    x.oninput=()=>{let v=x.value;
+  $$('#editBody [data-k]').forEach(x=>{const k=x.dataset.k,ar=['artist','artistEn'].indexOf(k);x.value=ar>=0?name[ar]:k==='p'&&o.p?fp(o.p):o[k]||'';
+    x.oninput=()=>{let v=x.value;if(ar>=0){name[ar]=v;return setName()}
       if(k==='p'){const r=price(v,o.c);priceBad=!!v.trim()&&!r;if(r&&r.c&&r.c!==o.c){o.c=lastCur=r.c;chips()}
         if(priceBad)err('#m-p',T('가격을 읽지 못했습니다. 1200000이나 120만처럼 적어 주십시오.','Could not read the price. Type it like 1200 or 1200.50.'));
         else{const plain=/^[\d,]*$/.test(v.trim());if(plain&&r)x.value=r.p?fp(r.p):v.replace(/\D/g,'');const n=r?+r.p:0;err('#m-p',n&&!plain?won({...o,p:r.p}):n&&o.c==='krw'&&n<1000?T(`${fp(n)}원이 맞는지 봐 주십시오. ${fp(n)}만 원이면 ${fp(n)}만으로 적습니다.`,`This is ₩${fp(n)}. Check the amount.`):'',!plain)}
         v=r?r.p:''}
       if('hwd'.includes(k))v=deci(v);
-      g[k]=v;if(k==='artist')S.na=!v.trim();if(k==='m'||k==='y'||k==='s')chips();if('hwd'.includes(k)&&$('#m-hw').textContent)sizeMsg();pvEdit()};
+      o[k]=v;if(k==='m'||k==='y'||k==='s')chips();if('hwd'.includes(k)&&$('#m-hw').textContent)sizeMsg();pvEdit()};
     if(k==='p')x.onblur=()=>{if(!priceBad&&o.p){x.value=fp(o.p);if(!$('#m-p').classList.contains('err'))err('#m-p','')}};
     if('hwd'.includes(k))x.onblur=e=>{split();if(e.relatedTarget&&e.relatedTarget.closest('[data-r=size]'))return;sizeMsg()}});
   $$('[data-m]').forEach(b=>b.onclick=()=>{o.m=$('#i-m').value=b.dataset.m;chips();pvEdit()});
   $$('[data-yr]').forEach(b=>b.onclick=()=>{o.y=$('#i-y').value=b.dataset.yr;chips();pvEdit()});
   $$('[data-c]').forEach(b=>b.onclick=()=>{o.c=b.dataset.c;if(o.c!=='ask')lastCur=o.c;else priceBad=false;chips();if($('#i-p').value)$('#i-p').oninput();pvEdit()});
   $$('[data-kd]').forEach(b=>b.onclick=()=>{o.k=b.dataset.kd;chips();sizeMsg();pvEdit()});$('#varBtn').onclick=()=>{o.s=$('#i-s').value=VARY;chips();pvEdit()};chips();sizeMsg();
+  const arMsg=()=>{if(!$('#arRow'))return;const L=S.works.filter(w=>w!==o),me=nameKey(o),diff=!every&&!!o.a&&L.some(w=>nameKey(w)!==me),only=new Set(L.map(nameKey)).size===1,
+      m=every?T('모든 캡션에 같이 들어갑니다.','Shown on every label.'):!diff?'':only?T('이 캡션만 작가명이 다릅니다.','Only this label has a different artist.'):T('다른 캡션과 작가명이 다릅니다.','The artist differs from other labels.');
+    if($('#m-ar').textContent!==m)$('#m-ar').textContent=m;$('#arRow').hidden=!m;$('#arAll').hidden=!diff||!name[0].trim()};
+  const share=()=>{S.artist=name[0];S.artistEn=name[1];S.na=!name[0].trim();(slot?[o]:S.works).forEach(w=>{w.a=w.ae=''})};
+  function setName(){const [a,b]=name.map(v=>v.trim());
+    if(every)share();else{const same=a===S.artist.trim()&&b===S.artistEn.trim();o.a=same?'':name[0].trim()?name[0]:' ';o.ae=same?'':name[1];
+      /* 하나씩 고쳐 모두 같은 이름이 되면 그 이름을 같이 쓰는 이름으로 둔다 */
+      if(S.works.every(w=>w.a&&w.a.trim()===a&&w.ae.trim()===b))share()}
+    arMsg();pvEdit()}
+  if($('#arAll'))$('#arAll').onclick=()=>{const was=[S.artist,S.artistEn,S.na,S.works.map(w=>[w,w.a,w.ae])];share();arMsg();pvEdit();$('#i-artist').focus({preventScroll:true});
+    toast(T('모든 캡션에 적용됨','Applied to all labels'),()=>{[S.artist,S.artistEn,S.na]=was;was[3].forEach(([w,a,b])=>{w.a=a;w.ae=b});if($('#editLayer').hidden)main();else if(S.works[S.cur]===o){arMsg();pvEdit()}else openEdit(S.cur)})};
+  arMsg();
   $('#delBtn').onclick=()=>{o.on=false;drop([o])};
   $('#prevBtn').hidden=i===0;$('#prevBtn').onclick=()=>{if(!stop_())openEdit(i-1)};
   $('#nextBtn').textContent=i<n-1?T('다음 작품','Next artwork'):T('완료','Done');$('#nextBtn').onclick=()=>{if(!stop_())i<n-1?openEdit(i+1):close_()};
   $('#moreOne').hidden=!!slot||i<0||i<n-1;$('#moreOne').onclick=()=>{if(stop_())return;if(!kept(o)||!filled(o)){$('#i-t').focus();return}addAfter(o)};
-  if(fresh&&fresh.o===o)$('#editBody').insertAdjacentHTML('afterbegin',`<p class="hint">${T('재료와 제작연도는 앞 작품과 같게 넣었습니다.','Medium and year are copied from the previous artwork.')}</p>`);
+  if(fresh&&fresh.o===o)$('#editBody').insertAdjacentHTML('afterbegin',`<p class="hint">${o.a.trim()?T('작가명, 재료, 제작연도는 앞 작품과 같게 넣었습니다.','Artist, medium and year are copied from the previous artwork.'):T('재료와 제작연도는 앞 작품과 같게 넣었습니다.','Medium and year are copied from the previous artwork.')}</p>`);
   pvEdit();open_('editLayer');
 }
 /* 빼기: 작품함에서 온 것은 다시 저절로 들어오지 않게 적어 둔다 */
 /* 이어서 한 점 더: 재료·연도·돈 단위는 앞 작품 것을 물려받는다 */
-function addAfter(o){const w={...blank(),m:o.m,me:o.me,y:o.y,c:o.c==='ask'?lastCur:o.c,on:S.works.some(x=>x.on)};S.works.push(w);fresh=w.m||w.y?{o:w,j:J(w)}:null;openEdit(S.works.length-1);$('#i-t').focus({preventScroll:true})}
+function addAfter(o){const w={...blank(),a:o.a,ae:o.ae,m:o.m,me:o.me,y:o.y,c:o.c==='ask'?lastCur:o.c,on:S.works.some(x=>x.on)};S.works.push(w);fresh=w.a||w.m||w.y?{o:w,j:J(w)}:null;openEdit(S.works.length-1);$('#i-t').focus({preventScroll:true})}
 function drop(L){const at=S.works.map((o,i)=>[i,o]).filter(x=>L.includes(x[1])),had=L.some(kept),demo=S.demo;S.works=S.works.filter(o=>!L.includes(o));L.forEach(o=>{if(o.src&&o.src.k==='works')S.hid.push(o.src.id)});close_();
   if(had&&S.demo===demo)toast(T(L.length>1?`캡션 ${L.length}점 뺌`:'캡션 뺌',L.length>1?`${L.length} labels removed`:'Label removed'),()=>{for(const [i,o] of at)if(!S.works.includes(o))S.works.splice(Math.min(i,S.works.length),0,o);S.hid=S.hid.filter(id=>!L.some(o=>o.src&&o.src.id===id));main()})}
-const addNew=()=>{S.works.push({...blank(),on:S.works.some(o=>o.on)});openEdit(S.works.length-1);$('#editBody input').focus()};
+const addNew=()=>{const l=S.works.at(-1);S.works.push({...blank(),a:l?l.a:'',ae:l?l.ae:'',on:S.works.some(o=>o.on)});openEdit(S.works.length-1);($('#i-artist')&&!$('#i-artist').value?$('#i-artist'):$('#i-t')).focus()};
 /* ── 다른 도구에서 가져오기 ── */
 async function openPick(only){
   open_('pickLayer');const box=$('#pickBox'),btn=$('#pickOk');btn.hidden=true;box.innerHTML=`<p class="hint">${T('불러오는 중…','Loading…')}</p>`;
@@ -698,7 +715,7 @@ function after(){const L=plan(),li=[T('받은 PDF를 열고 인쇄를 누릅니�
 const hush=()=>{clearTimeout(tt);$('#toast').classList.remove('on');$('#toast').textContent=''};
 let tt;function toast(m,undo){const t=$('#toast');t.textContent=m;if(undo){const b=document.createElement('button');b.type='button';b.textContent=T('되돌리기','Undo');b.onclick=()=>{undo();hush()};t.append(' ',b)}t.classList.add('on');clearTimeout(tt);tt=setTimeout(hush,undo?6000:3000)}
 /* 글꼴은 쓰는 글자만 받는다. 캔버스에 그리기 전에 미리 받아 둔다 */
-const fonts=()=>{const t=[...new Set(S.works.map(o=>TXT.map(k=>o[k]).join('')).join('')+S.artist+S.artistEn+Object.values(ROWS).join('')+NONAME+won({c:'ask'})+RULER+'〈〉~원₩$,×.0123456789 cm')].join('');return Promise.race([new Promise(r=>setTimeout(r,5000)),Promise.all([400,600,700].map(w=>document.fonts.load(`${w} 40px Pretendard`,t))).catch(()=>{})])};
+const fonts=()=>{const t=[...new Set(S.works.map(o=>TXT.map(k=>o[k]).join('')).join('')+S.artist+S.artistEn+Object.values(ROWS).join('')+NONAME+won({...blank(),c:'ask'})+RULER+'〈〉~원₩$,×.0123456789 cm')].join('');return Promise.race([new Promise(r=>setTimeout(r,5000)),Promise.all([400,600,700].map(w=>document.fonts.load(`${w} 40px Pretendard`,t))).catch(()=>{})])};
 document.fonts.addEventListener('loadingdone',()=>{if(!$('.layer:not([hidden])'))main();else if(!$('#editLayer').hidden)pvEdit()});
 
 /* 예시: 저장하지 않고, 지우면 쓰던 상태로 돌아간다 */
